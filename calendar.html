@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LeadPulse - Follow-up & Holiday Calendar</title>
+    <title>LeadPulse - My Stats & Calendar</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -20,11 +20,11 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ===== text colors (high contrast on frost glass) ===== */
         .text-ink  { color: #07102b; }
         .text-sub  { color: #334155; }
         .text-sub2 { color: #475569; }
         .text-acc  { color: #1d4ed8; }
+        .text-acc2 { color: #4338ca; }
         .text-amb  { color: #92400e; }
         .text-emr  { color: #047857; }
         .text-ros  { color: #be123c; }
@@ -60,35 +60,69 @@
             border: 1px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 10px 30px rgba(30, 58, 138, 0.18), inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(255,255,255,0.5);
         }
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.94);
+            -webkit-backdrop-filter: blur(34px) saturate(190%);
+            backdrop-filter: blur(34px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 24px 70px rgba(30, 58, 138, 0.3), inset 0 1px 0 #ffffff;
+        }
         .glass-card {
-            background: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.72);
             -webkit-backdrop-filter: blur(16px) saturate(170%);
             backdrop-filter: blur(16px) saturate(170%);
             border: 1px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 8px 24px rgba(30, 58, 138, 0.14), inset 0 1px 0 #ffffff;
         }
         .glass-inset {
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.78);
             border: 1px solid rgba(15, 23, 42, 0.1);
             box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
         }
 
-        /* ================= BUTTONS ================= */
+        /* ================= INPUTS & BUTTONS ================= */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(15, 23, 42, 0.2);
+            border-radius: 10px;
+            color: #07102b;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+        }
         .btn-glass {
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.7);
             box-shadow: 0 6px 16px rgba(30, 58, 138, 0.28), inset 0 1px 0 rgba(255,255,255,0.55);
             text-shadow: 0 1px 1px rgba(0,0,0,0.2);
             transition: transform .15s ease, filter .2s ease;
+            cursor: pointer;
         }
         .btn-glass:hover { filter: brightness(1.08); }
         .btn-glass:active { transform: scale(0.96); }
         .btn-emerald { background: linear-gradient(180deg, #10b981, #047857); }
-        .btn-green   { background: linear-gradient(180deg, #22c55e, #15803d); }
         .btn-neutral { background: rgba(255,255,255,0.85); color: #0f172a; text-shadow: none; border-color: rgba(15,23,42,0.15); box-shadow: 0 4px 12px rgba(30,58,138,0.12), inset 0 1px 0 #fff; }
 
+        .icon-btn {
+            width: 32px; height: 32px;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 10px;
+            color: #475569;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(15,23,42,0.12);
+            box-shadow: inset 0 1px 0 #fff;
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+        .icon-btn.edit:hover { color: #1d4ed8; background: #eff6ff; border-color: rgba(29,78,216,0.4); }
+
         .month-btn {
-            width: 38px; height: 38px;
+            width: 36px; height: 36px;
             display: inline-flex; align-items: center; justify-content: center;
             border-radius: 12px;
             color: #334155;
@@ -96,12 +130,39 @@
             border: 1px solid rgba(15,23,42,0.14);
             box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(30,58,138,0.1);
             transition: all .2s ease;
+            cursor: pointer;
         }
         .month-btn:hover { color: #1d4ed8; background: #ffffff; border-color: rgba(29,78,216,0.45); }
-        .month-btn:active { transform: scale(0.94); }
+
+        /* ================= GREEN SUCCESS POPUP ================= */
+        #successPopup {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            z-index: 9999;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(4, 120, 87, 0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+            border: 1px solid rgba(255,255,255,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #successPopup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
 
         /* ================= CALENDAR ================= */
-        .cal-cell { height: 56px; }
+        .cal-cell { height: 54px; }
         .cal-empty { background: rgba(255,255,255,0.25); border: 1px dashed rgba(15,23,42,0.08); }
         .cal-day {
             background: rgba(255, 255, 255, 0.72);
@@ -111,8 +172,6 @@
             transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
         }
         .cal-day:hover { background: #ffffff; box-shadow: 0 4px 12px rgba(30,58,138,0.18), inset 0 1px 0 #fff; }
-        .cal-day:active { transform: scale(0.96); }
-        .cal-day > span:first-child { font-size: 15px; }
         .cal-selected {
             background: #ffffff;
             border-color: #1d4ed8;
@@ -126,11 +185,26 @@
         }
         .holiday-icon { background: rgba(225,29,72,0.16); color: #be123c; }
 
+        /* ================= PROGRESS BAR ================= */
+        .prog-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(15, 23, 42, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .prog-fill {
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #2563eb, #10b981);
+            transition: width .4s ease;
+        }
+
         /* ================= STATUS BADGES ================= */
         .badge { box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); border: 1px solid transparent; }
         .badge-new     { background: rgba(99,102,241,0.16); color: #3730a3; border-color: rgba(99,102,241,0.5); }
         .badge-follow  { background: rgba(245,158,11,0.24); color: #78350f; border-color: rgba(180,83,9,0.55); }
-        .badge-closed  { background: rgba(14,165,233,0.17); color: #0c4a6e; border-color: rgba(2,132,199,0.5); }
+        .badge-closed  { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; border-color: #065f46; }
         .pill-count { background: rgba(255,255,255,0.85); border: 1px solid rgba(15,23,42,0.12); color: #334155; }
 
         /* ================= NAV ================= */
@@ -143,33 +217,40 @@
         }
 
         /* ================= RESPONSIVE LAYOUT ================= */
-        .page-wrap { width: 100%; max-width: 28rem; margin-left: auto; margin-right: auto; }
+        .page-wrap { width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto; }
         .nav-wrap { max-width: 28rem; }
-        .cal-layout { display: block; }
+        #flsStatsGrid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        @media (min-width: 640px) {
+            #flsStatsGrid {
+                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+                gap: 16px;
+            }
+        }
         @media (min-width: 768px) {
-            .page-wrap { max-width: none; }
             .nav-wrap { max-width: 34rem; }
-            .cal-cell { height: 76px; }
-            .cal-day > span:first-child { font-size: 17px; }
-            #calendarDaysGrid { gap: 8px; }
+            .cal-cell { height: 70px; }
         }
         @media (min-width: 1024px) {
-            html { font-size: 17px; }
-            .cal-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-            .cal-side { position: sticky; top: 84px; max-height: calc(100vh - 190px); overflow-y: auto; }
-        }
-        @media (min-width: 1280px) {
-            .cal-cell { height: 88px; }
+            .cal-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
         }
 
-        /* ================= MISC ================= */
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::selection { background: rgba(29,78,216,0.25); }
     </style>
 </head>
 <body class="text-ink min-h-screen pb-32">
+
+    <!-- GREEN SUCCESS POPUP -->
+    <div id="successPopup">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="successPopupMsg">Target Saved Successfully!</span>
+    </div>
 
     <!-- LIQUID BACKDROP -->
     <div class="lg-backdrop" aria-hidden="true">
@@ -180,70 +261,141 @@
     </div>
 
     <!-- FLOATING TOP HEADER BAR -->
-    <div class="sticky top-3 z-40 px-4 md:px-8 mb-3">
-        <div class="page-wrap glass rounded-2xl px-4 py-2.5 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <a href="index.html" class="text-lg text-sub hover:text-blue-800"><i class="fa-solid fa-arrow-left"></i></a>
-                <span class="text-xs font-bold text-acc">Calendar & Schedule (28 Columns)</span>
+    <div class="sticky top-3 z-40 px-3 sm:px-4 md:px-8 mb-3">
+        <div class="page-wrap glass rounded-2xl px-3 sm:px-4 py-2.5 flex justify-between items-center gap-2">
+            <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+                <a href="index.html" class="text-base sm:text-lg text-sub hover:text-blue-800 shrink-0"><i class="fa-solid fa-arrow-left"></i></a>
+                <span class="text-xs sm:text-sm font-extrabold text-acc uppercase tracking-wider truncate">My Stats & Calendar</span>
             </div>
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="fetchLeadsFromSheet()" class="text-[11px] font-semibold text-sub hover:text-acc px-2"><i class="fa-solid fa-rotate-right mr-1"></i>Refresh</button>
                 <a href="summary.html" class="btn-glass btn-neutral text-xs font-bold px-3 py-1.5 rounded-xl">Summary</a>
             </div>
         </div>
     </div>
 
-    <div class="page-wrap p-4 md:px-8 pt-1">
+    <div class="page-wrap px-3 sm:px-4 md:px-8 pt-1 space-y-5">
 
-        <div class="cal-layout">
+        <!-- Current Month Working Days KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="glass-card p-3.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-sub2 uppercase">Current Month</span>
+                <span id="kpiMonthLabel" class="text-base font-extrabold text-acc mt-0.5 block">--</span>
+            </div>
+            <div class="glass-card p-3.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-sub2 uppercase">Total Working Days</span>
+                <span id="kpiTotalWorkDays" class="text-2xl font-black text-ink mt-0.5 block">0</span>
+            </div>
+            <div class="glass-card p-3.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-sub2 uppercase">Remaining Working Days</span>
+                <span id="kpiRemainingWorkDays" class="text-2xl font-black text-emr mt-0.5 block">0</span>
+            </div>
+            <div class="glass-card p-3.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-sub2 uppercase">Holidays (incl. Sat/Sun)</span>
+                <span id="kpiHolidayDays" class="text-2xl font-black text-ros mt-0.5 block">0</span>
+            </div>
+        </div>
 
-            <!-- LEFT: Calendar -->
-            <div class="cal-main">
-                <!-- Calendar Month Header Control -->
-                <div class="glass p-4 rounded-3xl mb-4 flex justify-between items-center">
-                    <button onclick="changeMonth(-1)" class="month-btn">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <h2 id="calendarMonthTitle" class="text-sm md:text-base font-extrabold text-acc tracking-wide uppercase">Month Year</h2>
-                    <button onclick="changeMonth(1)" class="month-btn">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
+        <!-- Collapsible Calendar Accordion (Closed by default) -->
+        <div class="glass rounded-3xl overflow-hidden">
+            <button type="button" onclick="toggleCalendarPanel()" class="w-full px-4 py-3.5 flex justify-between items-center hover:bg-white/40 transition">
+                <div class="flex items-center gap-2.5 text-left">
+                    <span class="w-8 h-8 rounded-xl bg-blue-100 text-acc flex items-center justify-center"><i class="fa-solid fa-calendar-days text-sm"></i></span>
+                    <h2 class="text-xs sm:text-sm font-extrabold text-ink">Calendar</h2>
                 </div>
+                <i id="calendarChevron" class="fa-solid fa-chevron-down text-sub transition-transform duration-200"></i>
+            </button>
 
-                <!-- Calendar Grid Container -->
-                <div class="glass p-4 rounded-3xl mb-6">
-                    <!-- Days of Week Header -->
-                    <div class="grid grid-cols-7 gap-1 text-center mb-3">
-                        <span class="text-xs font-extrabold text-ros uppercase">S</span>
-                        <span class="text-xs font-extrabold text-sub2 uppercase">M</span>
-                        <span class="text-xs font-extrabold text-sub2 uppercase">T</span>
-                        <span class="text-xs font-extrabold text-sub2 uppercase">W</span>
-                        <span class="text-xs font-extrabold text-sub2 uppercase">T</span>
-                        <span class="text-xs font-extrabold text-sub2 uppercase">F</span>
-                        <span class="text-xs font-extrabold text-sub2 uppercase">S</span>
+            <div id="calendarAccordionBody" class="hidden px-4 pb-4 pt-2 border-t border-slate-900/10">
+                <div class="cal-layout">
+                    <!-- LEFT: Calendar -->
+                    <div>
+                        <div class="glass-inset p-3 rounded-2xl mb-3 flex justify-between items-center">
+                            <button onclick="changeMonth(-1)" class="month-btn"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <h2 id="calendarMonthTitle" class="text-sm md:text-base font-extrabold text-acc tracking-wide uppercase">Month Year</h2>
+                            <button onclick="changeMonth(1)" class="month-btn"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        </div>
+
+                        <div class="glass-inset p-3 rounded-2xl mb-4 lg:mb-0">
+                            <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                                <span class="text-xs font-extrabold text-ros uppercase">S</span>
+                                <span class="text-xs font-extrabold text-sub2 uppercase">M</span>
+                                <span class="text-xs font-extrabold text-sub2 uppercase">T</span>
+                                <span class="text-xs font-extrabold text-sub2 uppercase">W</span>
+                                <span class="text-xs font-extrabold text-sub2 uppercase">T</span>
+                                <span class="text-xs font-extrabold text-sub2 uppercase">F</span>
+                                <span class="text-xs font-extrabold text-sub2 uppercase">S</span>
+                            </div>
+                            <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+                        </div>
                     </div>
-                    <!-- Days Matrix Grid -->
-                    <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5">
-                        <!-- Dynamic days load here -->
+
+                    <!-- RIGHT: Selected Date Details -->
+                    <div class="glass-inset p-3.5 rounded-2xl">
+                        <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10 gap-2">
+                            <h3 id="selectedDateHeader" class="text-xs font-bold text-acc uppercase tracking-wider">Select a date</h3>
+                            <span id="selectedDateBadge" class="pill-count text-[10px] px-2 py-0.5 rounded font-semibold whitespace-nowrap">0 Events</span>
+                        </div>
+                        <div id="selectedDateContent" class="space-y-3 max-h-96 overflow-y-auto">
+                            <p class="text-xs text-sub2 text-center py-4">Click any date in the calendar to inspect holidays or follow-ups.</p>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- RIGHT: Selected Date Details Section -->
-            <div class="cal-side glass p-4 rounded-3xl mb-6">
-                <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10 gap-2">
-                    <h3 id="selectedDateHeader" class="text-xs font-bold text-acc uppercase tracking-wider">Select a date to view details</h3>
-                    <span id="selectedDateBadge" class="pill-count text-[10px] px-2 py-0.5 rounded font-semibold whitespace-nowrap">No selection</span>
-                </div>
-                <div id="selectedDateContent" class="space-y-3">
-                    <p class="text-xs text-sub2 text-center py-4">Click any date in the calendar above to inspect holidays or follow-ups.</p>
+        <!-- Current Month FLS Target vs Achievement & DRR Section -->
+        <div class="glass p-3.5 sm:p-4 rounded-3xl">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3 pb-2 border-b border-slate-900/10">
+                <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-sub uppercase tracking-wider"><i class="fa-solid fa-bullseye mr-1.5 text-acc"></i>Current Month: FLS Target vs MTD Achievement</h3>
+                    <p class="text-[11px] text-sub2">FLS names and targets are fetched directly from the <b>Targets</b> tab in Google Sheets.</p>
                 </div>
             </div>
 
+            <div id="flsStatsGrid">
+                <p class="text-xs text-sub2 text-center py-6 col-span-full">Loading FLS performance data...</p>
+            </div>
         </div>
 
     </div>
 
-    <!-- Bottom Navigation Bar with Labels -->
+    <!-- Edit Target Modal (Current or Next Month) -->
+    <div id="targetModal" onclick="handleTargetBackdropClick(event)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-strong w-full max-w-md p-5 rounded-3xl space-y-4">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-900/10">
+                <h3 class="font-bold text-sm text-acc flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-emr"></i>
+                    <span>Edit FLS Target</span>
+                </h3>
+                <button type="button" onclick="closeTargetModal()" class="text-sub hover:text-slate-900 p-1" aria-label="Close">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="targetForm" onsubmit="submitTargetForm(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] font-bold text-sub uppercase mb-1">FLS Name</label>
+                    <input type="text" id="tFlsName" readonly class="glass-input w-full px-3 py-2 text-xs font-bold bg-slate-100/80">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-sub uppercase mb-1">Select Month (Current or Future)</label>
+                    <input type="month" id="tMonth" required onchange="prefillTargetForSelectedMonth()" class="glass-input w-full px-3 py-2 text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-acc uppercase mb-1">Target Amount (₹)</label>
+                    <input type="number" id="tAmount" min="0" required placeholder="e.g. 500000" class="glass-input w-full px-3 py-2 text-sm font-extrabold">
+                </div>
+
+                <div class="flex space-x-2 pt-2">
+                    <button type="button" onclick="closeTargetModal()" class="btn-glass btn-neutral w-1/2 py-2.5 rounded-xl text-xs font-semibold">Cancel</button>
+                    <button type="submit" id="saveTargetBtn" class="btn-glass btn-emerald w-1/2 py-2.5 rounded-xl text-xs font-extrabold">Save to Sheet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
     <nav class="glass nav-glass nav-wrap fixed bottom-3 left-4 right-4 mx-auto px-2 py-2 flex justify-around items-center z-40">
         <a href="index.html" class="nav-item text-sub hover:text-blue-800 flex flex-col items-center space-y-1">
             <i class="fa-solid fa-house text-base"></i>
@@ -259,19 +411,28 @@
             <span class="text-[10px] font-medium">Summary</span>
         </a>
         <a href="calendar.html" class="nav-item active text-acc flex flex-col items-center space-y-1">
-            <i class="fa-solid fa-calendar text-base"></i>
-            <span class="text-[10px] font-medium">Calendar</span>
+            <i class="fa-solid fa-chart-line text-base"></i>
+            <span class="text-[10px] font-medium">My Stats</span>
         </a>
     </nav>
 
-    <!-- JavaScript Logic -->
     <script>
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxot3Icntv6plIlm1q-V62facX6LT6EuTXKBiVvrXXfN_gi33wZZMByeMQuV8FMfyVqvQ/exec";
-        let leads = [];
-        let currentDate = new Date();
-        let selectedDateKey = '';
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyrAoyNexF5nhP_EnDUI-cy3ENfmnGoAxmVd4DMe9oVuw-VeaaA4Q_9feqk47pvBGTX/exec";
 
-        // Maharashtra Bank Holidays List
+        const TODAY = new Date();
+        const CURRENT_YEAR = TODAY.getFullYear();
+        const CURRENT_MONTH = TODAY.getMonth();
+        const CURRENT_MONTH_KEY = `${CURRENT_YEAR}-${String(CURRENT_MONTH + 1).padStart(2, '0')}`;
+
+        let leads = [];
+        let computedLeads = [];
+        let sheetTargets = [];
+        let calendarDate = new Date(CURRENT_YEAR, CURRENT_MONTH, 1);
+        let selectedDateKey = '';
+        let calendarOpen = false;
+        let popupTimer = null;
+
+        // Maharashtra Bank Holidays (2026 & indicative 2027 dates)
         const mhHolidays = {
             "2026-01-26": "Republic Day",
             "2026-02-19": "Shivaji Maharaj Jayanti",
@@ -290,132 +451,470 @@
             "2026-10-20": "Dussehra",
             "2026-11-09": "Diwali",
             "2026-11-24": "Guru Nanak Jayanti",
-            "2026-12-25": "Christmas"
+            "2026-12-25": "Christmas",
+            "2027-01-26": "Republic Day",
+            "2027-02-19": "Chhatrapati Shivaji Maharaj Jayanti",
+            "2027-03-06": "Maha Shivratri",
+            "2027-03-10": "Id-ul-Fitr (approx.)",
+            "2027-03-22": "Holi (Second Day)",
+            "2027-03-26": "Good Friday",
+            "2027-04-07": "Gudi Padwa",
+            "2027-04-14": "Dr. B. R. Ambedkar Jayanti",
+            "2027-04-15": "Ram Navami",
+            "2027-04-19": "Mahavir Jayanti",
+            "2027-05-01": "Maharashtra Day",
+            "2027-05-17": "Bakri Eid / Id-ul-Adha (approx.)",
+            "2027-05-20": "Buddha Purnima",
+            "2027-06-16": "Muharram (approx.)",
+            "2027-08-15": "Independence Day / Eid-e-Milad (approx.)",
+            "2027-08-19": "Parsi New Year (Shahenshahi)",
+            "2027-09-04": "Ganesh Chaturthi",
+            "2027-10-02": "Mahatma Gandhi Jayanti",
+            "2027-10-10": "Dussehra / Vijayadashami",
+            "2027-10-29": "Diwali (Laxmi Pujan)",
+            "2027-10-30": "Diwali (Balipratipada)",
+            "2027-11-14": "Guru Nanak Jayanti",
+            "2027-12-25": "Christmas"
         };
 
         window.onload = function() {
-            let today = new Date();
-            selectedDateKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            selectedDateKey = getLocalDateString(TODAY);
+            updateCurrentMonthWorkingDaysKPIs();
             fetchLeadsFromSheet();
         };
 
-        async function fetchLeadsFromSheet() {
-            try {
-                let response = await fetch(WEB_APP_URL);
-                let data = await response.json();
-                
-                leads = data.map((item, index) => ({
-                    id: item.id || (index + 1),
-                    sNo: item["Sr No"] || item.sNo || (index + 1),
-                    ctDate: item["CT Date"] || item.ctDate || "",
-                    unit: item["Unit"] || item.unit || "Mumbai-2",
-                    customerType: item["Customer Type"] || item.customerType || "Prime",
-                    custId: item["Cust ID (If UH Allows)"] !== undefined ? String(item["Cust ID (If UH Allows)"]) : (item.custId ? String(item.custId) : ""),
-                    customerName: item["Customer Name"] || item.customerName || "",
-                    callMeetingType: item["Call/Meeting Type"] || item.callMeetingType || "Dialer/Call",
-                    expectedPremium: item["Expected Premium"] || item.expectedPremium || "",
-                    planPitched: item["Plan Pitched"] || item.planPitched || "",
-                    status: item["CT/Lead Status"] || item.status || "New Lead",
-                    followupDate: item["Followup Date"] || item.followupDate || "",
-                    fls: item["FLS - Insurer"] || item.fls || "Mahfuz",
-                    remark: item["FLS Detailed Lead Remark & Date"] || item.remark || "",
-                    rmName: item["RM Name"] || item.rmName || "",
-                    vrbh: item["VRBH"] || item.vrbh || "Rahul",
-                    uhName: item["UH Name"] || item.uhName || "Amit Chodankar"
-                }));
+        function showSuccessPopup(msg = "Target Saved Successfully!") {
+            const el = document.getElementById('successPopup');
+            document.getElementById('successPopupMsg').innerText = msg;
+            el.classList.add('show');
+            if (popupTimer) clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => el.classList.remove('show'), 3200);
+        }
 
-                renderCalendar();
-                updateBadge();
-                showDateDetails(selectedDateKey);
-            } catch (error) {
-                console.error("Error loading calendar leads:", error);
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function getLocalDateString(dateInput) {
+            if (!dateInput) return "";
+            if (typeof dateInput === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+                return dateInput.trim();
+            }
+            let d = new Date(dateInput);
+            if (isNaN(d.getTime())) return "";
+            let year = d.getFullYear();
+            let month = String(d.getMonth() + 1).padStart(2, '0');
+            let day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function parseAmount(val) {
+            return parseFloat(String(val || '').replace(/[^0-9.]/g, '')) || 0;
+        }
+
+        function formatINR(num) {
+            return '₹' + Math.round(num || 0).toLocaleString('en-IN');
+        }
+
+        function normalizeMonthKey(rawMonth) {
+            const s = String(rawMonth || '').trim();
+            if (!s) return "";
+            if (/^\d{4}-\d{2}$/.test(s)) return s;
+            if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 7);
+            const d = new Date(s);
+            if (!isNaN(d.getTime())) {
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            }
+            return s;
+        }
+
+        function normalizeTargetsArray(rawTargets) {
+            if (!Array.isArray(rawTargets)) return [];
+            return rawTargets
+                .map(t => {
+                    if (Array.isArray(t)) {
+                        return {
+                            fls: String(t[0] || '').trim(),
+                            month: normalizeMonthKey(t[1]),
+                            target: parseAmount(t[2])
+                        };
+                    }
+                    return {
+                        fls: String(t.fls || t["FLS Name"] || t.name || '').trim(),
+                        month: normalizeMonthKey(t.month || t["Month"] || ''),
+                        target: parseAmount(t.target !== undefined ? t.target : (t["Target"] || 0))
+                    };
+                })
+                .filter(t => t.fls !== '');
+        }
+
+        function getTargetValue(flsName, monthKey) {
+            const flsLower = String(flsName || '').trim().toLowerCase();
+            const exact = sheetTargets.find(t =>
+                String(t.fls || '').trim().toLowerCase() === flsLower &&
+                normalizeMonthKey(t.month) === monthKey
+            );
+            if (exact) return Number(exact.target) || 0;
+
+            const blankMonth = sheetTargets.find(t =>
+                String(t.fls || '').trim().toLowerCase() === flsLower &&
+                String(t.month || '').trim() === ""
+            );
+            return blankMonth ? Number(blankMonth.target) || 0 : 0;
+        }
+
+        function openTargetModal(flsName) {
+            document.getElementById('tFlsName').value = flsName;
+            document.getElementById('tMonth').value = CURRENT_MONTH_KEY;
+            prefillTargetForSelectedMonth();
+            document.getElementById('targetModal').classList.remove('hidden');
+        }
+
+        function prefillTargetForSelectedMonth() {
+            const flsName = document.getElementById('tFlsName').value;
+            const monthKey = document.getElementById('tMonth').value || CURRENT_MONTH_KEY;
+            const existing = getTargetValue(flsName, monthKey);
+            document.getElementById('tAmount').value = existing > 0 ? existing : '';
+        }
+
+        function closeTargetModal() {
+            document.getElementById('targetModal').classList.add('hidden');
+        }
+
+        function handleTargetBackdropClick(event) {
+            if (event.target.id === 'targetModal') closeTargetModal();
+        }
+
+        async function submitTargetForm(event) {
+            event.preventDefault();
+            const fls = document.getElementById('tFlsName').value.trim();
+            const month = document.getElementById('tMonth').value.trim();
+            const target = Number(document.getElementById('tAmount').value) || 0;
+            const btn = document.getElementById('saveTargetBtn');
+
+            btn.disabled = true;
+            btn.innerText = 'Saving...';
+
+            try {
+                const res = await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "saveTarget",
+                        fls,
+                        month,
+                        target
+                    })
+                });
+                const json = await res.json();
+                if (json.status === "error") throw new Error(json.message || "Failed to save target");
+                if (Array.isArray(json.targets)) {
+                    sheetTargets = normalizeTargetsArray(json.targets);
+                } else {
+                    await fetchLeadsFromSheet();
+                }
+                closeTargetModal();
+                renderFlsStats();
+                showSuccessPopup(`Target Saved for ${fls} (${month})!`);
+            } catch (err) {
+                console.error("Target save error:", err);
+                alert("Error saving target to Google Sheet.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Save to Sheet';
             }
         }
 
+        function isClosedStatusText(rawStatus) {
+            const s = String(rawStatus || '').trim().toLowerCase();
+            return s === 'close' || s === 'closed' || s === 'closer' || s === 'closing' ||
+                s.includes('close') || s.includes('closer') || s.includes('closing');
+        }
+
+        function normalizeStatus(rawStatus) {
+            const cleaned = String(rawStatus || '').trim();
+            if (cleaned === '') return 'New Lead';
+            if (isClosedStatusText(cleaned)) return 'Closed';
+            return cleaned;
+        }
+
+        function applyDuplicateNameClosedRule(rawLeads) {
+            const nameCounts = {};
+            rawLeads.forEach(l => {
+                const key = String(l.customerName || '').trim().toLowerCase();
+                if (!key) return;
+                nameCounts[key] = (nameCounts[key] || 0) + 1;
+            });
+
+            return rawLeads.map(l => {
+                const key = String(l.customerName || '').trim().toLowerCase();
+                const isDuplicateName = key !== '' && nameCounts[key] > 1;
+                const lgLcUpper = String(l.lgLc || '').trim().toUpperCase();
+                const originallyClosed = isClosedStatusText(l.rawStatus);
+
+                let effectiveStatus = normalizeStatus(l.rawStatus);
+                if (isDuplicateName && originallyClosed && lgLcUpper !== 'LC') {
+                    effectiveStatus = 'Follow up';
+                }
+
+                return {
+                    ...l,
+                    status: effectiveStatus,
+                    isClosedEffective: effectiveStatus === 'Closed'
+                };
+            });
+        }
+
+        function isHolidayDate(year, month, day) {
+            const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const cellDate = new Date(year, month, day);
+            const dow = cellDate.getDay();
+            let reason = mhHolidays[dateKey] || "";
+
+            let isSecondOrFourthSat = false;
+            if (dow === 6) {
+                const satCount = Math.floor((day - 1) / 7) + 1;
+                if (satCount === 2) { isSecondOrFourthSat = true; if (!reason) reason = "2nd Saturday Bank Holiday"; }
+                if (satCount === 4) { isSecondOrFourthSat = true; if (!reason) reason = "4th Saturday Bank Holiday"; }
+            }
+            const isSunday = dow === 0;
+            if (isSunday && !reason) reason = "Sunday Weekly Off";
+
+            return { isHoliday: isSunday || isSecondOrFourthSat || Boolean(mhHolidays[dateKey]), reason };
+        }
+
+        function getMonthWorkingDaysStats(year, month) {
+            const totalDays = new Date(year, month + 1, 0).getDate();
+            const todayStart = new Date(CURRENT_YEAR, CURRENT_MONTH, TODAY.getDate());
+
+            let totalWorking = 0;
+            let remainingWorking = 0;
+            let holidayCount = 0;
+
+            for (let day = 1; day <= totalDays; day++) {
+                const info = isHolidayDate(year, month, day);
+                const cellDate = new Date(year, month, day);
+                if (info.isHoliday) {
+                    holidayCount++;
+                } else {
+                    totalWorking++;
+                    if (cellDate >= todayStart) {
+                        remainingWorking++;
+                    }
+                }
+            }
+
+            return { totalWorking, remainingWorking, holidayCount };
+        }
+
+        function updateCurrentMonthWorkingDaysKPIs() {
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const stats = getMonthWorkingDaysStats(CURRENT_YEAR, CURRENT_MONTH);
+
+            document.getElementById('kpiMonthLabel').innerText = `${monthNames[CURRENT_MONTH]} ${CURRENT_YEAR}`;
+            document.getElementById('kpiTotalWorkDays').innerText = stats.totalWorking;
+            document.getElementById('kpiRemainingWorkDays').innerText = stats.remainingWorking;
+            document.getElementById('kpiHolidayDays').innerText = stats.holidayCount;
+            return stats;
+        }
+
+        function toggleCalendarPanel() {
+            calendarOpen = !calendarOpen;
+            const body = document.getElementById('calendarAccordionBody');
+            const chevron = document.getElementById('calendarChevron');
+            body.classList.toggle('hidden', !calendarOpen);
+            chevron.style.transform = calendarOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (calendarOpen) {
+                renderCalendar();
+                showDateDetails(selectedDateKey);
+            }
+        }
+
+        async function fetchLeadsFromSheet() {
+            try {
+                const response = await fetch(WEB_APP_URL);
+                const json = await response.json();
+                const rawRows = Array.isArray(json) ? json : (json.rows || []);
+                const rawTargets = json.targets || json.targetsData || (json.data && json.data.targets) || [];
+                sheetTargets = normalizeTargetsArray(rawTargets);
+
+                leads = rawRows.map((item, index) => ({
+                    rowIndex: item._rowIndex || item.rowIndex || (index + 2),
+                    sNo: item["Sr No"] || (index + 1),
+                    ctDate: item["CT Date"] || "",
+                    unit: item["Unit"] || "Mumbai-2",
+                    customerType: item["Customer Type"] || "Prime",
+                    custId: item["Cust ID (If UH Allows)"] !== undefined ? String(item["Cust ID (If UH Allows)"]) : "",
+                    customerName: item["Customer Name"] || "",
+                    callMeetingType: item["Call/Meeting Type"] || "",
+                    expectedPremium: item["Expected Premium"] || "",
+                    planPitched: item["Plan Pitched"] || "",
+                    rawStatus: item["CT/Lead Status"] || "",
+                    status: normalizeStatus(item["CT/Lead Status"]),
+                    followupDate: item["Followup Date"] || "",
+                    fls: item["FLS - Insurer"] || "",
+                    remark: item["FLS Detailed Lead Remark & Date"] || "",
+                    rmName: item["RM Name"] || "",
+                    vrbh: item["VRBH"] || "",
+                    uhName: item["UH Name"] || "Amit Chodankar",
+                    lgLc: item["LG LC"] || ""
+                }));
+
+                computedLeads = applyDuplicateNameClosedRule(leads);
+
+                updateCurrentMonthWorkingDaysKPIs();
+                renderFlsStats();
+                updateBadge();
+                if (calendarOpen) {
+                    renderCalendar();
+                    showDateDetails(selectedDateKey);
+                }
+            } catch (error) {
+                console.error("Error loading leads:", error);
+                document.getElementById('flsStatsGrid').innerHTML = `<p class="text-xs text-ros text-center py-6 col-span-full">Failed to load data from Google Sheet.</p>`;
+            }
+        }
+
+        function renderFlsStats() {
+            const container = document.getElementById('flsStatsGrid');
+            const { remainingWorking } = getMonthWorkingDaysStats(CURRENT_YEAR, CURRENT_MONTH);
+
+            const flsMap = {};
+            sheetTargets.forEach(t => {
+                const flsName = String(t.fls || '').trim();
+                if (!flsName) return;
+                const key = flsName.toLowerCase();
+                if (!flsMap[key]) {
+                    flsMap[key] = { flsName, mtdAchieved: 0, closedCount: 0, totalLeads: 0 };
+                }
+            });
+
+            computedLeads.forEach(l => {
+                const flsName = String(l.fls || '').trim();
+                if (!flsName) return;
+                const key = flsName.toLowerCase();
+                if (!flsMap[key]) return;
+
+                flsMap[key].totalLeads++;
+                if (l.isClosedEffective) {
+                    const ctStr = getLocalDateString(l.ctDate);
+                    if (ctStr && ctStr.startsWith(CURRENT_MONTH_KEY)) {
+                        flsMap[key].mtdAchieved += parseAmount(l.expectedPremium);
+                        flsMap[key].closedCount++;
+                    }
+                }
+            });
+
+            const sortedFls = Object.values(flsMap).sort((a, b) => b.mtdAchieved - a.mtdAchieved || a.flsName.localeCompare(b.flsName));
+
+            if (sortedFls.length === 0) {
+                container.innerHTML = `<p class="text-xs text-sub2 text-center py-6 col-span-full">No FLS found in the <b>Targets</b> tab yet. Add rows (FLS Name, Month, Target) in Google Sheets and ensure Code.gs is redeployed as a New version.</p>`;
+                return;
+            }
+
+            container.innerHTML = sortedFls.map(item => {
+                const target = getTargetValue(item.flsName, CURRENT_MONTH_KEY);
+                const pct = target > 0 ? Math.round((item.mtdAchieved / target) * 100) : 0;
+                const barWidth = Math.min(100, Math.max(0, pct));
+                const balance = Math.max(0, target - item.mtdAchieved);
+                const drr = (target > 0 && remainingWorking > 0) ? (balance / remainingWorking) : 0;
+                const safeFls = item.flsName.replace(/'/g, "\\'");
+
+                return `
+                    <div class="glass-card p-4 rounded-2xl space-y-3">
+                        <div class="flex justify-between items-center gap-2 pb-2 border-b border-slate-900/10">
+                            <div class="min-w-0">
+                                <h4 class="text-sm font-extrabold text-ink truncate"><i class="fa-solid fa-user-tie text-acc mr-1.5"></i>${escapeHtml(item.flsName)}</h4>
+                                <p class="text-[10px] text-sub2">${item.closedCount} Closed (${CURRENT_MONTH_KEY}) | ${item.totalLeads} Total Leads</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="badge ${pct >= 100 ? 'badge-closed' : 'badge-new'} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${pct}%</span>
+                                <button type="button" onclick="openTargetModal('${safeFls}')" class="icon-btn edit" title="Edit Target">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs px-1">
+                            <span class="font-bold text-sub">Monthly Target</span>
+                            <span class="font-extrabold text-ink">${target > 0 ? formatINR(target) : 'Not Set'}</span>
+                        </div>
+
+                        <div class="prog-track">
+                            <div class="prog-fill" style="width: ${barWidth}%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="glass-inset p-2 rounded-xl">
+                                <span class="block text-[9px] font-bold text-sub2 uppercase">MTD Ach.</span>
+                                <span class="text-xs font-extrabold text-emr">${formatINR(item.mtdAchieved)}</span>
+                            </div>
+                            <div class="glass-inset p-2 rounded-xl">
+                                <span class="block text-[9px] font-bold text-sub2 uppercase">% Ach.</span>
+                                <span class="text-xs font-extrabold text-acc">${pct}%</span>
+                            </div>
+                            <div class="glass-inset p-2 rounded-xl">
+                                <span class="block text-[9px] font-bold text-sub2 uppercase">Req. DRR</span>
+                                <span class="text-xs font-extrabold text-amb">${formatINR(drr)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function changeMonth(direction) {
-            currentDate.setMonth(currentDate.getMonth() + direction);
-            renderCalendar();
+            calendarDate.setMonth(calendarDate.getMonth() + direction);
+            if (calendarOpen) renderCalendar();
         }
 
         function renderCalendar() {
             const grid = document.getElementById('calendarDaysGrid');
             grid.innerHTML = '';
 
-            let year = currentDate.getFullYear();
-            let month = currentDate.getMonth();
-
+            const year = calendarDate.getFullYear();
+            const month = calendarDate.getMonth();
             const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
             document.getElementById('calendarMonthTitle').innerText = `${monthNames[month]} ${year}`;
 
-            let firstDayIndex = new Date(year, month, 1).getDay();
-            let totalDays = new Date(year, month + 1, 0).getDate();
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const totalDays = new Date(year, month + 1, 0).getDate();
 
-            let followupMap = {};
-            leads.forEach(l => {
-                if (l.followupDate) {
-                    let fDateClean = l.followupDate.split('T')[0];
-                    if (!followupMap[fDateClean]) {
-                        followupMap[fDateClean] = [];
-                    }
+            const followupMap = {};
+            computedLeads.forEach(l => {
+                const fDateClean = getLocalDateString(l.followupDate);
+                if (fDateClean) {
+                    if (!followupMap[fDateClean]) followupMap[fDateClean] = [];
                     followupMap[fDateClean].push(l);
                 }
             });
 
-            // Blank spaces for offset
             for (let i = 0; i < firstDayIndex; i++) {
-                let emptyCell = document.createElement('div');
+                const emptyCell = document.createElement('div');
                 emptyCell.className = "cal-cell cal-empty rounded-xl";
                 grid.appendChild(emptyCell);
             }
 
-            // Render days
             for (let day = 1; day <= totalDays; day++) {
-                let dayStr = String(day).padStart(2, '0');
-                let monthStr = String(month + 1).padStart(2, '0');
-                let dateKey = `${year}-${monthStr}-${dayStr}`;
+                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const { isHoliday } = isHolidayDate(year, month, day);
+                const hasFollowup = Boolean(followupMap[dateKey] && followupMap[dateKey].length > 0);
 
-                let cellDate = new Date(year, month, day);
-                let dayOfWeek = cellDate.getDay();
-
-                let isSecondOrFourthSat = false;
-                if (dayOfWeek === 6) {
-                    let satCount = Math.floor((day - 1) / 7) + 1;
-                    if (satCount === 2 || satCount === 4) {
-                        isSecondOrFourthSat = true;
-                    }
-                }
-
-                let isSunday = (dayOfWeek === 0);
-                let holidayReason = mhHolidays[dateKey];
-                let isHoliday = isSunday || isSecondOrFourthSat || holidayReason;
-
-                let dayFollowups = followupMap[dateKey] || [];
-                let hasFollowup = dayFollowups.length > 0;
-
-                let cell = document.createElement('div');
-                
                 let bgClass = "cal-day";
                 let textStyle = "font-semibold text-ink";
+                if (isHoliday) textStyle = "text-ros font-extrabold text-sm";
+                if (hasFollowup) textStyle = "text-emr font-extrabold text-sm underline decoration-emerald-600 underline-offset-4";
+                if (dateKey === selectedDateKey) bgClass += " cal-selected";
 
-                if (isHoliday) {
-                    textStyle = "text-ros font-extrabold text-sm";
-                }
-
-                if (hasFollowup) {
-                    textStyle = "text-emr font-extrabold text-sm underline decoration-emerald-600 underline-offset-4";
-                }
-
-                if (dateKey === selectedDateKey) {
-                    bgClass += " cal-selected";
-                }
-
+                const cell = document.createElement('div');
                 cell.className = `cal-cell rounded-xl flex flex-col items-center justify-center cursor-pointer relative ${bgClass}`;
                 cell.onclick = () => {
                     selectedDateKey = dateKey;
                     renderCalendar();
                     showDateDetails(dateKey);
                 };
-
                 cell.innerHTML = `
                     <span class="${textStyle}">${day}</span>
                     <div class="flex space-x-1 mt-0.5">
@@ -423,7 +922,6 @@
                         ${hasFollowup ? '<span class="w-1.5 h-1.5 bg-emerald-600 rounded-full"></span>' : ''}
                     </div>
                 `;
-
                 grid.appendChild(cell);
             }
         }
@@ -436,80 +934,55 @@
             header.innerText = `Details for ${dateKey}`;
             content.innerHTML = '';
 
-            let holidayReason = mhHolidays[dateKey];
-            let cellDate = new Date(dateKey);
-            let dayOfWeek = cellDate.getDay();
-            if (!holidayReason) {
-                if (dayOfWeek === 0) holidayReason = "Sunday Weekly Off";
-                else if (dayOfWeek === 6) {
-                    let dayNum = parseInt(dateKey.split('-')[2]);
-                    let satCount = Math.floor((dayNum - 1) / 7) + 1;
-                    if (satCount === 2) holidayReason = "2nd Saturday Bank Holiday";
-                    if (satCount === 4) holidayReason = "4th Saturday Bank Holiday";
-                }
-            }
+            const [y, m, d] = dateKey.split('-').map(Number);
+            const { reason: holidayReason } = isHolidayDate(y, m - 1, d);
+            const dayFollowups = computedLeads.filter(l => getLocalDateString(l.followupDate) === dateKey);
 
-            let dayFollowups = leads.filter(l => l.followupDate && l.followupDate.split('T')[0] === dateKey);
-
-            let totalItemsCount = (holidayReason ? 1 : 0) + dayFollowups.length;
-            badge.innerText = `${totalItemsCount} Event(s)`;
+            badge.innerText = `${(holidayReason ? 1 : 0) + dayFollowups.length} Event(s)`;
 
             if (holidayReason) {
-                let holCard = document.createElement('div');
+                const holCard = document.createElement('div');
                 holCard.className = "holiday-card p-3 rounded-2xl text-xs flex items-center space-x-3";
                 holCard.innerHTML = `
-                    <div class="holiday-icon w-8 h-8 rounded-full flex items-center justify-center font-bold">
+                    <div class="holiday-icon w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">
                         <i class="fa-solid fa-calendar-xmark"></i>
                     </div>
                     <div>
                         <span class="block text-[10px] text-ros uppercase font-bold">Holiday / Event</span>
-                        <h4 class="font-extrabold text-ink text-sm">${holidayReason}</h4>
+                        <h4 class="font-extrabold text-ink text-sm">${escapeHtml(holidayReason)}</h4>
                     </div>
                 `;
                 content.appendChild(holCard);
             }
 
             if (dayFollowups.length > 0) {
-                let fTitle = document.createElement('p');
+                const fTitle = document.createElement('p');
                 fTitle.className = "text-[11px] font-bold text-sub2 uppercase tracking-wider pt-1";
                 fTitle.innerText = `Follow-up Leads (${dayFollowups.length})`;
                 content.appendChild(fTitle);
 
                 dayFollowups.forEach(lead => {
                     let badgeColor = 'badge-follow';
-                    let currentStatus = (lead.status || '').toLowerCase();
-                    if(currentStatus.includes('close')) badgeColor = 'badge-closed';
-                    else if(currentStatus.includes('new')) badgeColor = 'badge-new';
+                    const st = (lead.status || '').toLowerCase();
+                    if (st.includes('close')) badgeColor = 'badge-closed';
+                    else if (st.includes('new')) badgeColor = 'badge-new';
+                    const phoneNum = lead.custId ? String(lead.custId).trim() : '';
 
-                    let phoneNum = lead.custId ? String(lead.custId).trim() : '';
-
-                    let card = document.createElement('div');
+                    const card = document.createElement('div');
                     card.className = "glass-card p-3 rounded-2xl flex flex-col space-y-2 text-xs";
                     card.innerHTML = `
                         <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <h4 class="font-extrabold text-base text-ink tracking-tight">${lead.customerName || 'N/A'}</h4>
-                                <p class="text-sub mt-0.5"><i class="fa-solid fa-id-badge text-[10px] mr-1 text-emr"></i><span class="text-ink font-semibold">${phoneNum || 'No Number'}</span> | <i class="fa-solid fa-location-dot ml-1"></i> ${lead.unit || 'Mumbai-2'}</p>
+                            <div class="min-w-0">
+                                <h4 class="font-extrabold text-sm text-ink truncate">${escapeHtml(lead.customerName || 'N/A')}</h4>
+                                <p class="text-sub mt-0.5 text-[11px]"><i class="fa-solid fa-id-badge text-[10px] mr-1 text-emr"></i>${escapeHtml(phoneNum || 'No Number')}</p>
                             </div>
-                            <span class="badge text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${lead.status || 'N/A'}</span>
+                            <span class="badge text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor} shrink-0">${escapeHtml(lead.status)}</span>
                         </div>
                         <div class="glass-inset grid grid-cols-2 gap-1 p-2 rounded-xl text-[11px] text-sub">
-                            <div><b>FLS:</b> <span class="text-acc font-semibold">${lead.fls || 'N/A'}</span></div>
-                            <div><b>Exp. Premium:</b> ₹${lead.expectedPremium || '0'}</div>
-                            <div><b>RM:</b> ${lead.rmName || '-'}</div>
-                            <div><b>VRBH:</b> <span class="text-amb font-semibold">${lead.vrbh || '-'}</span></div>
-                            <div class="col-span-2 text-acc"><b>Plan:</b> ${lead.planPitched || 'N/A'}</div>
-                        </div>
-                        <div class="flex justify-between items-center pt-1">
-                            <div class="flex space-x-2">
-                                ${phoneNum !== '' ? `
-                                <a href="tel:${phoneNum}" class="btn-glass btn-emerald px-2.5 py-1 rounded-xl font-semibold flex items-center space-x-1">
-                                    <i class="fa-solid fa-phone text-[10px]"></i> <span>Call</span>
-                                </a>
-                                <a href="https://wa.me/91${phoneNum}?text=Hello%20${encodeURIComponent(lead.customerName || '')},%20regarding%20your%20follow-up..." target="_blank" class="btn-glass btn-green px-2.5 py-1 rounded-xl font-semibold flex items-center space-x-1">
-                                    <i class="fa-brands fa-whatsapp"></i> <span>Msg</span>
-                                </a>` : `<span class="text-[10px] text-sub2 italic">No phone available</span>`}
-                            </div>
+                            <div><b>FLS:</b> <span class="text-acc font-semibold">${escapeHtml(lead.fls || 'N/A')}</span></div>
+                            <div><b>Exp. Prem:</b> ₹${escapeHtml(lead.expectedPremium || '0')}</div>
+                            <div><b>RM:</b> ${escapeHtml(lead.rmName || '-')}</div>
+                            <div><b>VRBH:</b> <span class="text-amb font-semibold">${escapeHtml(lead.vrbh || '-')}</span></div>
                         </div>
                     `;
                     content.appendChild(card);
@@ -517,13 +990,14 @@
             }
 
             if (!holidayReason && dayFollowups.length === 0) {
-                content.innerHTML += `<p class="text-xs text-sub2 text-center py-4">No follow-ups or holidays on this date.</p>`;
+                content.innerHTML = `<p class="text-xs text-sub2 text-center py-4">No follow-ups or holidays on this date.</p>`;
             }
         }
 
         function updateBadge() {
-            const followupCount = leads.filter(l => (l.status || '').toLowerCase().includes('follow')).length;
-            document.getElementById('badgeCount').innerText = followupCount;
+            const todayStr = getLocalDateString(TODAY);
+            const todayFollowupCount = computedLeads.filter(l => getLocalDateString(l.followupDate) === todayStr).length;
+            document.getElementById('badgeCount').innerText = todayFollowupCount;
         }
     </script>
 </body>
