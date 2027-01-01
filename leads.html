@@ -20,7 +20,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ===== text colors (high contrast on frost glass) ===== */
         .text-ink  { color: #07102b; }
         .text-sub  { color: #334155; }
         .text-sub2 { color: #475569; }
@@ -62,14 +61,14 @@
             box-shadow: 0 10px 30px rgba(30, 58, 138, 0.18), inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(255,255,255,0.5);
         }
         .glass-strong {
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.92);
             -webkit-backdrop-filter: blur(34px) saturate(190%);
             backdrop-filter: blur(34px) saturate(190%);
             border: 1px solid rgba(255, 255, 255, 1);
             box-shadow: 0 24px 70px rgba(30, 58, 138, 0.3), inset 0 1px 0 #ffffff;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.72);
             -webkit-backdrop-filter: blur(16px) saturate(170%);
             backdrop-filter: blur(16px) saturate(170%);
             border: 1px solid rgba(255, 255, 255, 0.95);
@@ -77,15 +76,54 @@
             transition: transform .2s ease, box-shadow .2s ease;
         }
         .glass-card:hover { box-shadow: 0 12px 30px rgba(30, 58, 138, 0.22), inset 0 1px 0 #ffffff; }
+
+        /* ===== CLOSED LEAD HIGHLIGHTED CARD ===== */
+        .glass-card.card-closed {
+            background: linear-gradient(135deg, rgba(209, 250, 229, 0.92), rgba(236, 253, 245, 0.88));
+            border: 1.5px solid #10b981;
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.25), inset 0 1px 0 #ffffff;
+        }
+
         .glass-inset {
             background: rgba(255, 255, 255, 0.72);
             border: 1px solid rgba(15, 23, 42, 0.1);
             box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
         }
 
+        /* ================= LIST VIEW MODE ================= */
+        #leadsListContainer.list-mode {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #leadsListContainer.list-mode .glass-card {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+        }
+        #leadsListContainer.list-mode .lead-header {
+            flex: 1 1 230px;
+            min-width: 210px;
+        }
+        #leadsListContainer.list-mode .lead-details {
+            flex: 2 1 420px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 6px 12px;
+            padding: 8px 12px;
+        }
+        #leadsListContainer.list-mode .lead-actions {
+            border-top: none;
+            padding-top: 0;
+            flex: 0 0 auto;
+            gap: 10px;
+        }
+
         /* ================= INPUTS ================= */
         .glass-input {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             border: 1px solid rgba(15, 23, 42, 0.2);
             border-radius: 12px;
             color: #07102b;
@@ -136,14 +174,151 @@
         .icon-btn.edit:hover { color: #1d4ed8; background: #eff6ff; border-color: rgba(29,78,216,0.4); }
         .icon-btn.del:hover  { color: #be123c; background: #fff1f2; border-color: rgba(190,18,60,0.4); }
 
+        .view-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #1e293b;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+        .view-toggle-btn:hover,
+        .view-toggle-btn.active {
+            background: #1d4ed8;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+
+        /* ================= EXCEL GRID FOR BULK PASTE ================= */
+        .excel-wrap {
+            overflow: auto;
+            max-height: 52vh;
+            border: 1.5px solid #94a3b8;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+        .excel-table {
+            border-collapse: collapse;
+            font-size: 11px;
+            white-space: nowrap;
+            min-width: 100%;
+        }
+        .excel-table th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #1e3a8a;
+            color: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            font-weight: 700;
+            text-align: left;
+        }
+        .excel-table th.row-num,
+        .excel-table td.row-num {
+            position: sticky;
+            left: 0;
+            z-index: 11;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 700;
+            text-align: center;
+            min-width: 38px;
+        }
+        .excel-table th.row-num { z-index: 12; background: #0f172a; color: #fff; }
+        .excel-table td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 8px;
+            color: #0f172a;
+            min-width: 110px;
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: #ffffff;
+        }
+        .excel-table tr:nth-child(even) td:not(.row-num) { background: #f8fafc; }
+        .excel-table tr:hover td:not(.row-num) { background: #eff6ff; }
+
+        /* ================= GREEN SUCCESS POPUP ================= */
+        #successPopup {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            z-index: 9999;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(4, 120, 87, 0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+            border: 1px solid rgba(255,255,255,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #successPopup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ================= FLS FILTER CHIPS ================= */
+        .fls-chip {
+            background: rgba(255, 255, 255, 0.78);
+            color: #334155;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all .18s ease;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
+        }
+        .fls-chip:hover {
+            border-color: #1d4ed8;
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+        .fls-chip.active {
+            background: linear-gradient(180deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.5);
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+        }
+        .fls-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+        }
+
         /* ================= STATUS BADGES ================= */
         .badge { box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); border: 1px solid transparent; }
         .badge-default { background: rgba(100,116,139,0.18); color: #1e293b; border-color: rgba(100,116,139,0.45); }
         .badge-new     { background: rgba(99,102,241,0.16); color: #3730a3; border-color: rgba(99,102,241,0.5); }
         .badge-follow  { background: rgba(245,158,11,0.24); color: #78350f; border-color: rgba(180,83,9,0.55); }
         .badge-nc      { background: rgba(168,85,247,0.16); color: #581c87; border-color: rgba(147,51,234,0.5); }
-        .badge-closed  { background: rgba(14,165,233,0.17); color: #0c4a6e; border-color: rgba(2,132,199,0.5); }
         .badge-ni      { background: rgba(244,63,94,0.15); color: #881337; border-color: rgba(225,29,72,0.5); }
+        .badge-closed  {
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            border-color: #065f46;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+            letter-spacing: 0.03em;
+        }
 
         /* ================= NAV ================= */
         .nav-glass { border-radius: 26px; }
@@ -155,30 +330,38 @@
         }
 
         /* ================= RESPONSIVE LAYOUT ================= */
-        .page-wrap { width: 100%; max-width: 28rem; margin-left: auto; margin-right: auto; }
+        .page-wrap { width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto; }
         .nav-wrap { max-width: 28rem; }
-        @media (min-width: 768px) {
-            .page-wrap { max-width: none; }
-            .nav-wrap { max-width: 34rem; }
+        #leadsListContainer {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 640px) {
             #leadsListContainer {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
                 gap: 16px;
             }
-            #leadsListContainer > * { margin: 0 !important; }
-            #leadsListContainer > p { grid-column: 1 / -1; }
+        }
+        @media (min-width: 768px) {
+            .nav-wrap { max-width: 34rem; }
             #searchInput { font-size: 13px; padding-top: 10px; padding-bottom: 10px; }
         }
-        @media (min-width: 1024px) { html { font-size: 17px; } }
+        #leadsListContainer > p { grid-column: 1 / -1; }
 
-        /* ================= MISC ================= */
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::selection { background: rgba(29,78,216,0.25); }
     </style>
 </head>
 <body class="text-ink min-h-screen pb-32">
+
+    <!-- GREEN SUCCESS POPUP -->
+    <div id="successPopup">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="successPopupMsg">Data Saved Successfully!</span>
+    </div>
 
     <!-- LIQUID BACKDROP -->
     <div class="lg-backdrop" aria-hidden="true">
@@ -189,43 +372,58 @@
     </div>
 
     <!-- FLOATING TOP HEADER BAR -->
-    <div class="sticky top-3 z-40 px-4 md:px-8 mb-3">
-        <div class="page-wrap glass rounded-2xl px-4 py-2.5 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <a href="index.html" class="text-lg text-sub hover:text-blue-800"><i class="fa-solid fa-arrow-left"></i></a>
-                <span id="pageHeaderTitle" class="text-xs font-bold text-acc">Leads Directory (28 Columns)</span>
+    <div class="sticky top-3 z-40 px-3 sm:px-4 md:px-8 mb-3">
+        <div class="page-wrap glass rounded-2xl px-3 sm:px-4 py-2.5 flex justify-between items-center gap-2">
+            <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+                <a href="index.html" class="text-base sm:text-lg text-sub hover:text-blue-800 shrink-0"><i class="fa-solid fa-arrow-left"></i></a>
+                <span id="pageHeaderTitle" class="text-xs sm:text-sm font-extrabold text-acc truncate">Leads Directory</span>
             </div>
-            <div class="flex items-center space-x-2">
-                <button onclick="openBulkModal()" class="btn-glass btn-indigo text-xs font-bold px-3 py-1.5 rounded-xl flex items-center space-x-1">
+            <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+                <button onclick="openBulkModal()" class="btn-glass btn-indigo text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center space-x-1">
                     <i class="fa-solid fa-file-excel text-[10px]"></i> <span>Bulk Paste</span>
                 </button>
-                <button onclick="exportToCSV()" class="btn-glass btn-emerald text-xs font-bold px-3 py-1.5 rounded-xl flex items-center space-x-1">
+                <button onclick="exportToCSV()" class="btn-glass btn-emerald text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center space-x-1">
                     <i class="fa-solid fa-download text-[10px]"></i> <span>Export</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <div class="page-wrap p-4 md:px-8 pt-1">
+    <div class="page-wrap px-3 sm:px-4 md:px-8 pt-1">
 
-        <!-- Search & Filter Bar -->
-        <div class="glass p-3 rounded-3xl mb-4">
+        <!-- Search & FLS Filter Bar -->
+        <div class="glass p-3 rounded-3xl mb-4 space-y-2.5">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-sub">
                     <i class="fa-solid fa-magnifying-glass text-xs"></i>
                 </span>
-                <input type="text" id="searchInput" onkeyup="filterLeads()" class="glass-input w-full pl-9 pr-4 py-2 text-xs" placeholder="Search by FLS, RM, or Client...">
+                <input type="text" id="searchInput" oninput="filterLeads()" class="glass-input w-full pl-9 pr-4 py-2 text-xs" placeholder="Search by FLS, RM, Client Name, Phone or LG LC...">
+            </div>
+
+            <!-- Dynamic FLS Quick Filter Chips -->
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold text-sub uppercase shrink-0"><i class="fa-solid fa-filter mr-1 text-acc"></i>FLS:</span>
+                <div id="flsFilterContainer" class="fls-scroll w-full">
+                    <button type="button" onclick="setFlsFilter('All')" class="fls-chip active">All FLS</button>
+                </div>
             </div>
         </div>
 
         <!-- Leads List Container -->
-        <div class="glass p-4 rounded-3xl mb-6">
-            <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10">
+        <div class="glass p-3 sm:p-4 rounded-3xl mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3 pb-2 border-b border-slate-900/10">
                 <h3 id="tableTitle" class="text-xs font-bold text-sub uppercase tracking-wider">All Leads Card View (Latest First)</h3>
-                <span id="leadCountBadge" class="text-[11px] text-acc font-semibold">0 Leads</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="viewToggleBtn" onclick="toggleViewMode()" class="view-toggle-btn">
+                        <i class="fa-solid fa-list"></i>
+                        <span id="viewToggleLabel">List View</span>
+                    </button>
+                    <button type="button" onclick="fetchLeadsFromSheet()" class="text-[11px] font-semibold text-sub hover:text-acc"><i class="fa-solid fa-rotate-right mr-1"></i>Refresh</button>
+                    <span id="leadCountBadge" class="text-[11px] text-acc font-bold bg-blue-100/80 px-2.5 py-0.5 rounded-full">0 Leads</span>
+                </div>
             </div>
 
-            <div id="leadsListContainer" class="space-y-3">
+            <div id="leadsListContainer">
                 <p class="text-xs text-sub text-center py-4">Loading leads from Google Sheet...</p>
             </div>
         </div>
@@ -240,36 +438,69 @@
         </button>
     </div>
 
-    <!-- Excel Bulk Paste Modal -->
-    <div id="bulkModal" class="hidden fixed inset-0 bg-slate-900/25 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-strong w-full max-w-lg md:max-w-2xl p-5 rounded-3xl my-8">
+    <!-- Excel-Style Bulk Paste Modal (Full 29-Column Grid Preview) -->
+    <div id="bulkModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="glass-strong w-full max-w-6xl p-4 sm:p-5 rounded-3xl my-4 max-h-[94vh] flex flex-col">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10">
-                <h3 class="font-bold text-sm text-acc2"><i class="fa-solid fa-file-excel mr-1"></i> Bulk Paste from Excel</h3>
-                <button onclick="toggleBulkModal()" class="text-sub hover:text-blue-800"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="space-y-3">
-                <p class="text-[11px] text-sub">Excel se rows copy karke yahan direct paste karein (Tab-separated values / 28 columns format). Header row skip ho jayegi agar match ho.</p>
-                <textarea id="bulkPasteArea" rows="6" class="glass-input w-full p-2.5 text-xs" placeholder="Yahan Excel ka data paste karein..."></textarea>
-                <div class="flex space-x-2 pt-2">
-                    <button type="button" onclick="toggleBulkModal()" class="btn-glass btn-neutral w-1/2 font-semibold py-2 rounded-xl text-xs">Cancel</button>
-                    <button type="button" onclick="processBulkPaste()" class="btn-glass btn-indigo w-1/2 font-extrabold py-2 rounded-xl text-xs">Upload Bulk Leads</button>
+                <div>
+                    <h3 class="font-bold text-sm sm:text-base text-acc2"><i class="fa-solid fa-table mr-1.5 text-emr"></i>Bulk Paste — Excel Sheet Preview (29 Columns)</h3>
+                    <p class="text-[11px] text-sub">Copy rows from Excel and paste below to preview them in an Excel-style grid.</p>
                 </div>
+                <button onclick="toggleBulkModal()" class="text-sub hover:text-blue-800 p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="mb-3">
+                <textarea id="bulkPasteArea" rows="3" oninput="renderExcelPreview()" onpaste="setTimeout(renderExcelPreview, 50)" class="glass-input w-full p-2.5 text-xs font-mono" placeholder="Paste Excel rows here (Ctrl+V)..."></textarea>
+            </div>
+
+            <div class="flex justify-between items-center mb-1.5">
+                <span id="bulkPreviewCount" class="text-[11px] font-bold text-sub">0 rows ready to upload</span>
+                <button type="button" onclick="clearBulkPaste()" class="text-[11px] font-semibold text-ros hover:underline"><i class="fa-solid fa-eraser mr-1"></i>Clear Grid</button>
+            </div>
+
+            <!-- Excel Sheet Grid -->
+            <div class="excel-wrap mb-3 flex-1">
+                <table class="excel-table" id="excelPreviewTable">
+                    <thead id="excelPreviewHead"></thead>
+                    <tbody id="excelPreviewBody">
+                        <tr>
+                            <td colspan="30" class="text-center text-slate-400 py-8 italic">Paste rows from Excel to see the sheet preview here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="bulkStatusText" class="text-xs font-bold text-acc mb-2 hidden"></div>
+            <div class="flex space-x-2 pt-2 border-t border-slate-900/10">
+                <button type="button" onclick="toggleBulkModal()" class="btn-glass btn-neutral w-1/3 sm:w-1/4 font-semibold py-2.5 rounded-xl text-xs">Cancel</button>
+                <button type="button" id="bulkUploadBtn" onclick="processBulkPaste()" class="btn-glass btn-emerald w-2/3 sm:w-3/4 font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Upload All Rows to Google Sheet</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Comprehensive 28 Fields Add/Edit Modal -->
-    <div id="formModal" class="hidden fixed inset-0 bg-slate-900/25 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-strong w-full max-w-lg md:max-w-3xl p-5 rounded-3xl my-8 max-h-[90vh] overflow-y-auto">
+    <!-- Comprehensive 29 Fields Add/Edit Modal -->
+    <div id="formModal" class="hidden fixed inset-0 bg-slate-900/30 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-strong w-full max-w-lg md:max-w-3xl p-4 sm:p-5 rounded-3xl my-6 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10">
-                <h3 id="formModalTitle" class="font-bold text-sm text-acc">Add New Lead (28 Fields)</h3>
+                <h3 id="formModalTitle" class="font-bold text-sm text-acc">Add New Lead (29 Fields)</h3>
                 <button onclick="toggleFormModal()" class="text-sub hover:text-blue-800"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form id="leadForm" onsubmit="handleFormSubmit(event)" class="space-y-3">
-                <input type="hidden" id="editLeadId">
                 <input type="hidden" id="editRowIndex">
 
-                <div class="grid grid-cols-2 gap-2">
+                <!-- Datalist for FLS (Dropdown + Manual Typing, A-Z) -->
+                <datalist id="flsOptions">
+                    <option value="Dhirendra"></option>
+                    <option value="Jitesh"></option>
+                    <option value="Mahfuz"></option>
+                    <option value="Neha"></option>
+                    <option value="Rehan"></option>
+                </datalist>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">1. Sr No</label>
                         <input type="text" id="fSrNo" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Auto Sr No">
@@ -278,20 +509,15 @@
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">2. CT Date</label>
                         <input type="date" id="fCtDate" required class="glass-input w-full px-2.5 py-1.5 text-xs">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">3. Unit</label>
                         <input type="text" id="fUnit" value="Mumbai-2" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Unit">
                     </div>
+
                     <div>
                         <label class="block text-[10px] font-bold text-amb uppercase mb-1">4. Customer Type</label>
                         <input type="text" id="fCustomerType" value="Prime" readonly class="glass-input w-full px-2.5 py-1.5 text-xs cursor-not-allowed font-semibold">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-acc uppercase mb-1">5. Cust ID / Phone</label>
                         <input type="text" id="fCustId" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="10-digit Phone/ID">
@@ -300,77 +526,81 @@
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">6. Customer Name</label>
                         <input type="text" id="fCustomerName" required class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Client Name">
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-amb uppercase mb-1">7. Call/Meeting Type</label>
-                        <input type="text" id="fCallMeetingType" value="Dialer/Call" readonly class="glass-input w-full px-2.5 py-1.5 text-xs cursor-not-allowed font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] font-bold text-sub uppercase mb-1">8. Profiled RM Y/N</label>
-                        <select id="fProfiledRM" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
-                            <option value="N">N</option>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">7. Call/Meeting Type</label>
+                        <select id="fCallMeetingType" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="Dialer">Dialer</option>
+                            <option value="F2F">F2F</option>
+                            <option value="Teams Call">Teams Call</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">8. Profiled RM Y/N</label>
+                        <select id="fProfiledRM" class="glass-input w-full px-2.5 py-1.5 text-xs">
+                            <option value=""></option>
+                            <option value="N">N</option>
+                            <option value="Y">Y</option>
+                        </select>
+                    </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">9. Illustration sent</label>
                         <select id="fIllustration" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
+
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">10. F2F Done</label>
                         <select id="fF2F" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
                             <option value="Teams call">Teams call</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">11. CRM Y/N</label>
                         <select id="fCrmYN" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">12. CRM If N - Reason</label>
                         <input type="text" id="fCrmReason" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Reason if N">
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">13. Income Slab</label>
-                        <input type="text" id="fIncomeSlab" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Income Slab">
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">13. Income Slab</label>
+                        <select id="fIncomeSlab" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="1-3 L">1-3 L</option>
+                            <option value="3-5L">3-5L</option>
+                            <option value="5-7.5 L">5-7.5 L</option>
+                            <option value="7.5-10 L">7.5-10 L</option>
+                            <option value="10-15 L">10-15 L</option>
+                            <option value="15-25 L">15-25 L</option>
+                            <option value="25-50 L">25-50 L</option>
+                        </select>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">14. Customer A/C Bal / CC LIM / FD</label>
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">14. A/C Bal / CC LIM / FD</label>
                         <input type="text" id="fAcBal" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Balance details">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">15. Premium Pitched</label>
                         <input type="text" id="fPremPitched" onblur="formatInputCurrency(this)" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="1,00,000">
                     </div>
+
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">16. Expected Premium</label>
                         <input type="text" id="fExpPremium" onblur="formatInputCurrency(this)" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="1,00,000">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">17. Plan Pitched</label>
                         <input type="text" id="fPlanPitched" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Plan Pitched">
@@ -378,91 +608,85 @@
                     <div>
                         <label class="block text-[10px] font-bold text-acc uppercase mb-1">18. CT/Lead Status</label>
                         <select id="fStatus" required class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
-                            <option value="Follow up">Follow up</option>
-                            <option value="No Contact">No Contact</option>
                             <option value="Closed">Closed</option>
-                            <option value="Not Interested">Not Interested</option>
+                            <option value="Follow up">Follow up</option>
                             <option value="New Lead">New Lead</option>
+                            <option value="No Contact">No Contact</option>
+                            <option value="Not Interested">Not Interested</option>
                         </select>
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[9px] font-bold text-acc uppercase mb-1">19. NI/NC VRBH/UH Informed</label>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">19. NI/NC VRBH/UH Informed</label>
                         <select id="fVrbhInformed" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">20. Followup Date</label>
                         <input type="date" id="fFollowupDate" class="glass-input w-full px-2.5 py-1.5 text-xs">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">21. FLS - Insurer</label>
-                        <select id="fFLS" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Mahfuz">Mahfuz</option>
-                            <option value="kishan">kishan</option>
-                            <option value="Rehan">Rehan</option>
-                            <option value="Dhirendra">Dhirendra</option>
-                            <option value="Jitesh">Jitesh</option>
-                            <option value="Sajan">Sajan</option>
-                        </select>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">21. FLS - Insurer (Select / Type)</label>
+                        <input type="text" id="fFLS" list="flsOptions" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="Select or type FLS name">
                     </div>
+
                     <div>
-                        <label class="block text-[10px] font-bold text-amb uppercase mb-1">22. CSM- Insurer</label>
+                        <label class="block text-[10px] font-bold text-amb uppercase mb-1">22. CSM-Insurer</label>
                         <input type="text" id="fCsmInsurer" value="ABSLI" readonly class="glass-input w-full px-2.5 py-1.5 text-xs cursor-not-allowed font-semibold">
                     </div>
-                </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">23. FLS Detailed Lead Remark & Date</label>
+                        <input type="text" id="fRemark" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Remarks & Date">
+                    </div>
 
-                <div>
-                    <label class="block text-[10px] font-bold text-sub uppercase mb-1">23. FLS Detailed Lead Remark & Date</label>
-                    <input type="text" id="fRemark" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Remarks & Date">
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[8.5px] font-bold text-sub uppercase mb-1">24. L1 Insurer CSM/TM Spoken (CSM)</label>
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">24. L1 Spoken (CSM)</label>
                         <input type="text" id="fL1Spoken" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Yes / No">
                     </div>
-                    <div>
-                        <label class="block text-[8.5px] font-bold text-sub uppercase mb-1">25. LI 1 Insurer CSM/ TM Lead Remarks</label>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">25. LI 1 Insurer CSM/ TM Lead Remarks</label>
                         <input type="text" id="fL1Remarks" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Lead Remarks">
                     </div>
-                </div>
 
-                <div class="grid grid-cols-3 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">26. RM Name</label>
                         <input type="text" id="fRM" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="RM Name">
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">27. VRBH</label>
-                        <select id="fVRBH" class="glass-input w-full px-2 py-1.5 text-xs">
-                            <option value="Rahul">Rahul</option>
-                            <option value="Aarti">Aarti</option>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">27. VRBH</label>
+                        <select id="fVRBH" class="glass-input w-full px-2 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="Arti">Arti</option>
                             <option value="Kundan">Kundan</option>
-                            <option value="Ritesh">Ritesh</option>
-                            <option value="TBA">TBA</option>
                             <option value="Minakshi">Minakshi</option>
-                            <option value="Vikas">Vikas</option>
-                            <option value="TBA2">TBA2</option>
                             <option value="Pritee">Pritee</option>
+                            <option value="Ritesh">Ritesh</option>
+                            <option value="Ritu">Ritu</option>
+                            <option value="Sneha">Sneha</option>
+                            <option value="Vikash">Vikash</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-amb uppercase mb-1">28. UH Name</label>
                         <input type="text" id="fUH" value="Amit Chodankar" readonly class="glass-input w-full px-2 py-1.5 text-xs cursor-not-allowed font-semibold">
                     </div>
+
+                    <div class="sm:col-span-2 md:col-span-3">
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">29. LG LC</label>
+                        <select id="fLgLc" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="LC">LC</option>
+                            <option value="LG">LG</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="flex space-x-2 pt-2">
-                    <button type="button" onclick="toggleFormModal()" class="btn-glass btn-neutral w-1/2 font-semibold py-2 rounded-xl text-xs">Cancel</button>
-                    <button type="submit" class="btn-glass btn-cyan w-1/2 font-extrabold py-2 rounded-xl text-xs">Save Lead</button>
+                <div class="flex space-x-2 pt-3 border-t border-slate-900/10">
+                    <button type="button" onclick="toggleFormModal()" class="btn-glass btn-neutral w-1/2 font-semibold py-2.5 rounded-xl text-xs">Cancel</button>
+                    <button type="submit" id="saveLeadBtn" class="btn-glass btn-cyan w-1/2 font-extrabold py-2.5 rounded-xl text-xs">Save Lead</button>
                 </div>
             </form>
         </div>
@@ -490,18 +714,135 @@
     </nav>
 
     <script>
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwPGAJpI0NIICiXTxk73RCFpwGm7nzT3HZSS2x_3Xmi78WM2Qvbml63p0ex_SehConnEg/exec";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4Ib2YFTKwnnx9Ak9nGql8oWcpHrpoFvkeFjtXOyHYkc82bHbrh-HYtWB7Z0PnMgdSgw/exec";
+
+        const SHEET_HEADERS = [
+            "Sr No",
+            "CT Date",
+            "Unit",
+            "Customer Type",
+            "Cust ID (If UH Allows)",
+            "Customer Name",
+            "Call/Meeting Type",
+            "Profiled & CT Trasnfer by RM Y/N",
+            "Illustration sent",
+            "F2F Done",
+            "CRM Y/N",
+            "CRM If N - Reason",
+            "Income Slab",
+            "Customer A/C Bal / CC LIM / FD",
+            "Premium Pitched",
+            "Expected Premium",
+            "Plan Pitched",
+            "CT/Lead Status",
+            "IF NI/NC Lead Is VRBH/UH Informed",
+            "Followup Date",
+            "FLS - Insurer",
+            "CSM-Insurer",
+            "FLS Detailed Lead Remark & Date",
+            "L1 Insurer CSM/TM Spoken to Customer (CSM)",
+            "LI 1 Insurer CSM/ TM Lead Remaks",
+            "RM Name",
+            "VRBH",
+            "UH Name",
+            "LG LC"
+        ];
+
         let leads = [];
+        let parsedBulkRows = [];
         let urlParams = new URLSearchParams(window.location.search);
         let statusFilter = urlParams.get('status') || 'All';
+        let selectedFlsFilter = 'All';
+        let viewMode = 'card';
+        let popupTimer = null;
 
         window.onload = function() {
             if (statusFilter !== 'All') {
                 document.getElementById('pageHeaderTitle').innerText = `Leads: ${statusFilter}`;
                 document.getElementById('tableTitle').innerText = `Filtered View (${statusFilter})`;
             }
+            initExcelPreviewHeader();
             fetchLeadsFromSheet();
         };
+
+        function toggleViewMode() {
+            viewMode = viewMode === 'card' ? 'list' : 'card';
+            const container = document.getElementById('leadsListContainer');
+            const btn = document.getElementById('viewToggleBtn');
+            const label = document.getElementById('viewToggleLabel');
+            const icon = btn.querySelector('i');
+            const title = document.getElementById('tableTitle');
+
+            if (viewMode === 'list') {
+                container.classList.add('list-mode');
+                btn.classList.add('active');
+                label.innerText = 'Card View';
+                icon.className = 'fa-solid fa-grip';
+                if (statusFilter === 'All') title.innerText = 'All Leads List View (Latest First)';
+            } else {
+                container.classList.remove('list-mode');
+                btn.classList.remove('active');
+                label.innerText = 'List View';
+                icon.className = 'fa-solid fa-list';
+                if (statusFilter === 'All') title.innerText = 'All Leads Card View (Latest First)';
+            }
+        }
+
+        function showSuccessPopup(msg = "Data Saved Successfully!") {
+            const el = document.getElementById('successPopup');
+            document.getElementById('successPopupMsg').innerText = msg;
+            el.classList.add('show');
+            if (popupTimer) clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => el.classList.remove('show'), 3200);
+        }
+
+        function initExcelPreviewHeader() {
+            const thead = document.getElementById('excelPreviewHead');
+            thead.innerHTML = `<tr><th class="row-num">#</th>` +
+                SHEET_HEADERS.map((h, i) => `<th>${i + 1}. ${escapeHtml(h)}</th>`).join('') +
+                `</tr>`;
+        }
+
+        function parseBulkText() {
+            const pastedText = document.getElementById('bulkPasteArea').value.trim();
+            if (!pastedText) return [];
+            const lines = pastedText.split(/\r?\n/).filter(line => line.trim() !== '');
+            const rows = [];
+            for (let i = 0; i < lines.length; i++) {
+                let cols = lines[i].split('\t').map(c => c.trim());
+                if (i === 0 && (
+                    (cols[1] && cols[1].toLowerCase().includes('ct date')) ||
+                    (cols[5] && cols[5].toLowerCase().includes('customer name'))
+                )) {
+                    continue;
+                }
+                if (cols.length < 2) continue;
+                rows.push(cols);
+            }
+            return rows;
+        }
+
+        function renderExcelPreview() {
+            parsedBulkRows = parseBulkText();
+            const tbody = document.getElementById('excelPreviewBody');
+            const countEl = document.getElementById('bulkPreviewCount');
+            countEl.innerText = `${parsedBulkRows.length} row${parsedBulkRows.length === 1 ? '' : 's'} ready to upload`;
+
+            if (parsedBulkRows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${SHEET_HEADERS.length + 1}" class="text-center text-slate-400 py-8 italic">Paste rows from Excel to see the sheet preview here.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = parsedBulkRows.map((cols, rowIdx) => {
+                const cells = SHEET_HEADERS.map((_, colIdx) => `<td title="${escapeHtml(cols[colIdx] || '')}">${escapeHtml(cols[colIdx] || '')}</td>`).join('');
+                return `<tr><td class="row-num">${rowIdx + 1}</td>${cells}</tr>`;
+            }).join('');
+        }
+
+        function clearBulkPaste() {
+            document.getElementById('bulkPasteArea').value = '';
+            renderExcelPreview();
+        }
 
         function formatIndianCurrency(numStr) {
             if (!numStr) return '';
@@ -510,16 +851,12 @@
             let x = cleanNum;
             let lastThree = x.substring(x.length - 3);
             let otherNumbers = x.substring(0, x.length - 3);
-            if (otherNumbers != '') {
-                lastThree = ',' + lastThree;
-            }
+            if (otherNumbers !== '') lastThree = ',' + lastThree;
             return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
         }
 
         function formatInputCurrency(input) {
-            if (input.value) {
-                input.value = formatIndianCurrency(input.value);
-            }
+            if (input.value) input.value = formatIndianCurrency(input.value);
         }
 
         function formatDate(dateString) {
@@ -538,6 +875,9 @@
 
         function getLocalDateString(dateInput) {
             if (!dateInput) return "";
+            if (typeof dateInput === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+                return dateInput.trim();
+            }
             let d = new Date(dateInput);
             if (isNaN(d.getTime())) return "";
             let year = d.getFullYear();
@@ -546,42 +886,109 @@
             return `${year}-${month}-${day}`;
         }
 
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function toSheetPayload(leadObj) {
+            return {
+                "Sr No": leadObj.sNo || "",
+                "CT Date": leadObj.ctDate || "",
+                "Unit": leadObj.unit || "Mumbai-2",
+                "Customer Type": leadObj.customerType || "Prime",
+                "Cust ID (If UH Allows)": leadObj.custId || "",
+                "Customer Name": leadObj.customerName || "",
+                "Call/Meeting Type": leadObj.callMeetingType || "",
+                "Profiled & CT Trasnfer by RM Y/N": leadObj.profiledRm || "",
+                "Illustration sent": leadObj.illustration || "",
+                "F2F Done": leadObj.f2f || "",
+                "CRM Y/N": leadObj.crmYn || "",
+                "CRM If N - Reason": leadObj.crmReason || "",
+                "Income Slab": leadObj.incomeSlab || "",
+                "Customer A/C Bal / CC LIM / FD": leadObj.acBal || "",
+                "Premium Pitched": leadObj.premPitched || "",
+                "Expected Premium": leadObj.expectedPremium || "",
+                "Plan Pitched": leadObj.planPitched || "",
+                "CT/Lead Status": leadObj.status || "New Lead",
+                "IF NI/NC Lead Is VRBH/UH Informed": leadObj.vrbhInformed || "",
+                "Followup Date": leadObj.followupDate || "",
+                "FLS - Insurer": leadObj.fls || "",
+                "CSM-Insurer": leadObj.csmInsurer || "ABSLI",
+                "FLS Detailed Lead Remark & Date": leadObj.remark || "",
+                "L1 Insurer CSM/TM Spoken to Customer (CSM)": leadObj.l1Spoken || "",
+                "LI 1 Insurer CSM/ TM Lead Remaks": leadObj.l1Remarks || "",
+                "RM Name": leadObj.rmName || "",
+                "VRBH": leadObj.vrbh || "",
+                "UH Name": leadObj.uhName || "Amit Chodankar",
+                "LG LC": leadObj.lgLc || ""
+            };
+        }
+
+        async function postLeadWithRetry(payload, maxRetries = 3) {
+            let lastErr = null;
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    const res = await fetch(WEB_APP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const text = await res.text();
+                    let json = {};
+                    try { json = JSON.parse(text); } catch (_) {}
+                    if (json.status === "error") throw new Error(json.message || "Apps Script error");
+                    return json;
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt < maxRetries) {
+                        await new Promise(r => setTimeout(r, 900));
+                    }
+                }
+            }
+            throw lastErr;
+        }
+
         async function fetchLeadsFromSheet() {
+            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-sub text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Loading leads from Google Sheet...</p>`;
             try {
                 let response = await fetch(WEB_APP_URL);
-                let data = await response.json();
-                
-                leads = data.map((item, index) => ({
-                    id: item.id || (index + 1),
-                    rowIndex: item.rowIndex || (index + 2),
-                    sNo: item["Sr No"] || item.sNo || (index + 1),
-                    ctDate: item["CT Date"] || item.ctDate || "",
-                    unit: item["Unit"] || item.unit || "Mumbai-2",
-                    customerType: item["Customer Type"] || item.customerType || "Prime",
-                    custId: item["Cust ID (If UH Allows)"] !== undefined ? String(item["Cust ID (If UH Allows)"]) : (item.custId ? String(item.custId) : ""),
-                    customerName: item["Customer Name"] || item.customerName || "",
-                    callMeetingType: item["Call/Meeting Type"] || item.callMeetingType || "Dialer/Call",
-                    profiledRm: item["Profiled & CT Trasnfer by RM Y/N"] || item.profiledRm || "Y",
-                    illustration: item["Illustration sent"] || item.illustration || "Y",
-                    f2f: item["F2F Done"] || item.f2f || "Y",
-                    crmYn: item["CRM Y/N"] || item.crmYn || "Y",
-                    crmReason: item["CRM If N - Reason"] || item.crmReason || "",
-                    incomeSlab: item["Income Slab"] || item.incomeSlab || "",
-                    acBal: item["Customer A/C Bal / CC LIM / FD"] || item.acBal || "",
-                    premPitched: item["Premium Pitched"] || item.premPitched || "",
-                    expectedPremium: item["Expected Premium"] || item.expectedPremium || "",
-                    planPitched: item["Plan Pitched"] || item.planPitched || "",
-                    status: item["CT/Lead Status"] || item.status || "New Lead",
-                    vrbhInformed: item["IF NI/NC Lead Is VRBH/UH Informed"] || item.vrbhInformed || "Y",
-                    followupDate: item["Followup Date"] || item.followupDate || "",
-                    fls: item["FLS - Insurer"] || item.fls || "Mahfuz",
-                    csmInsurer: item["CSM- Insurer"] || item.csmInsurer || "ABSLI",
-                    remark: item["FLS Detailed Lead Remark & Date"] || item.remark || "",
-                    l1Spoken: item["L1 Insurer CSM/TM Spoken to Customer (CSM)"] || item.l1Spoken || "",
-                    l1Remarks: item["LI 1 Insurer CSM/ TM Lead Remaks"] || item["LI 1 Insurer CSM/ TM Lead Remarks"] || item.l1Remarks || "",
-                    rmName: item["RM Name"] || item.rmName || "",
-                    vrbh: item["VRBH"] || item.vrbh || "Rahul",
-                    uhName: item["UH Name"] || item.uhName || "Amit Chodankar"
+                let json = await response.json();
+                let rawRows = Array.isArray(json) ? json : (json.rows || []);
+
+                leads = rawRows.map((item, index) => ({
+                    rowIndex: item._rowIndex || item.rowIndex || (index + 2),
+                    sNo: item["Sr No"] || (index + 1),
+                    ctDate: item["CT Date"] || "",
+                    unit: item["Unit"] || "Mumbai-2",
+                    customerType: item["Customer Type"] || "Prime",
+                    custId: item["Cust ID (If UH Allows)"] !== undefined ? String(item["Cust ID (If UH Allows)"]) : "",
+                    customerName: item["Customer Name"] || "",
+                    callMeetingType: item["Call/Meeting Type"] || "",
+                    profiledRm: item["Profiled & CT Trasnfer by RM Y/N"] || "",
+                    illustration: item["Illustration sent"] || "",
+                    f2f: item["F2F Done"] || "",
+                    crmYn: item["CRM Y/N"] || "",
+                    crmReason: item["CRM If N - Reason"] || "",
+                    incomeSlab: item["Income Slab"] || "",
+                    acBal: item["Customer A/C Bal / CC LIM / FD"] || "",
+                    premPitched: item["Premium Pitched"] || "",
+                    expectedPremium: item["Expected Premium"] || "",
+                    planPitched: item["Plan Pitched"] || "",
+                    status: item["CT/Lead Status"] || "New Lead",
+                    vrbhInformed: item["IF NI/NC Lead Is VRBH/UH Informed"] || "",
+                    followupDate: item["Followup Date"] || "",
+                    fls: item["FLS - Insurer"] || "",
+                    csmInsurer: item["CSM-Insurer"] || item["CSM- Insurer"] || "ABSLI",
+                    remark: item["FLS Detailed Lead Remark & Date"] || "",
+                    l1Spoken: item["L1 Insurer CSM/TM Spoken to Customer (CSM)"] || "",
+                    l1Remarks: item["LI 1 Insurer CSM/ TM Lead Remaks"] || item["LI 1 Insurer CSM/ TM Lead Remarks"] || "",
+                    rmName: item["RM Name"] || "",
+                    vrbh: item["VRBH"] || "",
+                    uhName: item["UH Name"] || "Amit Chodankar",
+                    lgLc: item["LG LC"] || ""
                 }));
 
                 leads.sort((a, b) => {
@@ -590,26 +997,57 @@
                     return dateB - dateA;
                 });
 
+                renderFlsFilters();
                 filterLeads();
                 updateBadge();
             } catch (error) {
                 console.error("Error fetching from sheet:", error);
-                document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-4">Failed to load leads.</p>`;
+                document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-6">Failed to load leads. Check Web App URL or permissions.</p>`;
             }
         }
 
+        function renderFlsFilters() {
+            const container = document.getElementById('flsFilterContainer');
+            const counts = {};
+            leads.forEach(l => {
+                const name = String(l.fls || '').trim();
+                if (!name) return;
+                const key = name.toLowerCase();
+                if (!counts[key]) counts[key] = { label: name, count: 0 };
+                counts[key].count++;
+            });
+
+            const sortedFls = Object.values(counts).sort((a, b) => a.label.localeCompare(b.label));
+
+            let html = `<button type="button" onclick="setFlsFilter('All')" class="fls-chip ${selectedFlsFilter === 'All' ? 'active' : ''}">All FLS (${leads.length})</button>`;
+            sortedFls.forEach(item => {
+                const isActive = selectedFlsFilter.toLowerCase() === item.label.toLowerCase();
+                const safeLabel = item.label.replace(/'/g, "\\'");
+                html += `<button type="button" onclick="setFlsFilter('${safeLabel}')" class="fls-chip ${isActive ? 'active' : ''}">${escapeHtml(item.label)} (${item.count})</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function setFlsFilter(flsName) {
+            selectedFlsFilter = flsName;
+            renderFlsFilters();
+            filterLeads();
+        }
+
         function filterLeads() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const filtered = leads.filter(l => {
                 const matchesStatus = (statusFilter === 'All' || (l.status || '').toLowerCase() === statusFilter.toLowerCase());
+                const matchesFls = (selectedFlsFilter === 'All' || (l.fls || '').toLowerCase().trim() === selectedFlsFilter.toLowerCase().trim());
                 const custIdStr = l.custId ? String(l.custId) : '';
-                const matchesSearch = (
+                const matchesSearch = !query || (
                     (l.fls && l.fls.toLowerCase().includes(query)) ||
                     (l.rmName && l.rmName.toLowerCase().includes(query)) ||
                     (l.customerName && l.customerName.toLowerCase().includes(query)) ||
+                    (l.lgLc && l.lgLc.toLowerCase().includes(query)) ||
                     (custIdStr && custIdStr.toLowerCase().includes(query))
                 );
-                return matchesStatus && matchesSearch;
+                return matchesStatus && matchesFls && matchesSearch;
             });
             renderLeads(filtered);
         }
@@ -620,46 +1058,48 @@
             document.getElementById('leadCountBadge').innerText = `${dataArray.length} Leads`;
 
             if (dataArray.length === 0) {
-                container.innerHTML = `<p class="text-xs text-sub text-center py-4">No matching leads found.</p>`;
+                container.innerHTML = `<p class="text-xs text-sub text-center py-6">No matching leads found.</p>`;
                 return;
             }
 
             dataArray.forEach(lead => {
                 let badgeColor = 'badge-default';
+                let isClosed = false;
                 let currentStatus = (lead.status || '').toLowerCase();
-                if(currentStatus.includes('new')) badgeColor = 'badge-new';
-                else if(currentStatus.includes('follow')) badgeColor = 'badge-follow';
-                else if(currentStatus.includes('no contact')) badgeColor = 'badge-nc';
-                else if(currentStatus.includes('close')) badgeColor = 'badge-closed';
-                else if(currentStatus.includes('not') || currentStatus.includes('reject')) badgeColor = 'badge-ni';
+                if (currentStatus.includes('new')) badgeColor = 'badge-new';
+                else if (currentStatus.includes('follow')) badgeColor = 'badge-follow';
+                else if (currentStatus.includes('no contact')) badgeColor = 'badge-nc';
+                else if (currentStatus.includes('close')) { badgeColor = 'badge-closed'; isClosed = true; }
+                else if (currentStatus.includes('not') || currentStatus.includes('reject')) badgeColor = 'badge-ni';
 
                 let formattedExpPrem = lead.expectedPremium ? formatIndianCurrency(lead.expectedPremium) : '0';
                 let phoneNum = lead.custId ? String(lead.custId).trim() : '';
                 let custName = lead.customerName ? lead.customerName.trim() : 'Valued';
-
-                let whatsappMsg = `Hi ${custName} sir,\n\nGreetings from HDFC Bank!\n\nI’m associated with the Wealth Management team. Happy to connect and assist you with your financial & investment needs.`;
+                let whatsappMsg = `Hi ${custName},\n\nGreetings from HDFC Bank!\n\nI am associated with the Wealth Management team. Happy to connect and assist you with your financial and investment needs.`;
 
                 const card = document.createElement('div');
-                card.className = "glass-card p-3 rounded-2xl flex flex-col space-y-2 text-xs";
+                card.className = `glass-card ${isClosed ? 'card-closed' : ''} p-3 rounded-2xl flex flex-col space-y-2 text-xs`;
                 card.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h4 class="font-extrabold text-base text-ink tracking-tight">${lead.customerName || 'N/A'}</h4>
-                            <p class="text-sub mt-0.5"><i class="fa-solid fa-id-badge text-[10px] mr-1 text-emr"></i><span class="text-ink font-semibold">${phoneNum || 'No Number'}</span> | <i class="fa-solid fa-location-dot ml-1"></i> ${lead.unit || 'Mumbai-2'}</p>
+                    <div class="lead-header flex justify-between items-start gap-2">
+                        <div class="min-w-0">
+                            <h4 class="font-extrabold text-sm sm:text-base text-ink tracking-tight truncate">${escapeHtml(lead.customerName || 'N/A')}</h4>
+                            <p class="text-sub mt-0.5 text-[11px]"><i class="fa-solid fa-id-badge text-[10px] mr-1 text-emr"></i><span class="text-ink font-semibold">${escapeHtml(phoneNum || 'No Number')}</span> | <i class="fa-solid fa-location-dot ml-1"></i> ${escapeHtml(lead.unit || 'Mumbai-2')}</p>
                         </div>
-                        <span class="badge text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${lead.status || 'N/A'}</span>
+                        <span class="badge shrink-0 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeColor}">
+                            ${isClosed ? '<i class="fa-solid fa-circle-check mr-1"></i>' : ''}${escapeHtml(lead.status || 'N/A')}
+                        </span>
                     </div>
-                    <div class="glass-inset grid grid-cols-2 gap-1 p-2 rounded-xl text-[11px] text-sub">
-                        <div><b>FLS:</b> <span class="text-acc font-semibold">${lead.fls || 'N/A'}</span></div>
+                    <div class="lead-details glass-inset grid grid-cols-2 gap-1 p-2 rounded-xl text-[11px] text-sub">
+                        <div><b>FLS:</b> <span class="text-acc font-semibold">${escapeHtml(lead.fls || 'N/A')}</span></div>
                         <div><b>CT Date:</b> ${formatDate(lead.ctDate)}</div>
-                        <div><b>Exp. Premium:</b> ₹${formattedExpPrem}</div>
-                        <div><b>VRBH:</b> <span class="text-amb font-semibold">${lead.vrbh || '-'}</span></div>
-                        <div><b>RM:</b> ${lead.rmName || '-'}</div>
-                        <div><b>UH:</b> ${lead.uhName || 'Amit Chodankar'}</div>
-                        <div class="col-span-2 text-acc"><b>Plan:</b> ${lead.planPitched || 'N/A'}</div>
-                        <div class="col-span-2 italic text-sub"><b>Remark:</b> ${lead.remark || 'No remarks'}</div>
+                        <div><b>Exp. Prem:</b> ₹${formattedExpPrem}</div>
+                        <div><b>VRBH:</b> <span class="text-amb font-semibold">${escapeHtml(lead.vrbh || '-')}</span></div>
+                        <div><b>RM:</b> ${escapeHtml(lead.rmName || '-')}</div>
+                        <div><b>LG LC:</b> <span class="text-acc2 font-semibold">${escapeHtml(lead.lgLc || '-')}</span></div>
+                        <div class="col-span-2 text-acc"><b>Plan:</b> ${escapeHtml(lead.planPitched || 'N/A')}</div>
+                        <div class="col-span-2 italic text-sub line-clamp-2"><b>Remark:</b> ${escapeHtml(lead.remark || 'No remarks')}</div>
                     </div>
-                    <div class="flex justify-between items-center pt-2 border-t border-slate-900/10">
+                    <div class="lead-actions flex justify-between items-center pt-2 border-t border-slate-900/10">
                         <div class="flex space-x-2">
                             ${phoneNum !== '' ? `
                             <a href="tel:${phoneNum}" class="btn-glass btn-emerald px-2.5 py-1 rounded-xl font-semibold flex items-center space-x-1">
@@ -670,8 +1110,8 @@
                             </a>` : `<span class="text-[10px] text-sub italic">No number available</span>`}
                         </div>
                         <div class="flex space-x-1.5">
-                            <button onclick="editLead('${lead.rowIndex}')" class="icon-btn edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteLead('${lead.rowIndex}')" class="icon-btn del"><i class="fa-solid fa-trash"></i></button>
+                            <button onclick="editLead('${lead.rowIndex}')" class="icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteLead('${lead.rowIndex}')" class="icon-btn del" title="Delete"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 `;
@@ -681,19 +1121,26 @@
 
         function openAddModal() {
             document.getElementById('leadForm').reset();
-            document.getElementById('editLeadId').value = '';
             document.getElementById('editRowIndex').value = '';
-            document.getElementById('fSrNo').value = leads.length + 1;
+            document.getElementById('fSrNo').value = '';
             document.getElementById('fCtDate').value = getLocalDateString(new Date());
-
             document.getElementById('fUnit').value = 'Mumbai-2';
             document.getElementById('fCustomerType').value = 'Prime';
-            document.getElementById('fCallMeetingType').value = 'Dialer/Call';
+            document.getElementById('fCallMeetingType').value = 'Dialer';
+            document.getElementById('fProfiledRM').value = '';
+            document.getElementById('fIllustration').value = '';
+            document.getElementById('fF2F').value = '';
+            document.getElementById('fCrmYN').value = '';
+            document.getElementById('fIncomeSlab').value = '';
             document.getElementById('fCsmInsurer').value = 'ABSLI';
             document.getElementById('fUH').value = 'Amit Chodankar';
             document.getElementById('fStatus').value = 'New Lead';
-            document.getElementById('fVrbhInformed').value = 'Y';
-            document.getElementById('formModalTitle').innerText = 'Add New Lead (28 Fields)';
+            document.getElementById('fVrbhInformed').value = '';
+            document.getElementById('fFLS').value = '';
+            document.getElementById('fVRBH').value = '';
+            document.getElementById('fLgLc').value = '';
+            document.getElementById('formModalTitle').innerText = 'Add New Lead (29 Fields)';
+            document.getElementById('saveLeadBtn').innerText = 'Save Lead';
             toggleFormModal();
         }
 
@@ -703,46 +1150,51 @@
 
         function openBulkModal() {
             document.getElementById('bulkPasteArea').value = '';
-            document.getElementById('bulkModal').classList.toggle('hidden');
+            renderExcelPreview();
+            const statusEl = document.getElementById('bulkStatusText');
+            statusEl.classList.add('hidden');
+            statusEl.innerText = '';
+            document.getElementById('bulkUploadBtn').disabled = false;
+            document.getElementById('bulkModal').classList.remove('hidden');
         }
 
         function toggleBulkModal() {
-            document.getElementById('bulkModal').classList.toggle('hidden');
+            document.getElementById('bulkModal').classList.add('hidden');
         }
 
         async function processBulkPaste() {
-            const pastedText = document.getElementById('bulkPasteArea').value.trim();
-            if (!pastedText) {
-                alert("Please paste data from Excel.");
+            const validRows = parseBulkText();
+            if (validRows.length === 0) {
+                alert("Please paste data from Excel first.");
                 return;
             }
 
-            const rows = pastedText.split('\n');
-            let newLeadsCount = 0;
-            toggleBulkModal();
-            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-acc text-center py-4">Processing and saving bulk leads to Google Sheet...</p>`;
+            const statusEl = document.getElementById('bulkStatusText');
+            const uploadBtn = document.getElementById('bulkUploadBtn');
+            statusEl.classList.remove('hidden');
+            uploadBtn.disabled = true;
 
-            for (let i = 0; i < rows.length; i++) {
-                let cols = rows[i].split('\t');
-                // Skip header row if pasted with column titles
-                if (i === 0 && (cols[1] && cols[1].toLowerCase().includes('date') || cols[5] && cols[5].toLowerCase().includes('name'))) {
-                    continue;
-                }
-                if (cols.length < 2) continue; // Skip empty/invalid rows
+            const total = validRows.length;
+            let uploadedCount = 0;
+            let failCount = 0;
 
-                const leadData = {
-                    rowIndex: "",
-                    sNo: cols[0] || (leads.length + newLeadsCount + 1),
+            statusEl.innerText = `Uploaded 0 of ${total}`;
+
+            for (let i = 0; i < total; i++) {
+                const cols = validRows[i];
+
+                const leadObj = {
+                    sNo: (cols[0] && String(cols[0]).trim() !== "") ? String(cols[0]).trim() : "",
                     ctDate: cols[1] || getLocalDateString(new Date()),
                     unit: cols[2] || "Mumbai-2",
-                    customerType: "Prime",
+                    customerType: cols[3] || "Prime",
                     custId: cols[4] || "",
                     customerName: cols[5] || "Unknown",
-                    callMeetingType: "Dialer/Call",
-                    profiledRm: cols[7] || "Y",
-                    illustration: cols[8] || "Y",
-                    f2f: cols[9] || "Y",
-                    crmYn: cols[10] || "Y",
+                    callMeetingType: cols[6] || "",
+                    profiledRm: cols[7] || "",
+                    illustration: cols[8] || "",
+                    f2f: cols[9] || "",
+                    crmYn: cols[10] || "",
                     crmReason: cols[11] || "",
                     incomeSlab: cols[12] || "",
                     acBal: cols[13] || "",
@@ -750,46 +1202,56 @@
                     expectedPremium: cols[15] || "",
                     planPitched: cols[16] || "",
                     status: cols[17] || "New Lead",
-                    vrbhInformed: cols[18] || "Y",
+                    vrbhInformed: cols[18] || "",
                     followupDate: cols[19] || "",
-                    fls: cols[20] || "Mahfuz",
-                    csmInsurer: "ABSLI",
+                    fls: cols[20] || "",
+                    csmInsurer: cols[21] || "ABSLI",
                     remark: cols[22] || "",
                     l1Spoken: cols[23] || "",
                     l1Remarks: cols[24] || "",
                     rmName: cols[25] || "",
-                    vrbh: cols[26] || "Rahul",
-                    uhName: "Amit Chodankar"
+                    vrbh: cols[26] || "",
+                    uhName: cols[27] || "Amit Chodankar",
+                    lgLc: cols[28] || ""
                 };
 
                 try {
-                    await fetch(WEB_APP_URL, {
-                        method: "POST",
-                        body: JSON.stringify({ action: "save", lead: leadData })
-                    });
-                    newLeadsCount++;
+                    await postLeadWithRetry({ action: "create", data: toSheetPayload(leadObj) }, 3);
+                    uploadedCount++;
+                    statusEl.innerText = `Uploaded ${uploadedCount} of ${total}`;
                 } catch (err) {
-                    console.error("Bulk save error:", err);
+                    console.error(`Bulk upload error on row ${i + 1}:`, err);
+                    failCount++;
+                    statusEl.innerText = `Uploaded ${uploadedCount} of ${total} (${failCount} failed)`;
+                }
+
+                if (i < total - 1) {
+                    await new Promise(r => setTimeout(r, 400));
                 }
             }
 
-            alert(`${newLeadsCount} leads successfully uploaded from Excel!`);
+            uploadBtn.disabled = false;
+            toggleBulkModal();
+            if (uploadedCount > 0) {
+                showSuccessPopup(`Data Saved Successfully! Uploaded ${uploadedCount} of ${total} leads.`);
+            } else {
+                alert(`Upload failed (${failCount} errors).`);
+            }
             fetchLeadsFromSheet();
         }
 
         async function handleFormSubmit(event) {
             event.preventDefault();
             const editRow = document.getElementById('editRowIndex').value;
-            
-            const leadData = {
-                rowIndex: editRow ? parseInt(editRow) : "",
-                sNo: document.getElementById('fSrNo').value || (leads.length + 1),
+
+            const leadObj = {
+                sNo: document.getElementById('fSrNo').value.trim(),
                 ctDate: document.getElementById('fCtDate').value,
                 unit: document.getElementById('fUnit').value,
                 customerType: "Prime",
                 custId: document.getElementById('fCustId').value,
                 customerName: document.getElementById('fCustomerName').value,
-                callMeetingType: "Dialer/Call",
+                callMeetingType: document.getElementById('fCallMeetingType').value,
                 profiledRm: document.getElementById('fProfiledRM').value,
                 illustration: document.getElementById('fIllustration').value,
                 f2f: document.getElementById('fF2F').value,
@@ -803,28 +1265,32 @@
                 status: document.getElementById('fStatus').value,
                 vrbhInformed: document.getElementById('fVrbhInformed').value,
                 followupDate: document.getElementById('fFollowupDate').value,
-                fls: document.getElementById('fFLS').value,
+                fls: document.getElementById('fFLS').value.trim(),
                 csmInsurer: "ABSLI",
                 remark: document.getElementById('fRemark').value,
                 l1Spoken: document.getElementById('fL1Spoken').value,
                 l1Remarks: document.getElementById('fL1Remarks').value,
                 rmName: document.getElementById('fRM').value,
                 vrbh: document.getElementById('fVRBH').value,
-                uhName: "Amit Chodankar"
+                uhName: "Amit Chodankar",
+                lgLc: document.getElementById('fLgLc').value
             };
 
+            const payload = editRow
+                ? { action: "update", rowIndex: parseInt(editRow, 10), data: toSheetPayload(leadObj) }
+                : { action: "create", data: toSheetPayload(leadObj) };
+
             toggleFormModal();
-            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-acc text-center py-4">Saving to Google Sheet...</p>`;
+            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-acc text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Saving to Google Sheet...</p>`;
 
             try {
-                await fetch(WEB_APP_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "save", lead: leadData })
-                });
+                await postLeadWithRetry(payload, 3);
+                showSuccessPopup(editRow ? "Lead Updated Successfully!" : "Data Saved Successfully!");
                 fetchLeadsFromSheet();
             } catch (error) {
                 console.error("Error saving lead:", error);
                 alert("Error saving to Google Sheet!");
+                fetchLeadsFromSheet();
             }
         }
 
@@ -842,11 +1308,11 @@
             document.getElementById('fCustomerType').value = 'Prime';
             document.getElementById('fCustId').value = lead.custId || '';
             document.getElementById('fCustomerName').value = lead.customerName || '';
-            document.getElementById('fCallMeetingType').value = 'Dialer/Call';
-            document.getElementById('fProfiledRM').value = lead.profiledRm || 'Y';
-            document.getElementById('fIllustration').value = lead.illustration || 'Y';
-            document.getElementById('fF2F').value = lead.f2f || 'Y';
-            document.getElementById('fCrmYN').value = lead.crmYn || 'Y';
+            document.getElementById('fCallMeetingType').value = lead.callMeetingType || '';
+            document.getElementById('fProfiledRM').value = lead.profiledRm || '';
+            document.getElementById('fIllustration').value = lead.illustration || '';
+            document.getElementById('fF2F').value = lead.f2f || '';
+            document.getElementById('fCrmYN').value = lead.crmYn || '';
             document.getElementById('fCrmReason').value = lead.crmReason || '';
             document.getElementById('fIncomeSlab').value = lead.incomeSlab || '';
             document.getElementById('fAcBal').value = lead.acBal || '';
@@ -854,34 +1320,34 @@
             document.getElementById('fExpPremium').value = lead.expectedPremium || '';
             document.getElementById('fPlanPitched').value = lead.planPitched || '';
             document.getElementById('fStatus').value = lead.status || 'New Lead';
-            document.getElementById('fVrbhInformed').value = lead.vrbhInformed || 'Y';
+            document.getElementById('fVrbhInformed').value = lead.vrbhInformed || '';
             document.getElementById('fFollowupDate').value = getLocalDateString(lead.followupDate);
-            document.getElementById('fFLS').value = lead.fls || 'Mahfuz';
+            document.getElementById('fFLS').value = lead.fls || '';
             document.getElementById('fCsmInsurer').value = 'ABSLI';
             document.getElementById('fRemark').value = lead.remark || '';
             document.getElementById('fL1Spoken').value = lead.l1Spoken || '';
             document.getElementById('fL1Remarks').value = lead.l1Remarks || '';
             document.getElementById('fRM').value = lead.rmName || '';
-            document.getElementById('fVRBH').value = lead.vrbh || 'Rahul';
+            document.getElementById('fVRBH').value = lead.vrbh || '';
             document.getElementById('fUH').value = 'Amit Chodankar';
+            document.getElementById('fLgLc').value = lead.lgLc || '';
 
-            document.getElementById('formModalTitle').innerText = 'Edit Lead Details';
+            document.getElementById('formModalTitle').innerText = 'Edit Lead Details (29 Fields)';
+            document.getElementById('saveLeadBtn').innerText = 'Update Lead';
             toggleFormModal();
         }
 
         async function deleteLead(rowIndex) {
-            if (confirm('Delete this lead from Google Sheet?')) {
-                document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-4">Deleting from Google Sheet...</p>`;
-                try {
-                    await fetch(WEB_APP_URL, {
-                        method: "POST",
-                        body: JSON.stringify({ action: "delete", rowIndex: rowIndex })
-                    });
-                    fetchLeadsFromSheet();
-                } catch (error) {
-                    console.error("Error deleting lead:", error);
-                    alert("Error deleting from Google Sheet!");
-                }
+            if (!confirm('Delete this lead from Google Sheet?')) return;
+            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Deleting from Google Sheet...</p>`;
+            try {
+                await postLeadWithRetry({ action: "delete", rowIndex: parseInt(rowIndex, 10) }, 3);
+                showSuccessPopup("Lead Deleted Successfully!");
+                fetchLeadsFromSheet();
+            } catch (error) {
+                console.error("Error deleting lead:", error);
+                alert("Error deleting from Google Sheet!");
+                fetchLeadsFromSheet();
             }
         }
 
@@ -890,19 +1356,32 @@
             document.getElementById('badgeCount').innerText = followupCount;
         }
 
+        function getExportFileName() {
+            const now = new Date();
+            const day = now.getDate();
+            const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+            const month = months[now.getMonth()];
+            const year = String(now.getFullYear()).slice(-2);
+            return `ABSLI CT File ${day}_${month}_${year}.csv`;
+        }
+
         function exportToCSV() {
             if (leads.length === 0) { alert('No data to export.'); return; }
-            let csv = "Sr No,CT Date,Unit,Customer Type,Cust ID (If UH Allows),Customer Name,Call/Meeting Type,Profiled & CT Trasnfer by RM Y/N,Illustration sent,F2F Done,CRM Y/N,CRM If N - Reason,Income Slab,Customer A/C Bal / CC LIM / FD,Premium Pitched,Expected Premium,Plan Pitched,CT/Lead Status,IF NI/NC Lead Is VRBH/UH Informed,Followup Date,FLS - Insurer,CSM- Insurer,FLS Detailed Lead Remark & Date,L1 Insurer CSM/TM Spoken to Customer (CSM),LI 1 Insurer CSM/ TM Lead Remaks,RM Name,VRBH,UH Name\n";
+            const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            let csv = SHEET_HEADERS.map(esc).join(',') + "\n";
             leads.forEach(l => {
-                csv += `"${l.sNo || ''}","${l.ctDate || ''}","${l.unit || 'Mumbai-2'}","${l.customerType || 'Prime'}","${l.custId || ''}","${l.customerName || ''}","${l.callMeetingType || 'Dialer/Call'}","${l.profiledRm || ''}","${l.illustration || ''}","${l.f2f || ''}","${l.crmYn || ''}","${l.crmReason || ''}","${l.incomeSlab || ''}","${l.acBal || ''}","${l.premPitched || ''}","${l.expectedPremium || ''}","${l.planPitched || ''}","${l.status || ''}","${l.vrbhInformed || ''}","${l.followupDate || ''}","${l.fls || ''}","${l.csmInsurer || 'ABSLI'}","${l.remark || ''}","${l.l1Spoken || ''}","${l.l1Remarks || ''}","${l.rmName || ''}","${l.vrbh || ''}","${l.uhName || 'Amit Chodankar'}"\n`;
+                const rowObj = toSheetPayload(l);
+                csv += SHEET_HEADERS.map(h => esc(rowObj[h])).join(',') + "\n";
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.setAttribute("download", "leads_sheet_export_28cols.csv");
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            link.setAttribute("download", getExportFileName());
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
     </script>
 </body>
