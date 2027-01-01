@@ -20,7 +20,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ===== text colors (high contrast on frost glass) ===== */
         .text-ink  { color: #07102b; }
         .text-sub  { color: #334155; }
         .text-sub2 { color: #475569; }
@@ -30,6 +29,36 @@
         .text-emr  { color: #047857; }
         .text-ros  { color: #be123c; }
         .text-on   { color: #ffffff; }
+
+        /* ================= BOOKSHELF / WAVE LOADER (REPLACES GREEN DOT) ================= */
+        .bookshelf-loader {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            height: 16px;
+            padding: 0 2px;
+        }
+        .bookshelf-loader span {
+            display: block;
+            width: 2.5px;
+            height: 8px;
+            border-radius: 2px;
+            background: #15803d;
+            animation: shelfWave 1.15s ease-in-out infinite;
+        }
+        .bookshelf-loader span:nth-child(1) { height: 9px;  animation-delay: 0s; }
+        .bookshelf-loader span:nth-child(2) { height: 12px; animation-delay: 0.12s; }
+        .bookshelf-loader span:nth-child(3) { height: 15px; animation-delay: 0.24s; }
+        .bookshelf-loader span:nth-child(4) { height: 12px; animation-delay: 0.36s; }
+        .bookshelf-loader span:nth-child(5) { height: 9px;  animation-delay: 0.48s; }
+        .bookshelf-loader span:nth-child(6) { height: 7px;  animation-delay: 0.60s; }
+        @keyframes shelfWave {
+            0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+            50%      { transform: scaleY(1.25); opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bookshelf-loader span { animation: none !important; }
+        }
 
         /* ================= LIQUID BACKDROP ================= */
         .lg-backdrop {
@@ -62,21 +91,29 @@
             box-shadow: 0 10px 30px rgba(30, 58, 138, 0.18), inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(255,255,255,0.5);
         }
         .glass-strong {
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.92);
             -webkit-backdrop-filter: blur(34px) saturate(190%);
             backdrop-filter: blur(34px) saturate(190%);
             border: 1px solid rgba(255, 255, 255, 1);
             box-shadow: 0 24px 70px rgba(30, 58, 138, 0.3), inset 0 1px 0 #ffffff;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.72);
             -webkit-backdrop-filter: blur(16px) saturate(170%);
             backdrop-filter: blur(16px) saturate(170%);
             border: 1px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 8px 24px rgba(30, 58, 138, 0.14), inset 0 1px 0 #ffffff;
-            transition: box-shadow .2s ease;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
         .glass-card:hover { box-shadow: 0 12px 30px rgba(30, 58, 138, 0.22), inset 0 1px 0 #ffffff; }
+
+        /* ===== CLOSED LEAD HIGHLIGHTED CARD ===== */
+        .glass-card.card-closed {
+            background: linear-gradient(135deg, rgba(209, 250, 229, 0.92), rgba(236, 253, 245, 0.88));
+            border: 1.5px solid #10b981;
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.25), inset 0 1px 0 #ffffff;
+        }
+
         .glass-inset {
             background: rgba(255, 255, 255, 0.72);
             border: 1px solid rgba(15, 23, 42, 0.1);
@@ -96,16 +133,50 @@
         }
         .stat-card:hover { filter: brightness(1.06); }
         .stat-card:active { transform: scale(0.97); }
-        .stat-new  { background: linear-gradient(135deg, #4f46e5, #3730a3); }
-        .stat-fup  { background: linear-gradient(135deg, #d97706, #92400e); }
-        .stat-nc   { background: linear-gradient(135deg, #9333ea, #6b21a8); }
-        .stat-clo  { background: linear-gradient(135deg, #0284c7, #075985); }
-        .stat-ni   { background: linear-gradient(135deg, #e11d48, #9f1239); }
+        .stat-new     { background: linear-gradient(135deg, #4f46e5, #3730a3); }
+        .stat-fup     { background: linear-gradient(135deg, #d97706, #92400e); }
+        .stat-nc      { background: linear-gradient(135deg, #9333ea, #6b21a8); }
+        .stat-clo     { background: linear-gradient(135deg, #059669, #065f46); }
+        .stat-ni      { background: linear-gradient(135deg, #e11d48, #9f1239); }
+        .stat-lglc    { background: linear-gradient(135deg, #0f172a, #1e3a8a); }
+        .stat-default { background: linear-gradient(135deg, #0284c7, #075985); }
         .stat-icon { background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4); }
+
+        /* ================= LIST VIEW MODE (RECENT LEADS & FLS FOLLOW-UPS) ================= */
+        #leadsListContainer.list-mode,
+        #flsFollowupsContainer.list-mode {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #leadsListContainer.list-mode .glass-card,
+        #flsFollowupsContainer.list-mode .fls-card {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+        }
+        #leadsListContainer.list-mode .lead-header,
+        #flsFollowupsContainer.list-mode .fls-header {
+            flex: 1 1 220px;
+            min-width: 190px;
+        }
+        #leadsListContainer.list-mode .lead-details,
+        #flsFollowupsContainer.list-mode .fls-body {
+            flex: 2 1 380px;
+        }
+        #leadsListContainer.list-mode .lead-actions,
+        #flsFollowupsContainer.list-mode .fls-actions {
+            border-top: none;
+            padding-top: 0;
+            flex: 0 0 auto;
+        }
 
         /* ================= INPUTS ================= */
         .glass-input {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             border: 1px solid rgba(15, 23, 42, 0.2);
             border-radius: 12px;
             color: #07102b;
@@ -136,7 +207,9 @@
         }
         .btn-glass:hover { filter: brightness(1.08); }
         .btn-glass:active { transform: scale(0.96); }
+        .btn-indigo  { background: linear-gradient(180deg, #6366f1, #4338ca); }
         .btn-emerald { background: linear-gradient(180deg, #10b981, #047857); }
+        .btn-green   { background: linear-gradient(180deg, #22c55e, #15803d); }
         .btn-cyan    { background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
         .btn-neutral { background: rgba(255,255,255,0.85); color: #0f172a; text-shadow: none; border-color: rgba(15,23,42,0.15); box-shadow: 0 4px 12px rgba(30,58,138,0.12), inset 0 1px 0 #fff; }
         .btn-fab { background: linear-gradient(180deg, #10b981, #0f766e); box-shadow: 0 12px 28px rgba(5,150,105,0.4), inset 0 1px 0 rgba(255,255,255,0.55); }
@@ -153,8 +226,57 @@
             box-shadow: inset 0 1px 0 #fff;
             transition: all .2s ease;
         }
-        .icon-btn.edit:hover { color: #1d4ed8; background: #eff6ff; border-color: rgba(29,78,216,0.4); }
-        .icon-btn.del:hover  { color: #be123c; background: #fff1f2; border-color: rgba(190,18,60,0.4); }
+        .icon-btn.share:hover { color: #047857; background: #ecfdf5; border-color: rgba(16,185,129,0.45); }
+        .icon-btn.edit:hover  { color: #1d4ed8; background: #eff6ff; border-color: rgba(29,78,216,0.4); }
+        .icon-btn.del:hover   { color: #be123c; background: #fff1f2; border-color: rgba(190,18,60,0.4); }
+
+        .view-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #1e293b;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+        .view-toggle-btn:hover,
+        .view-toggle-btn.active {
+            background: #1d4ed8;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+
+        /* ================= GREEN SUCCESS POPUP ================= */
+        #successPopup {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            z-index: 9999;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(4, 120, 87, 0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+            border: 1px solid rgba(255,255,255,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #successPopup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
 
         /* ================= STATUS BADGES ================= */
         .badge { box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); border: 1px solid transparent; }
@@ -162,8 +284,14 @@
         .badge-new     { background: rgba(99,102,241,0.16); color: #3730a3; border-color: rgba(99,102,241,0.5); }
         .badge-follow  { background: rgba(245,158,11,0.24); color: #78350f; border-color: rgba(180,83,9,0.55); }
         .badge-nc      { background: rgba(168,85,247,0.16); color: #581c87; border-color: rgba(147,51,234,0.5); }
-        .badge-closed  { background: rgba(14,165,233,0.17); color: #0c4a6e; border-color: rgba(2,132,199,0.5); }
         .badge-ni      { background: rgba(244,63,94,0.15); color: #881337; border-color: rgba(225,29,72,0.5); }
+        .badge-closed  {
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            border-color: #065f46;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+            letter-spacing: 0.03em;
+        }
 
         /* ================= NAV ================= */
         .nav-glass { border-radius: 26px; }
@@ -175,40 +303,50 @@
         }
 
         /* ================= RESPONSIVE LAYOUT ================= */
-        .page-wrap { width: 100%; max-width: 28rem; margin-left: auto; margin-right: auto; }
+        .page-wrap { width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto; }
         .nav-wrap { max-width: 28rem; }
         .home-top { display: block; }
-        @media (min-width: 768px) {
-            .page-wrap { max-width: none; }
-            .nav-wrap { max-width: 34rem; }
-            #statusGrid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 14px;
-            }
-            #statusGrid > * { margin: 0 !important; }
-            #leadsListContainer {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        #statusGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 12px;
+        }
+        #leadsListContainer,
+        #flsFollowupsContainer {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 640px) {
+            #leadsListContainer,
+            #flsFollowupsContainer {
+                grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
                 gap: 16px;
             }
-            #leadsListContainer > * { margin: 0 !important; }
-            #leadsListContainer > p { grid-column: 1 / -1; }
+        }
+        @media (min-width: 768px) {
+            .nav-wrap { max-width: 34rem; }
         }
         @media (min-width: 1024px) {
-            html { font-size: 17px; }
-            .home-top { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: stretch; }
+            .home-top { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: stretch; }
             #statusGrid { align-content: start; }
         }
+        #leadsListContainer > p,
+        #flsFollowupsContainer > p { grid-column: 1 / -1; }
 
-        /* ================= MISC ================= */
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::selection { background: rgba(29,78,216,0.25); }
     </style>
 </head>
 <body class="text-ink min-h-screen pb-32">
+
+    <!-- GREEN SUCCESS POPUP -->
+    <div id="successPopup">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="successPopupMsg">Data Saved Successfully!</span>
+    </div>
 
     <!-- LIQUID BACKDROP -->
     <div class="lg-backdrop" aria-hidden="true">
@@ -219,16 +357,15 @@
     </div>
 
     <!-- FLOATING TOP HEADER BAR -->
-    <div class="sticky top-3 z-40 px-4 md:px-8 mb-3">
-        <div class="page-wrap glass rounded-2xl px-4 py-2.5 flex justify-between items-center">
+    <div class="sticky top-3 z-40 px-3 sm:px-4 md:px-8 mb-3">
+        <div class="page-wrap glass rounded-2xl px-3 sm:px-4 py-2.5 flex justify-between items-center gap-2">
             <div class="flex items-center space-x-3">
-                <button class="text-lg text-sub hover:text-blue-800"><i class="fa-solid fa-bars"></i></button>
+                <a href="leads.html" class="text-lg text-sub hover:text-blue-800" title="Open Leads Directory"><i class="fa-solid fa-bars"></i></a>
                 <div class="flex items-center space-x-2 bg-white/80 px-3.5 py-1.5 rounded-full border border-slate-900/10">
-                    <span class="flex h-2 w-2 relative">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    <span class="bookshelf-loader" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
                     </span>
-                    <span class="text-[11px] font-extrabold text-acc tracking-wide">LMC By Mahfuz</span>
+                    <span class="text-[11px] font-extrabold text-acc tracking-wide">LMS By Mahfuz</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2">
@@ -239,11 +376,11 @@
         </div>
     </div>
 
-    <div class="page-wrap p-4 md:px-8 pt-1">
+    <div class="page-wrap px-3 sm:px-4 md:px-8 pt-1">
 
-        <div class="home-top">
+        <div class="home-top mb-6">
             <!-- Circular Performance Gauge -->
-            <div class="glass rounded-3xl p-5 mb-6 text-center relative mt-2 flex flex-col items-center justify-center">
+            <div class="glass rounded-3xl p-5 mb-4 lg:mb-0 text-center relative flex flex-col items-center justify-center">
                 <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
                     <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                         <path class="gauge-track" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
@@ -254,67 +391,64 @@
                     </div>
                 </div>
                 <p class="text-xs font-semibold text-sub2 mt-2">Conversion Performance</p>
+                <p id="totalLeadsSubtitle" class="text-[11px] font-bold text-acc mt-1">0 Total Leads</p>
             </div>
 
-            <!-- 5 Interactive Status Cards -->
-            <div id="statusGrid" class="space-y-3 mb-6 md:mt-2">
-                <div onclick="goToLeads('New Lead')" class="stat-card stat-new p-4 rounded-2xl cursor-pointer flex justify-between items-center">
+            <!-- Dynamic Status Cards + LG/LC Card -->
+            <div id="statusGrid">
+                <div class="stat-card stat-default p-4 rounded-2xl flex justify-between items-center">
                     <div>
-                        <h3 class="text-sm font-bold tracking-wide">New Lead</h3>
-                        <p id="countNewLead" class="text-3xl font-black mt-1">0</p>
+                        <h3 class="text-xs font-bold tracking-wide">Loading...</h3>
+                        <p class="text-2xl font-black mt-1">--</p>
                     </div>
-                    <div class="stat-icon w-14 h-14 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-user-plus"></i></div>
-                </div>
-
-                <div onclick="goToLeads('Follow up')" class="stat-card stat-fup p-4 rounded-2xl cursor-pointer flex justify-between items-center">
-                    <div>
-                        <h3 class="text-sm font-bold tracking-wide">Follow up</h3>
-                        <p id="countFollowup" class="text-3xl font-black mt-1">0</p>
-                    </div>
-                    <div class="stat-icon w-14 h-14 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-calendar-days"></i></div>
-                </div>
-
-                <div onclick="goToLeads('No Contact')" class="stat-card stat-nc p-4 rounded-2xl cursor-pointer flex justify-between items-center">
-                    <div>
-                        <h3 class="text-sm font-bold tracking-wide">No Contact</h3>
-                        <p id="countNoContact" class="text-3xl font-black mt-1">0</p>
-                    </div>
-                    <div class="stat-icon w-14 h-14 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-phone-slash"></i></div>
-                </div>
-
-                <div onclick="goToLeads('Closed')" class="stat-card stat-clo p-4 rounded-2xl cursor-pointer flex justify-between items-center">
-                    <div>
-                        <h3 class="text-sm font-bold tracking-wide">Closed</h3>
-                        <p id="countClosed" class="text-3xl font-black mt-1">0</p>
-                    </div>
-                    <div class="stat-icon w-14 h-14 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
-                </div>
-
-                <div onclick="goToLeads('Not Interested')" class="stat-card stat-ni p-4 rounded-2xl cursor-pointer flex justify-between items-center">
-                    <div>
-                        <h3 class="text-sm font-bold tracking-wide">Not Interested</h3>
-                        <p id="countNotInterested" class="text-3xl font-black mt-1">0</p>
-                    </div>
-                    <div class="stat-icon w-14 h-14 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-ban"></i></div>
+                    <div class="stat-icon w-11 h-11 rounded-full flex items-center justify-center text-base"><i class="fa-solid fa-spinner fa-spin"></i></div>
                 </div>
             </div>
         </div>
 
-        <!-- Recent Leads Preview Section -->
-        <div class="glass p-4 rounded-3xl mb-6">
-            <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10">
-                <h3 class="text-xs font-bold text-sub uppercase tracking-wider">Recent Leads (Showing max 5)</h3>
-                <a href="leads.html" class="text-[11px] text-acc font-bold hover:underline">View More <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        <!-- Recent Leads Preview Section (Last 5 Entries) -->
+        <div class="glass p-3 sm:p-4 rounded-3xl mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3 pb-2 border-b border-slate-900/10">
+                <h3 class="text-xs font-bold text-sub uppercase tracking-wider">Recent Leads (Last 5)</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="viewToggleBtn" onclick="toggleViewMode()" class="view-toggle-btn">
+                        <i class="fa-solid fa-list"></i>
+                        <span id="viewToggleLabel">List View</span>
+                    </button>
+                    <button type="button" onclick="fetchLeadsFromSheet()" class="text-[11px] font-semibold text-sub hover:text-acc"><i class="fa-solid fa-rotate-right mr-1"></i>Refresh</button>
+                    <a href="leads.html" class="text-[11px] text-acc font-bold hover:underline">View More <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+                </div>
             </div>
-            
-            <div id="leadsListContainer" class="space-y-3">
-                <p class="text-xs text-sub2 text-center py-4">Loading sheet data...</p>
+
+            <div id="leadsListContainer">
+                <p class="text-xs text-sub2 text-center py-6">Loading sheet data...</p>
             </div>
 
             <div class="mt-4 pt-3 border-t border-slate-900/10 text-center">
                 <a href="leads.html" class="btn-link-wide inline-block w-full font-bold py-2.5 rounded-xl text-xs">
                     <i class="fa-solid fa-user-group mr-1.5"></i> View All Leads in Directory
                 </a>
+            </div>
+        </div>
+
+        <!-- FLS Follow-ups Section (Date-Aligned Per-FLS Containers) -->
+        <div class="glass p-3 sm:p-4 rounded-3xl mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3 pb-2 border-b border-slate-900/10">
+                <div>
+                    <h3 class="text-xs font-bold text-sub uppercase tracking-wider"><i class="fa-solid fa-calendar-check mr-1.5 text-acc"></i>FLS Follow-ups</h3>
+                    <p id="flsFollowupSubtitle" class="text-[11px] text-sub2">Follow-ups aligned to selected date</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="date" id="followupDateFilter" onchange="renderFlsFollowups()" class="glass-input px-2.5 py-1 text-xs font-semibold">
+                    <button type="button" id="flsViewToggleBtn" onclick="toggleFlsViewMode()" class="view-toggle-btn">
+                        <i class="fa-solid fa-list"></i>
+                        <span id="flsViewToggleLabel">List View</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="flsFollowupsContainer">
+                <p class="text-xs text-sub2 text-center py-6">Loading FLS follow-ups...</p>
             </div>
         </div>
     </div>
@@ -327,17 +461,54 @@
         </button>
     </div>
 
-    <!-- Complete 28 Separate Fields Modal -->
-    <div id="formModal" class="hidden fixed inset-0 bg-slate-900/25 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-strong w-full max-w-lg md:max-w-3xl p-5 rounded-3xl my-8 max-h-[90vh] overflow-y-auto">
+    <!-- Share Lead Modal -->
+    <div id="shareModal" onclick="handleShareBackdropClick(event)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-strong w-full max-w-lg p-5 rounded-3xl space-y-4">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-900/10">
+                <h3 class="font-bold text-sm text-acc flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-emr"></i>
+                    <span>Share Lead</span>
+                </h3>
+                <button type="button" onclick="closeShareModal()" class="text-sub hover:text-slate-900 p-1" aria-label="Close">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <pre id="shareTemplatePreview" class="glass-inset p-3 rounded-2xl text-[11px] text-ink whitespace-pre-wrap font-sans max-h-72 overflow-y-auto leading-relaxed"></pre>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="shareOnWhatsApp()" class="btn-glass btn-green py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Share on WhatsApp</span>
+                </button>
+                <button type="button" onclick="copyShareTemplate()" class="btn-glass btn-indigo py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy text-sm"></i>
+                    <span>Copy</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comprehensive 29 Fields Add/Edit Modal -->
+    <div id="formModal" class="hidden fixed inset-0 bg-slate-900/30 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-strong w-full max-w-lg md:max-w-3xl p-4 sm:p-5 rounded-3xl my-6 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10">
-                <h3 id="formModalTitle" class="font-bold text-sm text-acc">Add New Lead (28 Fields)</h3>
+                <h3 id="formModalTitle" class="font-bold text-sm text-acc">Add New Lead (29 Fields)</h3>
                 <button onclick="toggleFormModal()" class="text-sub hover:text-blue-800"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form id="leadForm" onsubmit="handleFormSubmit(event)" class="space-y-3">
-                <input type="hidden" id="editLeadId">
-                
-                <div class="grid grid-cols-2 gap-2">
+                <input type="hidden" id="editRowIndex">
+
+                <!-- Datalist for FLS (Dropdown + Manual Typing, A-Z) -->
+                <datalist id="flsOptions">
+                    <option value="Dhirendra"></option>
+                    <option value="Jitesh"></option>
+                    <option value="Mahfuz"></option>
+                    <option value="Neha"></option>
+                    <option value="Rehan"></option>
+                </datalist>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">1. Sr No</label>
                         <input type="text" id="fSrNo" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Auto Sr No">
@@ -346,192 +517,184 @@
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">2. CT Date</label>
                         <input type="date" id="fCtDate" required class="glass-input w-full px-2.5 py-1.5 text-xs">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">3. Unit</label>
                         <input type="text" id="fUnit" value="Mumbai-2" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Unit">
                     </div>
+
                     <div>
                         <label class="block text-[10px] font-bold text-amb uppercase mb-1">4. Customer Type</label>
                         <input type="text" id="fCustomerType" value="Prime" readonly class="glass-input w-full px-2.5 py-1.5 text-xs cursor-not-allowed font-semibold">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">5. Cust ID (If UH Allows)</label>
-                        <input type="text" id="fCustId" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="10-digit ID/Phone">
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">5. Cust ID / Phone</label>
+                        <input type="text" id="fCustId" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="10-digit Phone/ID">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">6. Customer Name</label>
                         <input type="text" id="fCustomerName" required class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Client Name">
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-amb uppercase mb-1">7. Call/Meeting Type</label>
-                        <input type="text" id="fCallMeetingType" value="Dialer/Call" readonly class="glass-input w-full px-2.5 py-1.5 text-xs cursor-not-allowed font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] font-bold text-sub uppercase mb-1">8. Profiled RM Y/N</label>
-                        <select id="fProfiledRM" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
-                            <option value="N">N</option>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">7. Call/Meeting Type</label>
+                        <select id="fCallMeetingType" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="Dialer">Dialer</option>
+                            <option value="F2F">F2F</option>
+                            <option value="Teams Call">Teams Call</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">8. Profiled RM Y/N</label>
+                        <select id="fProfiledRM" class="glass-input w-full px-2.5 py-1.5 text-xs">
+                            <option value=""></option>
+                            <option value="N">N</option>
+                            <option value="Y">Y</option>
+                        </select>
+                    </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">9. Illustration sent</label>
                         <select id="fIllustration" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
+
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">10. F2F Done</label>
                         <select id="fF2F" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
                             <option value="Teams call">Teams call</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">11. CRM Y/N</label>
                         <select id="fCrmYN" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">12. CRM If N - Reason</label>
                         <input type="text" id="fCrmReason" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Reason if N">
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">13. Income Slab</label>
-                        <input type="text" id="fIncomeSlab" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Income Slab">
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">13. Income Slab</label>
+                        <select id="fIncomeSlab" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="1-3 L">1-3 L</option>
+                            <option value="3-5L">3-5L</option>
+                            <option value="5-7.5 L">5-7.5 L</option>
+                            <option value="7.5-10 L">7.5-10 L</option>
+                            <option value="10-15 L">10-15 L</option>
+                            <option value="15-25 L">15-25 L</option>
+                            <option value="25-50 L">25-50 L</option>
+                        </select>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">14. Customer A/C Bal / CC LIM / FD</label>
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">14. A/C Bal / CC LIM / FD</label>
                         <input type="text" id="fAcBal" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Balance details">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">15. Premium Pitched</label>
                         <input type="text" id="fPremPitched" onblur="formatInputCurrency(this)" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="1,00,000">
                     </div>
+
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">16. Expected Premium</label>
                         <input type="text" id="fExpPremium" onblur="formatInputCurrency(this)" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="1,00,000">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">17. Plan Pitched</label>
                         <input type="text" id="fPlanPitched" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Plan Pitched">
                     </div>
                     <div>
-                        <!-- DROPDOWN: CT/Lead Status -->
                         <label class="block text-[10px] font-bold text-acc uppercase mb-1">18. CT/Lead Status</label>
                         <select id="fStatus" required class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
-                            <option value="Follow up">Follow up</option>
-                            <option value="No Contact">No Contact</option>
                             <option value="Closed">Closed</option>
-                            <option value="Not Interested">Not Interested</option>
+                            <option value="Follow up">Follow up</option>
                             <option value="New Lead">New Lead</option>
+                            <option value="No Contact">No Contact</option>
+                            <option value="Not Interested">Not Interested</option>
                         </select>
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <!-- DROPDOWN: IF NI/NC Lead Is VRBH/UH Informed (Y, N) -->
-                        <label class="block text-[9px] font-bold text-acc uppercase mb-1">19. NI/NC VRBH/UH Informed</label>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">19. NI/NC VRBH/UH Informed</label>
                         <select id="fVrbhInformed" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Y">Y</option>
+                            <option value=""></option>
                             <option value="N">N</option>
+                            <option value="Y">Y</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">20. Followup Date</label>
                         <input type="date" id="fFollowupDate" class="glass-input w-full px-2.5 py-1.5 text-xs">
                     </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">21. FLS - Insurer</label>
-                        <select id="fFLS" class="glass-input w-full px-2.5 py-1.5 text-xs">
-                            <option value="Mahfuz">Mahfuz</option>
-                            <option value="kishan">kishan</option>
-                            <option value="Rehan">Rehan</option>
-                            <option value="Dhirendra">Dhirendra</option>
-                            <option value="Jitesh">Jitesh</option>
-                            <option value="Sajan">Sajan</option>
-                        </select>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">21. FLS - Insurer (Select / Type)</label>
+                        <input type="text" id="fFLS" list="flsOptions" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="Select or type FLS name">
                     </div>
+
                     <div>
-                        <label class="block text-[10px] font-bold text-amb uppercase mb-1">22. CSM- Insurer</label>
+                        <label class="block text-[10px] font-bold text-amb uppercase mb-1">22. CSM-Insurer</label>
                         <input type="text" id="fCsmInsurer" value="ABSLI" readonly class="glass-input w-full px-2.5 py-1.5 text-xs cursor-not-allowed font-semibold">
                     </div>
-                </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">23. FLS Detailed Lead Remark & Date</label>
+                        <input type="text" id="fRemark" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Remarks & Date">
+                    </div>
 
-                <div>
-                    <label class="block text-[10px] font-bold text-sub uppercase mb-1">23. FLS Detailed Lead Remark & Date</label>
-                    <input type="text" id="fRemark" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Remarks & Date">
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[8.5px] font-bold text-sub uppercase mb-1">24. L1 Insurer CSM/TM Spoken (CSM)</label>
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">24. L1 Spoken (CSM)</label>
                         <input type="text" id="fL1Spoken" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Yes / No">
                     </div>
-                    <div>
-                        <label class="block text-[8.5px] font-bold text-sub uppercase mb-1">25. LI 1 Insurer CSM/ TM Lead Remarks</label>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">25. LI 1 Insurer CSM/ TM Lead Remarks</label>
                         <input type="text" id="fL1Remarks" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="Lead Remarks">
                     </div>
-                </div>
 
-                <div class="grid grid-cols-3 gap-2">
                     <div>
                         <label class="block text-[10px] font-bold text-sub uppercase mb-1">26. RM Name</label>
                         <input type="text" id="fRM" class="glass-input w-full px-2.5 py-1.5 text-xs" placeholder="RM Name">
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold text-sub uppercase mb-1">27. VRBH</label>
-                        <select id="fVRBH" class="glass-input w-full px-2 py-1.5 text-xs">
-                            <option value="Rahul">Rahul</option>
-                            <option value="Aarti">Aarti</option>
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">27. VRBH</label>
+                        <select id="fVRBH" class="glass-input w-full px-2 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="Arti">Arti</option>
                             <option value="Kundan">Kundan</option>
-                            <option value="TBA">TBA</option>
                             <option value="Minakshi">Minakshi</option>
-                            <option value="Vikas">Vikas</option>
-                            <option value="TBA2">TBA2</option>
                             <option value="Pritee">Pritee</option>
+                            <option value="Ritesh">Ritesh</option>
+                            <option value="Ritu">Ritu</option>
+                            <option value="Sneha">Sneha</option>
+                            <option value="Vikash">Vikash</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-amb uppercase mb-1">28. UH Name</label>
                         <input type="text" id="fUH" value="Amit Chodankar" readonly class="glass-input w-full px-2 py-1.5 text-xs cursor-not-allowed font-semibold">
                     </div>
+
+                    <div class="sm:col-span-2 md:col-span-3">
+                        <label class="block text-[10px] font-bold text-acc uppercase mb-1">29. LG LC</label>
+                        <select id="fLgLc" class="glass-input w-full px-2.5 py-1.5 text-xs font-semibold">
+                            <option value=""></option>
+                            <option value="LC">LC</option>
+                            <option value="LG">LG</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="flex space-x-2 pt-2">
-                    <button type="button" onclick="toggleFormModal()" class="btn-glass btn-neutral w-1/2 font-semibold py-2 rounded-xl text-xs">Cancel</button>
-                    <button type="submit" class="btn-glass btn-cyan w-1/2 font-extrabold py-2 rounded-xl text-xs">Save Lead</button>
+                <div class="flex space-x-2 pt-3 border-t border-slate-900/10">
+                    <button type="button" onclick="toggleFormModal()" class="btn-glass btn-neutral w-1/2 font-semibold py-2.5 rounded-xl text-xs">Cancel</button>
+                    <button type="submit" id="saveLeadBtn" class="btn-glass btn-cyan w-1/2 font-extrabold py-2.5 rounded-xl text-xs">Save Lead</button>
                 </div>
             </form>
         </div>
@@ -559,12 +722,66 @@
     </nav>
 
     <script>
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxot3Icntv6plIlm1q-V62facX6LT6EuTXKBiVvrXXfN_gi33wZZMByeMQuV8FMfyVqvQ/exec";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4Ib2YFTKwnnx9Ak9nGql8oWcpHrpoFvkeFjtXOyHYkc82bHbrh-HYtWB7Z0PnMgdSgw/exec";
+
+        const SHEET_HEADERS = [
+            "Sr No",
+            "CT Date",
+            "Unit",
+            "Customer Type",
+            "Cust ID (If UH Allows)",
+            "Customer Name",
+            "Call/Meeting Type",
+            "Profiled & CT Trasnfer by RM Y/N",
+            "Illustration sent",
+            "F2F Done",
+            "CRM Y/N",
+            "CRM If N - Reason",
+            "Income Slab",
+            "Customer A/C Bal / CC LIM / FD",
+            "Premium Pitched",
+            "Expected Premium",
+            "Plan Pitched",
+            "CT/Lead Status",
+            "IF NI/NC Lead Is VRBH/UH Informed",
+            "Followup Date",
+            "FLS - Insurer",
+            "CSM-Insurer",
+            "FLS Detailed Lead Remark & Date",
+            "L1 Insurer CSM/TM Spoken to Customer (CSM)",
+            "LI 1 Insurer CSM/ TM Lead Remaks",
+            "RM Name",
+            "VRBH",
+            "UH Name",
+            "LG LC"
+        ];
+
         let leads = [];
+        let computedLeads = [];
+        let flsSharePayloads = {};
+        let activeShareText = "";
+        let viewMode = 'card';
+        let flsViewMode = 'card';
+        let popupTimer = null;
 
         window.onload = function() {
+            document.getElementById('followupDateFilter').value = getLocalDateString(new Date());
             fetchLeadsFromSheet();
         };
+
+        function showSuccessPopup(msg = "Data Saved Successfully!") {
+            const el = document.getElementById('successPopup');
+            document.getElementById('successPopupMsg').innerText = msg;
+            el.classList.add('show');
+            if (popupTimer) clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => el.classList.remove('show'), 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
 
         function formatIndianCurrency(numStr) {
             if (!numStr) return '';
@@ -573,16 +790,12 @@
             let x = cleanNum;
             let lastThree = x.substring(x.length - 3);
             let otherNumbers = x.substring(0, x.length - 3);
-            if (otherNumbers != '') {
-                lastThree = ',' + lastThree;
-            }
+            if (otherNumbers !== '') lastThree = ',' + lastThree;
             return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
         }
 
         function formatInputCurrency(input) {
-            if (input.value) {
-                input.value = formatIndianCurrency(input.value);
-            }
+            if (input.value) input.value = formatIndianCurrency(input.value);
         }
 
         function formatDate(dateString) {
@@ -599,48 +812,335 @@
             }
         }
 
+        function formatSlashDate(dateString) {
+            if (!dateString) return '-';
+            try {
+                let d = new Date(dateString);
+                if (isNaN(d.getTime())) return String(dateString);
+                let day = String(d.getDate()).padStart(2, '0');
+                let month = String(d.getMonth() + 1).padStart(2, '0');
+                let year = d.getFullYear();
+                return `${day}/${month}/${year}`;
+            } catch (e) {
+                return String(dateString);
+            }
+        }
+
+        function getLocalDateString(dateInput) {
+            if (!dateInput) return "";
+            if (typeof dateInput === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+                return dateInput.trim();
+            }
+            let d = new Date(dateInput);
+            if (isNaN(d.getTime())) return "";
+            let year = d.getFullYear();
+            let month = String(d.getMonth() + 1).padStart(2, '0');
+            let day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function isClosedStatusText(rawStatus) {
+            const s = String(rawStatus || '').trim().toLowerCase();
+            return s === 'close' || s === 'closed' || s === 'closer' || s.includes('close') || s.includes('closer');
+        }
+
+        function normalizeStatus(rawStatus) {
+            const cleaned = String(rawStatus || '').trim();
+            if (cleaned === '') return 'New Lead';
+            if (isClosedStatusText(cleaned)) return 'Closed';
+            return cleaned;
+        }
+
+        function applyDuplicateNameClosedRule(rawLeads) {
+            const nameCounts = {};
+            rawLeads.forEach(l => {
+                const key = String(l.customerName || '').trim().toLowerCase();
+                if (!key) return;
+                nameCounts[key] = (nameCounts[key] || 0) + 1;
+            });
+
+            return rawLeads.map(l => {
+                const key = String(l.customerName || '').trim().toLowerCase();
+                const isDuplicateName = key !== '' && nameCounts[key] > 1;
+                const lgLcUpper = String(l.lgLc || '').trim().toUpperCase();
+                const originallyClosed = isClosedStatusText(l.rawStatus);
+
+                let effectiveStatus = normalizeStatus(l.rawStatus);
+                if (isDuplicateName && originallyClosed && lgLcUpper !== 'LC') {
+                    effectiveStatus = 'Follow up';
+                }
+
+                return {
+                    ...l,
+                    status: effectiveStatus,
+                    isClosedEffective: effectiveStatus === 'Closed'
+                };
+            });
+        }
+
+        function getStatusStyle(statusText) {
+            const s = statusText.toLowerCase();
+            if (s.includes('new')) return { cls: 'stat-new', icon: 'fa-user-plus' };
+            if (s.includes('follow')) return { cls: 'stat-fup', icon: 'fa-calendar-days' };
+            if (s.includes('no contact')) return { cls: 'stat-nc', icon: 'fa-phone-slash' };
+            if (s.includes('close')) return { cls: 'stat-clo', icon: 'fa-circle-check' };
+            if (s.includes('not') || s.includes('reject')) return { cls: 'stat-ni', icon: 'fa-ban' };
+            return { cls: 'stat-default', icon: 'fa-tag' };
+        }
+
+        function toSheetPayload(leadObj) {
+            return {
+                "Sr No": leadObj.sNo || "",
+                "CT Date": leadObj.ctDate || "",
+                "Unit": leadObj.unit || "Mumbai-2",
+                "Customer Type": leadObj.customerType || "Prime",
+                "Cust ID (If UH Allows)": leadObj.custId || "",
+                "Customer Name": leadObj.customerName || "",
+                "Call/Meeting Type": leadObj.callMeetingType || "",
+                "Profiled & CT Trasnfer by RM Y/N": leadObj.profiledRm || "",
+                "Illustration sent": leadObj.illustration || "",
+                "F2F Done": leadObj.f2f || "",
+                "CRM Y/N": leadObj.crmYn || "",
+                "CRM If N - Reason": leadObj.crmReason || "",
+                "Income Slab": leadObj.incomeSlab || "",
+                "Customer A/C Bal / CC LIM / FD": leadObj.acBal || "",
+                "Premium Pitched": leadObj.premPitched || "",
+                "Expected Premium": leadObj.expectedPremium || "",
+                "Plan Pitched": leadObj.planPitched || "",
+                "CT/Lead Status": leadObj.status || "New Lead",
+                "IF NI/NC Lead Is VRBH/UH Informed": leadObj.vrbhInformed || "",
+                "Followup Date": leadObj.followupDate || "",
+                "FLS - Insurer": leadObj.fls || "",
+                "CSM-Insurer": leadObj.csmInsurer || "ABSLI",
+                "FLS Detailed Lead Remark & Date": leadObj.remark || "",
+                "L1 Insurer CSM/TM Spoken to Customer (CSM)": leadObj.l1Spoken || "",
+                "LI 1 Insurer CSM/ TM Lead Remaks": leadObj.l1Remarks || "",
+                "RM Name": leadObj.rmName || "",
+                "VRBH": leadObj.vrbh || "",
+                "UH Name": leadObj.uhName || "Amit Chodankar",
+                "LG LC": leadObj.lgLc || ""
+            };
+        }
+
+        async function postLeadWithRetry(payload, maxRetries = 3) {
+            let lastErr = null;
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    const res = await fetch(WEB_APP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const text = await res.text();
+                    let json = {};
+                    try { json = JSON.parse(text); } catch (_) {}
+                    if (json.status === "error") throw new Error(json.message || "Apps Script error");
+                    return json;
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt < maxRetries) {
+                        await new Promise(r => setTimeout(r, 900));
+                    }
+                }
+            }
+            throw lastErr;
+        }
+
+        function toggleViewMode() {
+            viewMode = viewMode === 'card' ? 'list' : 'card';
+            const container = document.getElementById('leadsListContainer');
+            const btn = document.getElementById('viewToggleBtn');
+            const label = document.getElementById('viewToggleLabel');
+            const icon = btn.querySelector('i');
+
+            if (viewMode === 'list') {
+                container.classList.add('list-mode');
+                btn.classList.add('active');
+                label.innerText = 'Card View';
+                icon.className = 'fa-solid fa-grip';
+            } else {
+                container.classList.remove('list-mode');
+                btn.classList.remove('active');
+                label.innerText = 'List View';
+                icon.className = 'fa-solid fa-list';
+            }
+        }
+
+        function toggleFlsViewMode() {
+            flsViewMode = flsViewMode === 'card' ? 'list' : 'card';
+            const container = document.getElementById('flsFollowupsContainer');
+            const btn = document.getElementById('flsViewToggleBtn');
+            const label = document.getElementById('flsViewToggleLabel');
+            const icon = btn.querySelector('i');
+
+            if (flsViewMode === 'list') {
+                container.classList.add('list-mode');
+                btn.classList.add('active');
+                label.innerText = 'Card View';
+                icon.className = 'fa-solid fa-grip';
+            } else {
+                container.classList.remove('list-mode');
+                btn.classList.remove('active');
+                label.innerText = 'List View';
+                icon.className = 'fa-solid fa-list';
+            }
+        }
+
+        function buildShareTemplate(lead) {
+            const expPrem = lead.expectedPremium ? formatIndianCurrency(lead.expectedPremium) : '0';
+            return [
+                `📅 CT Date: ${formatSlashDate(lead.ctDate)}`,
+                `🏢 Unit: ${lead.unit || '-'}`,
+                `👤 Customer Details`,
+                `Customer ID: ${lead.custId || '-'}`,
+                `Customer Name: ${lead.customerName || '-'}`,
+                ``,
+                `📊 Profiling & Sales Details`,
+                `CRM: ${lead.crmYn || '-'}`,
+                `CRM Reason/Reference: ${lead.crmReason || '-'}`,
+                `Income Slab: ${lead.incomeSlab || '-'}`,
+                `Customer A/C Balance / CC Limit / FD: ${lead.acBal || '-'}`,
+                `Expected Premium: ₹${expPrem}`,
+                `Plan Pitched: ${lead.planPitched || '-'}`,
+                `📞 Follow-up Details`,
+                `Follow-up Date: ${formatSlashDate(lead.followupDate)}`,
+                `FLS – Insurer: ${lead.fls || '-'}`,
+                `📝 FLS Detailed Lead Remark:`,
+                `${lead.remark || '-'}`,
+                `👥 Team Details`,
+                `RM Name: ${lead.rmName || '-'}`,
+                `VRBH: ${lead.vrbh || '-'}`,
+                `UH Name: ${lead.uhName || '-'}`,
+                `LG/LC: ${lead.lgLc || '-'}`
+            ].join('\n');
+        }
+
+        function buildFlsFollowupShareText(flsName, dateStr, items) {
+            const formattedDate = formatSlashDate(dateStr);
+            const blocks = items.map((lead, idx) => [
+                `${idx + 1}. Customer Name: ${lead.customerName || '-'}`,
+                `   Customer ID / Number: ${lead.custId || '-'}`,
+                `   Detailed Remark: ${lead.remark || '-'}`,
+                `   Follow-up Date: ${formattedDate}`
+            ].join('\n')).join('\n\n');
+
+            return [
+                `FLS Name: ${flsName || '-'}`,
+                `Follow-up Date: ${formattedDate}`,
+                `Total Follow-ups: ${items.length}`,
+                ``,
+                blocks
+            ].join('\n');
+        }
+
+        function openShareModal(rowIndex) {
+            const lead = computedLeads.find(l => String(l.rowIndex) === String(rowIndex));
+            if (!lead) return;
+            activeShareText = buildShareTemplate(lead);
+            document.getElementById('shareTemplatePreview').textContent = activeShareText;
+            document.getElementById('shareModal').classList.remove('hidden');
+        }
+
+        function openFlsShareModal(flsKey) {
+            const text = flsSharePayloads[flsKey];
+            if (!text) return;
+            activeShareText = text;
+            document.getElementById('shareTemplatePreview').textContent = activeShareText;
+            document.getElementById('shareModal').classList.remove('hidden');
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.add('hidden');
+        }
+
+        function handleShareBackdropClick(event) {
+            if (event.target.id === 'shareModal') closeShareModal();
+        }
+
+        function shareOnWhatsApp() {
+            if (!activeShareText) return;
+            window.open(`https://wa.me/?text=${encodeURIComponent(activeShareText)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        async function copyShareTemplate() {
+            if (!activeShareText) return;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(activeShareText);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = activeShareText;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                closeShareModal();
+                showSuccessPopup("Copied Successfully!");
+            } catch (err) {
+                console.error("Copy failed:", err);
+                alert("Unable to copy automatically.");
+            }
+        }
+
         async function fetchLeadsFromSheet() {
+            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-sub2 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Loading sheet data...</p>`;
             try {
                 let response = await fetch(WEB_APP_URL);
-                let data = await response.json();
-                
-                leads = data.map((item, index) => ({
-                    id: item.id || (index + 1),
-                    sNo: item["Sr No"] || item.sNo || (index + 1),
-                    ctDate: item["CT Date"] || item.ctDate || "",
-                    unit: item["Unit"] || item.unit || "Mumbai-2",
-                    customerType: item["Customer Type"] || item.customerType || "Prime",
-                    custId: item["Cust ID (If UH Allows)"] || item.custId || "",
-                    customerName: item["Customer Name"] || item.customerName || "",
-                    callMeetingType: item["Call/Meeting Type"] || item.callMeetingType || "Dialer/Call",
-                    profiledRm: item["Profiled & CT Trasnfer by RM Y/N"] || item.profiledRm || "Y",
-                    illustration: item["Illustration sent"] || item.illustration || "Y",
-                    f2f: item["F2F Done"] || item.f2f || "Y",
-                    crmYn: item["CRM Y/N"] || item.crmYn || "Y",
-                    crmReason: item["CRM If N - Reason"] || item.crmReason || "",
-                    incomeSlab: item["Income Slab"] || item.incomeSlab || "",
-                    acBal: item["Customer A/C Bal / CC LIM / FD"] || item.acBal || "",
-                    premPitched: item["Premium Pitched"] || item.premPitched || "",
-                    expectedPremium: item["Expected Premium"] || item.expectedPremium || "",
-                    planPitched: item["Plan Pitched"] || item.planPitched || "",
-                    status: item["CT/Lead Status"] || item.status || "New Lead",
-                    vrbhInformed: item["IF NI/NC Lead Is VRBH/UH Informed"] || item.vrbhInformed || "Y",
-                    followupDate: item["Followup Date"] || item.followupDate || "",
-                    fls: item["FLS - Insurer"] || item.fls || "Mahfuz",
-                    csmInsurer: item["CSM- Insurer"] || item.csmInsurer || "ABSLI",
-                    remark: item["FLS Detailed Lead Remark & Date"] || item.remark || "",
-                    l1Spoken: item["L1 Insurer CSM/TM Spoken to Customer (CSM)"] || item.l1Spoken || "",
-                    l1Remarks: item["LI 1 Insurer CSM/ TM Lead Remaks"] || item["LI 1 Insurer CSM/ TM Lead Remarks"] || item.l1Remarks || "",
-                    rmName: item["RM Name"] || item.rmName || "",
-                    vrbh: item["VRBH"] || item.vrbh || "Rahul",
-                    uhName: item["UH Name"] || item.uhName || "Amit Chodankar"
+                let json = await response.json();
+                let rawRows = Array.isArray(json) ? json : (json.rows || []);
+
+                leads = rawRows.map((item, index) => ({
+                    rowIndex: item._rowIndex || item.rowIndex || (index + 2),
+                    sNo: item["Sr No"] || (index + 1),
+                    ctDate: item["CT Date"] || "",
+                    unit: item["Unit"] || "Mumbai-2",
+                    customerType: item["Customer Type"] || "Prime",
+                    custId: item["Cust ID (If UH Allows)"] !== undefined ? String(item["Cust ID (If UH Allows)"]) : "",
+                    customerName: item["Customer Name"] || "",
+                    callMeetingType: item["Call/Meeting Type"] || "",
+                    profiledRm: item["Profiled & CT Trasnfer by RM Y/N"] || "",
+                    illustration: item["Illustration sent"] || "",
+                    f2f: item["F2F Done"] || "",
+                    crmYn: item["CRM Y/N"] || "",
+                    crmReason: item["CRM If N - Reason"] || "",
+                    incomeSlab: item["Income Slab"] || "",
+                    acBal: item["Customer A/C Bal / CC LIM / FD"] || "",
+                    premPitched: item["Premium Pitched"] || "",
+                    expectedPremium: item["Expected Premium"] || "",
+                    planPitched: item["Plan Pitched"] || "",
+                    rawStatus: item["CT/Lead Status"] || "",
+                    status: normalizeStatus(item["CT/Lead Status"]),
+                    vrbhInformed: item["IF NI/NC Lead Is VRBH/UH Informed"] || "",
+                    followupDate: item["Followup Date"] || "",
+                    fls: item["FLS - Insurer"] || "",
+                    csmInsurer: item["CSM-Insurer"] || item["CSM- Insurer"] || "ABSLI",
+                    remark: item["FLS Detailed Lead Remark & Date"] || "",
+                    l1Spoken: item["L1 Insurer CSM/TM Spoken to Customer (CSM)"] || "",
+                    l1Remarks: item["LI 1 Insurer CSM/ TM Lead Remaks"] || item["LI 1 Insurer CSM/ TM Lead Remarks"] || "",
+                    rmName: item["RM Name"] || "",
+                    vrbh: item["VRBH"] || "",
+                    uhName: item["UH Name"] || "Amit Chodankar",
+                    lgLc: item["LG LC"] || ""
                 }));
+
+                leads.sort((a, b) => {
+                    let dateA = a.ctDate ? new Date(a.ctDate).getTime() : 0;
+                    let dateB = b.ctDate ? new Date(b.ctDate).getTime() : 0;
+                    if (dateB !== dateA) return dateB - dateA;
+                    return Number(b.rowIndex) - Number(a.rowIndex);
+                });
+
+                computedLeads = applyDuplicateNameClosedRule(leads);
 
                 renderRecentLeads();
                 updateStats();
+                renderFlsFollowups();
             } catch (error) {
                 console.error("Error fetching from sheet:", error);
-                document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-4">Failed to load leads from sheet.</p>`;
+                document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-6">Failed to load leads from sheet.</p>`;
+                document.getElementById('flsFollowupsContainer').innerHTML = `<p class="text-xs text-ros text-center py-6">Failed to load FLS follow-ups.</p>`;
             }
         }
 
@@ -648,45 +1148,246 @@
             window.location.href = `leads.html?status=${encodeURIComponent(status)}`;
         }
 
+        function updateStats() {
+            const total = computedLeads.length;
+            const statusMap = {};
+            let lgCount = 0;
+            let lcCount = 0;
+            let closedCount = 0;
+            let followupCount = 0;
+
+            computedLeads.forEach(l => {
+                const st = normalizeStatus(l.status);
+                const key = st.toLowerCase();
+                if (!statusMap[key]) statusMap[key] = { label: st, count: 0 };
+                statusMap[key].count++;
+
+                if (st === 'Closed') closedCount++;
+                if (key.includes('follow')) followupCount++;
+
+                const lglc = String(l.lgLc || '').trim().toUpperCase();
+                if (lglc === 'LG') lgCount++;
+                else if (lglc === 'LC') lcCount++;
+            });
+
+            const sortedStatuses = Object.values(statusMap).sort((a, b) => a.label.localeCompare(b.label));
+            const grid = document.getElementById('statusGrid');
+
+            let html = sortedStatuses.map(item => {
+                const style = getStatusStyle(item.label);
+                const safeLabel = item.label.replace(/'/g, "\\'");
+                return `
+                    <div onclick="goToLeads('${safeLabel}')" class="stat-card ${style.cls} p-4 rounded-2xl cursor-pointer flex justify-between items-center gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-bold tracking-wide truncate">${escapeHtml(item.label)}</h3>
+                            <p class="text-3xl font-black mt-1">${item.count}</p>
+                        </div>
+                        <div class="stat-icon w-11 h-11 rounded-full flex items-center justify-center text-base shrink-0">
+                            <i class="fa-solid ${style.icon}"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            html += `
+                <div onclick="window.location.href='leads.html'" class="stat-card stat-lglc p-4 rounded-2xl cursor-pointer flex justify-between items-center gap-2">
+                    <div class="min-w-0 w-full">
+                        <h3 class="text-xs font-bold tracking-wide text-blue-200">LG / LC Count</h3>
+                        <div class="flex items-baseline gap-4 mt-1.5">
+                            <div><span class="text-[10px] font-bold uppercase text-blue-200 mr-1">LG</span><span class="text-2xl font-black">${lgCount}</span></div>
+                            <div><span class="text-[10px] font-bold uppercase text-emerald-200 mr-1">LC</span><span class="text-2xl font-black">${lcCount}</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-icon w-11 h-11 rounded-full flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                </div>
+            `;
+
+            grid.innerHTML = html;
+
+            document.getElementById('badgeCount').innerText = followupCount;
+            document.getElementById('totalLeadsSubtitle').innerText = `${total} Total Lead${total === 1 ? '' : 's'}`;
+
+            const conversionRate = total > 0 ? Math.round((closedCount / total) * 100) : 0;
+            document.getElementById('conversionPercentText').innerText = conversionRate + '%';
+            document.getElementById('gaugePath').setAttribute('stroke-dasharray', `${conversionRate}, 100`);
+        }
+
+        function renderFlsFollowups() {
+            const container = document.getElementById('flsFollowupsContainer');
+            const selectedDate = document.getElementById('followupDateFilter').value || getLocalDateString(new Date());
+            document.getElementById('flsFollowupSubtitle').innerText = `Follow-ups aligned to ${formatSlashDate(selectedDate)}`;
+
+            const groups = {};
+            flsSharePayloads = {};
+
+            computedLeads.forEach(lead => {
+                const fDate = getLocalDateString(lead.followupDate);
+                if (fDate !== selectedDate) return;
+
+                const flsName = String(lead.fls || '').trim() || 'Unassigned';
+                const key = flsName.toLowerCase();
+                if (!groups[key]) groups[key] = { flsName, items: [] };
+                groups[key].items.push(lead);
+            });
+
+            const flsList = Object.values(groups).sort((a, b) => a.flsName.localeCompare(b.flsName));
+
+            if (flsList.length === 0) {
+                container.innerHTML = `<p class="text-xs text-sub2 text-center py-6">No FLS follow-ups scheduled for ${formatSlashDate(selectedDate)}.</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            flsList.forEach((group, idx) => {
+                const key = `fls_${idx}`;
+                flsSharePayloads[key] = buildFlsFollowupShareText(group.flsName, selectedDate, group.items);
+
+                const namesHtml = group.items.map(item =>
+                    `<span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-white/85 border border-slate-900/10 text-[11px] font-semibold text-ink">
+                        <i class="fa-solid fa-user text-[9px] mr-1.5 text-acc"></i>${escapeHtml(item.customerName || 'Unnamed')}
+                    </span>`
+                ).join('');
+
+                const card = document.createElement('div');
+                card.className = "fls-card glass-card p-3.5 rounded-2xl flex flex-col space-y-2.5 text-xs";
+                card.innerHTML = `
+                    <div class="fls-header flex justify-between items-center gap-2">
+                        <div class="min-w-0">
+                            <h4 class="font-extrabold text-sm text-acc truncate"><i class="fa-solid fa-user-tie mr-1.5"></i>${escapeHtml(group.flsName)}</h4>
+                            <p class="text-[11px] text-sub2 mt-0.5">Date: <span class="font-semibold text-ink">${formatSlashDate(selectedDate)}</span></p>
+                        </div>
+                        <span class="badge badge-follow text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0">
+                            ${group.items.length} Follow-up${group.items.length === 1 ? '' : 's'}
+                        </span>
+                    </div>
+                    <div class="fls-body glass-inset p-2.5 rounded-xl flex flex-wrap gap-1.5">
+                        ${namesHtml}
+                    </div>
+                    <div class="fls-actions flex justify-end items-center pt-2 border-t border-slate-900/10">
+                        <button type="button" onclick="openFlsShareModal('${key}')" class="btn-glass btn-green px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-share-nodes text-[11px]"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderRecentLeads() {
+            const container = document.getElementById('leadsListContainer');
+            container.innerHTML = '';
+            const limitedLeads = computedLeads.slice(0, 5);
+
+            if (limitedLeads.length === 0) {
+                container.innerHTML = `<p class="text-xs text-sub2 text-center py-6">No leads found in sheet.</p>`;
+                return;
+            }
+
+            limitedLeads.forEach(lead => {
+                let badgeColor = 'badge-default';
+                let isClosed = false;
+                let currentStatus = normalizeStatus(lead.status).toLowerCase();
+                if (currentStatus.includes('new')) badgeColor = 'badge-new';
+                else if (currentStatus.includes('follow')) badgeColor = 'badge-follow';
+                else if (currentStatus.includes('no contact')) badgeColor = 'badge-nc';
+                else if (currentStatus.includes('close')) { badgeColor = 'badge-closed'; isClosed = true; }
+                else if (currentStatus.includes('not') || currentStatus.includes('reject')) badgeColor = 'badge-ni';
+
+                let formattedExpPrem = lead.expectedPremium ? formatIndianCurrency(lead.expectedPremium) : '0';
+                let phoneNum = lead.custId ? String(lead.custId).trim() : '';
+                let custName = lead.customerName ? lead.customerName.trim() : 'Valued';
+                let whatsappMsg = `Hi ${custName},\n\nGreetings from HDFC Bank!\n\nI am associated with the Wealth Management team. Happy to connect and assist you with your financial and investment needs.`;
+
+                const card = document.createElement('div');
+                card.className = `glass-card ${isClosed ? 'card-closed' : ''} p-3 rounded-2xl flex flex-col space-y-2 text-xs`;
+                card.innerHTML = `
+                    <div class="lead-header flex justify-between items-start gap-2">
+                        <div class="min-w-0">
+                            <h4 class="font-extrabold text-sm sm:text-base text-ink tracking-tight truncate">${escapeHtml(lead.customerName || 'N/A')}</h4>
+                            <p class="text-sub mt-0.5 text-[11px]"><i class="fa-solid fa-id-badge text-[10px] mr-1 text-emr"></i><span class="text-ink font-semibold">${escapeHtml(phoneNum || 'No Number')}</span> | <i class="fa-solid fa-location-dot ml-1"></i> ${escapeHtml(lead.unit || 'Mumbai-2')}</p>
+                        </div>
+                        <span class="badge shrink-0 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeColor}">
+                            ${isClosed ? '<i class="fa-solid fa-circle-check mr-1"></i>' : ''}${escapeHtml(lead.status || 'New Lead')}
+                        </span>
+                    </div>
+                    <div class="lead-details glass-inset grid grid-cols-2 gap-1 p-2 rounded-xl text-[11px] text-sub">
+                        <div><b>FLS:</b> <span class="text-acc font-semibold">${escapeHtml(lead.fls || 'N/A')}</span></div>
+                        <div><b>CT Date:</b> ${formatDate(lead.ctDate)}</div>
+                        <div><b>Exp. Prem:</b> ₹${formattedExpPrem}</div>
+                        <div><b>VRBH:</b> <span class="text-amb font-semibold">${escapeHtml(lead.vrbh || '-')}</span></div>
+                        <div><b>RM:</b> ${escapeHtml(lead.rmName || '-')}</div>
+                        <div><b>LG LC:</b> <span class="text-acc2 font-semibold">${escapeHtml(lead.lgLc || '-')}</span></div>
+                        <div class="col-span-2 text-acc"><b>Plan:</b> ${escapeHtml(lead.planPitched || 'N/A')}</div>
+                        <div class="col-span-2 italic text-sub line-clamp-2"><b>Remark:</b> ${escapeHtml(lead.remark || 'No remarks')}</div>
+                    </div>
+                    <div class="lead-actions flex justify-between items-center pt-2 border-t border-slate-900/10">
+                        <div class="flex space-x-2">
+                            ${phoneNum !== '' ? `
+                            <a href="tel:${phoneNum}" class="btn-glass btn-emerald px-2.5 py-1 rounded-xl font-semibold flex items-center space-x-1">
+                                <i class="fa-solid fa-phone text-[10px]"></i> <span>Call</span>
+                            </a>
+                            <a href="https://wa.me/91${phoneNum}?text=${encodeURIComponent(whatsappMsg)}" target="_blank" class="btn-glass btn-green px-2.5 py-1 rounded-xl font-semibold flex items-center space-x-1">
+                                <i class="fa-brands fa-whatsapp"></i> <span>Msg</span>
+                            </a>` : `<span class="text-[10px] text-sub italic">No number available</span>`}
+                        </div>
+                        <div class="flex space-x-1.5">
+                            <button onclick="openShareModal('${lead.rowIndex}')" class="icon-btn share" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
+                            <button onclick="editLead('${lead.rowIndex}')" class="icon-btn edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteLead('${lead.rowIndex}')" class="icon-btn del" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
         function openAddModal() {
             document.getElementById('leadForm').reset();
-            document.getElementById('editLeadId').value = '';
-            document.getElementById('fSrNo').value = leads.length + 1;
-            
-            // Auto-fill current date in CT Date field (Changeable)
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, '0');
-            const day = String(today.getDate()).padStart(2, '0');
-            document.getElementById('fCtDate').value = `${year}-${month}-${day}`;
-
+            document.getElementById('editRowIndex').value = '';
+            document.getElementById('fSrNo').value = '';
+            document.getElementById('fCtDate').value = getLocalDateString(new Date());
             document.getElementById('fUnit').value = 'Mumbai-2';
             document.getElementById('fCustomerType').value = 'Prime';
-            document.getElementById('fCallMeetingType').value = 'Dialer/Call';
+            document.getElementById('fCallMeetingType').value = 'Dialer';
+            document.getElementById('fProfiledRM').value = '';
+            document.getElementById('fIllustration').value = '';
+            document.getElementById('fF2F').value = '';
+            document.getElementById('fCrmYN').value = '';
+            document.getElementById('fIncomeSlab').value = '';
             document.getElementById('fCsmInsurer').value = 'ABSLI';
             document.getElementById('fUH').value = 'Amit Chodankar';
             document.getElementById('fStatus').value = 'New Lead';
-            document.getElementById('fVrbhInformed').value = 'Y';
-            document.getElementById('formModalTitle').innerText = 'Add New Lead (28 Fields)';
+            document.getElementById('fVrbhInformed').value = '';
+            document.getElementById('fFLS').value = '';
+            document.getElementById('fVRBH').value = '';
+            document.getElementById('fLgLc').value = '';
+            document.getElementById('formModalTitle').innerText = 'Add New Lead (29 Fields)';
+            document.getElementById('saveLeadBtn').innerText = 'Save Lead';
             toggleFormModal();
         }
 
-        function editLead(id) {
-            let lead = leads.find(l => l.id == id || l.sNo == id);
-            if (!lead) return;
+        function editLead(rowIndex) {
+            const lead = leads.find(l => String(l.rowIndex) === String(rowIndex));
+            if (!lead) {
+                alert("Lead record not found for editing.");
+                return;
+            }
 
-            document.getElementById('editLeadId').value = lead.id;
+            document.getElementById('editRowIndex').value = lead.rowIndex;
             document.getElementById('fSrNo').value = lead.sNo || '';
-            document.getElementById('fCtDate').value = lead.ctDate ? lead.ctDate.split('T')[0] : '';
+            document.getElementById('fCtDate').value = getLocalDateString(lead.ctDate);
             document.getElementById('fUnit').value = lead.unit || 'Mumbai-2';
             document.getElementById('fCustomerType').value = 'Prime';
             document.getElementById('fCustId').value = lead.custId || '';
             document.getElementById('fCustomerName').value = lead.customerName || '';
-            document.getElementById('fCallMeetingType').value = 'Dialer/Call';
-            document.getElementById('fProfiledRM').value = lead.profiledRm || 'Y';
-            document.getElementById('fIllustration').value = lead.illustration || 'Y';
-            document.getElementById('fF2F').value = lead.f2f || 'Y';
-            document.getElementById('fCrmYN').value = lead.crmYn || 'Y';
+            document.getElementById('fCallMeetingType').value = lead.callMeetingType || '';
+            document.getElementById('fProfiledRM').value = lead.profiledRm || '';
+            document.getElementById('fIllustration').value = lead.illustration || '';
+            document.getElementById('fF2F').value = lead.f2f || '';
+            document.getElementById('fCrmYN').value = lead.crmYn || '';
             document.getElementById('fCrmReason').value = lead.crmReason || '';
             document.getElementById('fIncomeSlab').value = lead.incomeSlab || '';
             document.getElementById('fAcBal').value = lead.acBal || '';
@@ -694,34 +1395,34 @@
             document.getElementById('fExpPremium').value = lead.expectedPremium || '';
             document.getElementById('fPlanPitched').value = lead.planPitched || '';
             document.getElementById('fStatus').value = lead.status || 'New Lead';
-            document.getElementById('fVrbhInformed').value = lead.vrbhInformed || 'Y';
-            document.getElementById('fFollowupDate').value = lead.followupDate ? lead.followupDate.split('T')[0] : '';
-            document.getElementById('fFLS').value = lead.fls || 'Mahfuz';
+            document.getElementById('fVrbhInformed').value = lead.vrbhInformed || '';
+            document.getElementById('fFollowupDate').value = getLocalDateString(lead.followupDate);
+            document.getElementById('fFLS').value = lead.fls || '';
             document.getElementById('fCsmInsurer').value = 'ABSLI';
             document.getElementById('fRemark').value = lead.remark || '';
             document.getElementById('fL1Spoken').value = lead.l1Spoken || '';
             document.getElementById('fL1Remarks').value = lead.l1Remarks || '';
             document.getElementById('fRM').value = lead.rmName || '';
-            document.getElementById('fVRBH').value = lead.vrbh || 'Rahul';
+            document.getElementById('fVRBH').value = lead.vrbh || '';
             document.getElementById('fUH').value = 'Amit Chodankar';
+            document.getElementById('fLgLc').value = lead.lgLc || '';
 
-            document.getElementById('formModalTitle').innerText = 'Edit Lead Details';
+            document.getElementById('formModalTitle').innerText = 'Edit Lead Details (29 Fields)';
+            document.getElementById('saveLeadBtn').innerText = 'Update Lead';
             toggleFormModal();
         }
 
-        async function deleteLead(id) {
-            if(!confirm("Kya aap sach me is lead ko delete karna chahte hain?")) return;
-
-            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-4">Deleting entry from sheet...</p>`;
+        async function deleteLead(rowIndex) {
+            if (!confirm("Delete this lead from Google Sheet?")) return;
+            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-ros text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Deleting entry from sheet...</p>`;
             try {
-                await fetch(WEB_APP_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "delete", id: id })
-                });
+                await postLeadWithRetry({ action: "delete", rowIndex: parseInt(rowIndex, 10) }, 3);
+                showSuccessPopup("Lead Deleted Successfully!");
                 fetchLeadsFromSheet();
             } catch (error) {
                 console.error("Error deleting lead:", error);
                 alert("Failed to delete entry!");
+                fetchLeadsFromSheet();
             }
         }
 
@@ -731,17 +1432,16 @@
 
         async function handleFormSubmit(event) {
             event.preventDefault();
-            const editId = document.getElementById('editLeadId').value;
-            
-            const leadData = {
-                id: editId ? editId : Date.now(),
-                sNo: document.getElementById('fSrNo').value || (leads.length + 1),
+            const editRow = document.getElementById('editRowIndex').value;
+
+            const leadObj = {
+                sNo: document.getElementById('fSrNo').value.trim(),
                 ctDate: document.getElementById('fCtDate').value,
                 unit: document.getElementById('fUnit').value,
                 customerType: "Prime",
                 custId: document.getElementById('fCustId').value,
                 customerName: document.getElementById('fCustomerName').value,
-                callMeetingType: "Dialer/Call",
+                callMeetingType: document.getElementById('fCallMeetingType').value,
                 profiledRm: document.getElementById('fProfiledRM').value,
                 illustration: document.getElementById('fIllustration').value,
                 f2f: document.getElementById('fF2F').value,
@@ -755,117 +1455,61 @@
                 status: document.getElementById('fStatus').value,
                 vrbhInformed: document.getElementById('fVrbhInformed').value,
                 followupDate: document.getElementById('fFollowupDate').value,
-                fls: document.getElementById('fFLS').value,
+                fls: document.getElementById('fFLS').value.trim(),
                 csmInsurer: "ABSLI",
                 remark: document.getElementById('fRemark').value,
                 l1Spoken: document.getElementById('fL1Spoken').value,
                 l1Remarks: document.getElementById('fL1Remarks').value,
                 rmName: document.getElementById('fRM').value,
                 vrbh: document.getElementById('fVRBH').value,
-                uhName: "Amit Chodankar"
+                uhName: "Amit Chodankar",
+                lgLc: document.getElementById('fLgLc').value
             };
 
+            const payload = editRow
+                ? { action: "update", rowIndex: parseInt(editRow, 10), data: toSheetPayload(leadObj) }
+                : { action: "create", data: toSheetPayload(leadObj) };
+
             toggleFormModal();
-            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-acc text-center py-4">Saving entry to Google Sheet...</p>`;
+            document.getElementById('leadsListContainer').innerHTML = `<p class="text-xs text-acc text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Saving entry to Google Sheet...</p>`;
 
             try {
-                await fetch(WEB_APP_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "save", lead: leadData })
-                });
+                await postLeadWithRetry(payload, 3);
+                showSuccessPopup(editRow ? "Lead Updated Successfully!" : "Data Saved Successfully!");
                 fetchLeadsFromSheet();
             } catch (error) {
                 console.error("Error saving lead:", error);
                 alert("Error saving data!");
+                fetchLeadsFromSheet();
             }
         }
 
-        function renderRecentLeads() {
-            const container = document.getElementById('leadsListContainer');
-            container.innerHTML = '';
-            let limitedLeads = leads.slice(0, 5);
-
-            if (limitedLeads.length === 0) {
-                container.innerHTML = `<p class="text-xs text-sub2 text-center py-4">No leads found in sheet.</p>`;
-                return;
-            }
-
-            limitedLeads.forEach(lead => {
-                let badgeColor = 'badge-default';
-                let currentStatus = (lead.status || '').toLowerCase();
-
-                if(currentStatus.includes('new')) badgeColor = 'badge-new';
-                else if(currentStatus.includes('follow')) badgeColor = 'badge-follow';
-                else if(currentStatus.includes('no contact')) badgeColor = 'badge-nc';
-                else if(currentStatus.includes('close')) badgeColor = 'badge-closed';
-                else if(currentStatus.includes('not') || currentStatus.includes('reject')) badgeColor = 'badge-ni';
-
-                let formattedExpPrem = lead.expectedPremium ? formatIndianCurrency(lead.expectedPremium) : '0';
-
-                const card = document.createElement('div');
-                card.className = "glass-card p-3.5 rounded-2xl flex flex-col space-y-2.5 text-xs";
-                card.innerHTML = `
-                    <div class="flex justify-between items-start gap-2">
-                        <div>
-                            <h4 class="font-extrabold text-base text-ink tracking-tight">${lead.customerName || 'N/A'}</h4>
-                            <p class="text-sub mt-0.5"><i class="fa-solid fa-id-badge text-[10px] mr-1 text-emr"></i><span class="text-ink font-semibold">${lead.custId || 'N/A'}</span> | <i class="fa-solid fa-location-dot ml-1"></i> ${lead.unit || 'Mumbai-2'}</p>
-                        </div>
-                        <div class="flex items-center space-x-1.5">
-                            <span class="badge text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${lead.status || 'N/A'}</span>
-                            <button onclick="editLead('${lead.id}')" class="icon-btn edit">
-                                <i class="fa-solid fa-pen-to-square text-xs"></i>
-                            </button>
-                            <button onclick="deleteLead('${lead.id}')" class="icon-btn del">
-                                <i class="fa-solid fa-trash-can text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="glass-inset grid grid-cols-2 gap-1.5 p-2.5 rounded-xl text-[11px] text-sub">
-                        <div><b>CT Date:</b> <span class="text-emr font-semibold">${formatDate(lead.ctDate)}</span></div>
-                        <div><b>VRBH:</b> <span class="text-amb font-semibold">${lead.vrbh || '-'}</span></div>
-                        <div><b>FLS:</b> <span class="text-acc font-semibold">${lead.fls || 'N/A'}</span></div>
-                        <div><b>Exp. Premium:</b> ₹${formattedExpPrem}</div>
-                        <div class="col-span-2 text-acc"><b>Plan:</b> ${lead.planPitched || 'N/A'}</div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function updateStats() {
-            const total = leads.length;
-            
-            const newLeadCount = leads.filter(l => (l.status || '').toLowerCase().includes('new')).length;
-            const followupCount = leads.filter(l => (l.status || '').toLowerCase().includes('follow')).length;
-            const noContactCount = leads.filter(l => (l.status || '').toLowerCase().includes('no contact')).length;
-            const closedCount = leads.filter(l => (l.status || '').toLowerCase().includes('close')).length;
-            const notInterestedCount = leads.filter(l => (l.status || '').toLowerCase().includes('not')).length;
-
-            document.getElementById('countNewLead').innerText = newLeadCount;
-            document.getElementById('countFollowup').innerText = followupCount;
-            document.getElementById('countNoContact').innerText = noContactCount;
-            document.getElementById('countClosed').innerText = closedCount;
-            document.getElementById('countNotInterested').innerText = notInterestedCount;
-            document.getElementById('badgeCount').innerText = followupCount;
-
-            const conversionRate = total > 0 ? Math.round((closedCount / total) * 100) : 0;
-            document.getElementById('conversionPercentText').innerText = conversionRate + '%';
-            document.getElementById('gaugePath').setAttribute('stroke-dasharray', `${conversionRate}, 100`);
+        function getExportFileName() {
+            const now = new Date();
+            const day = now.getDate();
+            const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+            const month = months[now.getMonth()];
+            const year = String(now.getFullYear()).slice(-2);
+            return `ABSLI CT File ${day}_${month}_${year}.csv`;
         }
 
         function exportToCSV() {
             if (leads.length === 0) { alert('No data to export.'); return; }
-            let csv = "Sr No,CT Date,Unit,Customer Type,Cust ID (If UH Allows),Customer Name,Call/Meeting Type,Profiled & CT Trasnfer by RM Y/N,Illustration sent,F2F Done,CRM Y/N,CRM If N - Reason,Income Slab,Customer A/C Bal / CC LIM / FD,Premium Pitched,Expected Premium,Plan Pitched,CT/Lead Status,IF NI/NC Lead Is VRBH/UH Informed,Followup Date,FLS - Insurer,CSM- Insurer,FLS Detailed Lead Remark & Date,L1 Insurer CSM/TM Spoken to Customer (CSM),LI 1 Insurer CSM/ TM Lead Remaks,RM Name,VRBH,UH Name\n";
+            const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            let csv = SHEET_HEADERS.map(esc).join(',') + "\n";
             leads.forEach(l => {
-                csv += `"${l.sNo || ''}","${l.ctDate || ''}","${l.unit || 'Mumbai-2'}","${l.customerType || 'Prime'}","${l.custId || ''}","${l.customerName || ''}","${l.callMeetingType || 'Dialer/Call'}","${l.profiledRm || ''}","${l.illustration || ''}","${l.f2f || ''}","${l.crmYn || ''}","${l.crmReason || ''}","${l.incomeSlab || ''}","${l.acBal || ''}","${l.premPitched || ''}","${l.expectedPremium || ''}","${l.planPitched || ''}","${l.status || ''}","${l.vrbhInformed || ''}","${l.followupDate || ''}","${l.fls || ''}","${l.csmInsurer || 'ABSLI'}","${l.remark || ''}","${l.l1Spoken || ''}","${l.l1Remarks || ''}","${l.rmName || ''}","${l.vrbh || ''}","${l.uhName || 'Amit Chodankar'}"\n`;
+                const rowObj = toSheetPayload(l);
+                csv += SHEET_HEADERS.map(h => esc(rowObj[h])).join(',') + "\n";
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.setAttribute("download", "sheet_leads_export.csv");
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            link.setAttribute("download", getExportFileName());
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
     </script>
 </body>
