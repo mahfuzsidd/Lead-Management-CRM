@@ -20,22 +20,23 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ===== text colors (high contrast on frost glass) ===== */
         .text-ink  { color: #07102b; }
         .text-sub  { color: #334155; }
         .text-sub2 { color: #475569; }
         .text-acc  { color: #1d4ed8; }
+        .text-acc2 { color: #4338ca; }
         .text-amb  { color: #92400e; }
         .text-emr  { color: #047857; }
         .text-ros  { color: #be123c; }
         .text-on   { color: #ffffff; }
 
-        /* status number colors */
-        .c-new    { color: #3730a3; }
-        .c-follow { color: #92400e; }
-        .c-nc     { color: #6b21a8; }
-        .c-closed { color: #075985; }
-        .c-ni     { color: #9f1239; }
+        /* Status number colors */
+        .c-new     { color: #3730a3; }
+        .c-follow  { color: #92400e; }
+        .c-nc      { color: #6b21a8; }
+        .c-closed  { color: #047857; }
+        .c-ni      { color: #9f1239; }
+        .c-default { color: #0369a1; }
 
         /* ================= LIQUID BACKDROP ================= */
         .lg-backdrop {
@@ -67,6 +68,13 @@
             border: 1px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 10px 30px rgba(30, 58, 138, 0.18), inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(255,255,255,0.5);
         }
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.94);
+            -webkit-backdrop-filter: blur(34px) saturate(190%);
+            backdrop-filter: blur(34px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 24px 70px rgba(30, 58, 138, 0.3), inset 0 1px 0 #ffffff;
+        }
         .glass-card {
             background: rgba(255, 255, 255, 0.68);
             -webkit-backdrop-filter: blur(16px) saturate(170%);
@@ -75,7 +83,7 @@
             box-shadow: 0 8px 24px rgba(30, 58, 138, 0.14), inset 0 1px 0 #ffffff;
         }
         .glass-hero {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.72);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
             backdrop-filter: blur(24px) saturate(180%);
             border: 1px solid rgba(29, 78, 216, 0.35);
@@ -94,10 +102,15 @@
             box-shadow: 0 6px 16px rgba(30, 58, 138, 0.28), inset 0 1px 0 rgba(255,255,255,0.55);
             text-shadow: 0 1px 1px rgba(0,0,0,0.2);
             transition: transform .15s ease, filter .2s ease;
+            cursor: pointer;
         }
         .btn-glass:hover { filter: brightness(1.08); }
         .btn-glass:active { transform: scale(0.96); }
         .btn-emerald { background: linear-gradient(180deg, #10b981, #047857); }
+        .btn-green   { background: linear-gradient(180deg, #22c55e, #15803d); }
+        .btn-indigo  { background: linear-gradient(180deg, #6366f1, #4338ca); }
+        .btn-amber   { background: linear-gradient(180deg, #f59e0b, #b45309); }
+        .btn-rose    { background: linear-gradient(180deg, #f43f5e, #be123c); }
 
         .pill-money {
             background: rgba(255,255,255,0.85);
@@ -116,6 +129,11 @@
             border: 1px solid rgba(29,78,216,0.4);
             color: #1e3a8a;
         }
+        .pill-lglc {
+            background: rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.18);
+            color: #0f172a;
+        }
         .icon-box {
             background: linear-gradient(180deg, #3b82f6, #1d4ed8);
             color: #ffffff;
@@ -123,12 +141,40 @@
         }
         .icon-round { background: rgba(29,78,216,0.12); color: #1d4ed8; border: 1px solid rgba(29,78,216,0.3); }
 
+        /* ================= GREEN SUCCESS POPUP ================= */
+        #successPopup {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            z-index: 9999;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(4, 120, 87, 0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+            border: 1px solid rgba(255,255,255,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #successPopup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
         /* ================= TABLE ================= */
         .sheet-table thead { background: rgba(255,255,255,0.9); color: #475569; }
         .sheet-table th { font-weight: 800; }
         .sheet-table tbody tr { border-bottom: 1px solid rgba(15,23,42,0.08); }
         .row-hover { transition: background .15s ease; }
         .row-hover:hover { background: rgba(29, 78, 216, 0.07); }
+        .row-closed { background: rgba(209, 250, 229, 0.65); }
 
         /* ================= NAV ================= */
         .nav-glass { border-radius: 26px; }
@@ -140,11 +186,9 @@
         }
 
         /* ================= RESPONSIVE LAYOUT ================= */
-        .page-wrap { width: 100%; max-width: 28rem; margin-left: auto; margin-right: auto; }
+        .page-wrap { width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto; }
         .nav-wrap { max-width: 28rem; }
-        @media (min-width: 640px) { .page-wrap { max-width: 56rem; } }
         @media (min-width: 768px) {
-            .page-wrap { max-width: none; }
             .nav-wrap { max-width: 34rem; }
             #flsSummaryContainer {
                 display: grid;
@@ -155,18 +199,22 @@
             #flsSummaryContainer > p { grid-column: 1 / -1; }
         }
         @media (min-width: 1024px) {
-            html { font-size: 17px; }
-            .sheet-table { font-size: 12.5px; }
+            .sheet-table { font-size: 12px; }
         }
 
-        /* ================= MISC ================= */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.25); border-radius: 9999px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::selection { background: rgba(29,78,216,0.25); }
     </style>
 </head>
 <body class="text-ink min-h-screen pb-32">
+
+    <!-- GREEN SUCCESS POPUP -->
+    <div id="successPopup">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="successPopupMsg">Copied Successfully!</span>
+    </div>
 
     <!-- LIQUID BACKDROP -->
     <div class="lg-backdrop" aria-hidden="true">
@@ -177,25 +225,26 @@
     </div>
 
     <!-- FLOATING TOP HEADER BAR -->
-    <div class="sticky top-3 z-40 px-4 md:px-8 mb-3">
-        <div class="page-wrap glass rounded-2xl px-4 py-2.5 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <a href="index.html" class="text-lg text-sub hover:text-blue-800"><i class="fa-solid fa-arrow-left"></i></a>
-                <span class="text-xs font-bold text-acc uppercase tracking-wider">FLS Performance Summary (28 Columns)</span>
+    <div class="sticky top-3 z-40 px-3 sm:px-4 md:px-8 mb-3">
+        <div class="page-wrap glass rounded-2xl px-3 sm:px-4 py-2.5 flex justify-between items-center gap-2">
+            <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+                <a href="index.html" class="text-base sm:text-lg text-sub hover:text-blue-800 shrink-0"><i class="fa-solid fa-arrow-left"></i></a>
+                <span class="text-xs sm:text-sm font-extrabold text-acc uppercase tracking-wider truncate">FLS Performance Summary</span>
             </div>
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="fetchLeadsFromSheet()" class="text-[11px] font-semibold text-sub hover:text-acc px-2"><i class="fa-solid fa-rotate-right mr-1"></i>Refresh</button>
                 <button onclick="exportToCSV()" class="btn-glass btn-emerald text-xs font-bold px-3 py-1.5 rounded-xl flex items-center space-x-1">
-                    <i class="fa-solid fa-download text-[10px]"></i> <span>Export Excel</span>
+                    <i class="fa-solid fa-download text-[10px]"></i> <span>Export</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <div class="page-wrap p-4 md:px-8 pt-1">
+    <div class="page-wrap px-3 sm:px-4 md:px-8 pt-1">
 
-        <!-- Overall Total Performance Summary Card (Top Priority) -->
+        <!-- Overall Unit Performance Summary Card -->
         <div id="overallSummaryContainer" class="mb-6">
-            <!-- Dynamically injected overall performance card -->
+            <p class="text-xs text-sub2 text-center py-4">Loading overall summary...</p>
         </div>
 
         <!-- FLS Summary Cards Section -->
@@ -206,14 +255,13 @@
             </div>
         </div>
 
-        <!-- Horizontal Border Separator -->
         <div class="border-t border-slate-900/10 my-6"></div>
 
-        <!-- Excel-Like Complete Sheet Table View (28 Columns) -->
-        <div class="glass p-4 rounded-3xl">
+        <!-- Complete 29-Column Sheet Table View -->
+        <div class="glass p-3 sm:p-4 rounded-3xl">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-900/10">
-                <h3 class="text-xs font-bold text-sub uppercase tracking-wider">Complete Sheet Data (28 Columns View)</h3>
-                <span id="totalSheetEntries" class="text-[11px] text-acc font-semibold">0 Entries</span>
+                <h3 class="text-xs font-bold text-sub uppercase tracking-wider">Complete Sheet Data (29 Columns)</h3>
+                <span id="totalSheetEntries" class="text-[11px] text-acc font-bold bg-blue-100/80 px-2.5 py-0.5 rounded-full">0 Entries</span>
             </div>
 
             <div class="overflow-x-auto rounded-xl">
@@ -241,18 +289,19 @@
                             <th class="p-2">NI/NC VRBH/UH Informed</th>
                             <th class="p-2">Followup Date</th>
                             <th class="p-2">FLS - Insurer</th>
-                            <th class="p-2">CSM- Insurer</th>
+                            <th class="p-2">CSM-Insurer</th>
                             <th class="p-2">FLS Remark & Date</th>
                             <th class="p-2">L1 Spoken (CSM)</th>
                             <th class="p-2">L1 Lead Remarks</th>
                             <th class="p-2">RM Name</th>
                             <th class="p-2">VRBH</th>
                             <th class="p-2">UH Name</th>
+                            <th class="p-2">LG LC</th>
                         </tr>
                     </thead>
                     <tbody id="sheetTableBody">
                         <tr>
-                            <td colspan="28" class="text-center py-4 text-sub2">Loading sheet rows...</td>
+                            <td colspan="29" class="text-center py-4 text-sub2">Loading sheet rows...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -261,7 +310,24 @@
 
     </div>
 
-    <!-- Bottom Navigation Bar with Labels -->
+    <!-- Follow-up / Pending Modal (FLS-Wise Share & Copy) -->
+    <div id="followupModal" onclick="handleFollowupBackdropClick(event)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-strong w-full max-w-2xl p-4 sm:p-5 rounded-3xl my-6 max-h-[88vh] flex flex-col">
+            <div class="flex justify-between items-center pb-3 mb-3 border-b border-slate-900/10">
+                <div>
+                    <h3 id="followupModalTitle" class="font-extrabold text-sm sm:text-base text-acc">Follow-ups</h3>
+                    <p id="followupModalSubtitle" class="text-[11px] text-sub2">FLS-wise breakdown</p>
+                </div>
+                <button type="button" onclick="closeFollowupModal()" class="text-sub hover:text-slate-900 p-1" aria-label="Close">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div id="followupModalBody" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
     <nav class="glass nav-glass nav-wrap fixed bottom-3 left-4 right-4 mx-auto px-2 py-2 flex justify-around items-center z-40">
         <a href="index.html" class="nav-item text-sub hover:text-blue-800 flex flex-col items-center space-y-1">
             <i class="fa-solid fa-house text-base"></i>
@@ -282,14 +348,63 @@
         </a>
     </nav>
 
-    <!-- JavaScript Logic -->
     <script>
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxot3Icntv6plIlm1q-V62facX6LT6EuTXKBiVvrXXfN_gi33wZZMByeMQuV8FMfyVqvQ/exec";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4Ib2YFTKwnnx9Ak9nGql8oWcpHrpoFvkeFjtXOyHYkc82bHbrh-HYtWB7Z0PnMgdSgw/exec";
+
+        const SHEET_HEADERS = [
+            "Sr No",
+            "CT Date",
+            "Unit",
+            "Customer Type",
+            "Cust ID (If UH Allows)",
+            "Customer Name",
+            "Call/Meeting Type",
+            "Profiled & CT Trasnfer by RM Y/N",
+            "Illustration sent",
+            "F2F Done",
+            "CRM Y/N",
+            "CRM If N - Reason",
+            "Income Slab",
+            "Customer A/C Bal / CC LIM / FD",
+            "Premium Pitched",
+            "Expected Premium",
+            "Plan Pitched",
+            "CT/Lead Status",
+            "IF NI/NC Lead Is VRBH/UH Informed",
+            "Followup Date",
+            "FLS - Insurer",
+            "CSM-Insurer",
+            "FLS Detailed Lead Remark & Date",
+            "L1 Insurer CSM/TM Spoken to Customer (CSM)",
+            "LI 1 Insurer CSM/ TM Lead Remaks",
+            "RM Name",
+            "VRBH",
+            "UH Name",
+            "LG LC"
+        ];
+
         let leads = [];
+        let computedLeads = [];
+        let modalShareTexts = {};
+        let popupTimer = null;
 
         window.onload = function() {
             fetchLeadsFromSheet();
         };
+
+        function showSuccessPopup(msg = "Copied Successfully!") {
+            const el = document.getElementById('successPopup');
+            document.getElementById('successPopupMsg').innerText = msg;
+            el.classList.add('show');
+            if (popupTimer) clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => el.classList.remove('show'), 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
 
         function formatDate(dateString) {
             if (!dateString) return '-';
@@ -305,42 +420,162 @@
             }
         }
 
+        function formatSlashDate(dateString) {
+            if (!dateString) return '-';
+            try {
+                let d = new Date(dateString);
+                if (isNaN(d.getTime())) return String(dateString);
+                let day = String(d.getDate()).padStart(2, '0');
+                let month = String(d.getMonth() + 1).padStart(2, '0');
+                let year = d.getFullYear();
+                return `${day}/${month}/${year}`;
+            } catch (e) {
+                return String(dateString);
+            }
+        }
+
+        function getLocalDateString(dateInput) {
+            if (!dateInput) return "";
+            if (typeof dateInput === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+                return dateInput.trim();
+            }
+            let d = new Date(dateInput);
+            if (isNaN(d.getTime())) return "";
+            let year = d.getFullYear();
+            let month = String(d.getMonth() + 1).padStart(2, '0');
+            let day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function parseAmount(val) {
+            return parseFloat(String(val || '').replace(/[^0-9.]/g, '')) || 0;
+        }
+
+        function isClosedStatusText(rawStatus) {
+            const s = String(rawStatus || '').trim().toLowerCase();
+            return s === 'close' || s === 'closed' || s === 'closer' || s === 'closing' ||
+                s.includes('close') || s.includes('closer') || s.includes('closing');
+        }
+
+        function normalizeStatus(rawStatus) {
+            const cleaned = String(rawStatus || '').trim();
+            if (cleaned === '') return 'New Lead';
+            if (isClosedStatusText(cleaned)) return 'Closed';
+            return cleaned;
+        }
+
+        function applyDuplicateNameClosedRule(rawLeads) {
+            const nameCounts = {};
+            rawLeads.forEach(l => {
+                const key = String(l.customerName || '').trim().toLowerCase();
+                if (!key) return;
+                nameCounts[key] = (nameCounts[key] || 0) + 1;
+            });
+
+            return rawLeads.map(l => {
+                const key = String(l.customerName || '').trim().toLowerCase();
+                const isDuplicateName = key !== '' && nameCounts[key] > 1;
+                const lgLcUpper = String(l.lgLc || '').trim().toUpperCase();
+                const originallyClosed = isClosedStatusText(l.rawStatus);
+
+                let effectiveStatus = normalizeStatus(l.rawStatus);
+                if (isDuplicateName && originallyClosed && lgLcUpper !== 'LC') {
+                    effectiveStatus = 'Follow up';
+                }
+
+                return {
+                    ...l,
+                    status: effectiveStatus,
+                    isClosedEffective: effectiveStatus === 'Closed'
+                };
+            });
+        }
+
+        function getStatusColorClass(statusText) {
+            const s = statusText.toLowerCase();
+            if (s.includes('new')) return 'c-new';
+            if (s.includes('follow')) return 'c-follow';
+            if (s.includes('no contact')) return 'c-nc';
+            if (s.includes('close')) return 'c-closed';
+            if (s.includes('not') || s.includes('reject')) return 'c-ni';
+            return 'c-default';
+        }
+
+        function toSheetPayload(leadObj) {
+            return {
+                "Sr No": leadObj.sNo || "",
+                "CT Date": leadObj.ctDate || "",
+                "Unit": leadObj.unit || "Mumbai-2",
+                "Customer Type": leadObj.customerType || "Prime",
+                "Cust ID (If UH Allows)": leadObj.custId || "",
+                "Customer Name": leadObj.customerName || "",
+                "Call/Meeting Type": leadObj.callMeetingType || "",
+                "Profiled & CT Trasnfer by RM Y/N": leadObj.profiledRm || "",
+                "Illustration sent": leadObj.illustration || "",
+                "F2F Done": leadObj.f2f || "",
+                "CRM Y/N": leadObj.crmYn || "",
+                "CRM If N - Reason": leadObj.crmReason || "",
+                "Income Slab": leadObj.incomeSlab || "",
+                "Customer A/C Bal / CC LIM / FD": leadObj.acBal || "",
+                "Premium Pitched": leadObj.premPitched || "",
+                "Expected Premium": leadObj.expectedPremium || "",
+                "Plan Pitched": leadObj.planPitched || "",
+                "CT/Lead Status": leadObj.rawStatus || "",
+                "IF NI/NC Lead Is VRBH/UH Informed": leadObj.vrbhInformed || "",
+                "Followup Date": leadObj.followupDate || "",
+                "FLS - Insurer": leadObj.fls || "",
+                "CSM-Insurer": leadObj.csmInsurer || "ABSLI",
+                "FLS Detailed Lead Remark & Date": leadObj.remark || "",
+                "L1 Insurer CSM/TM Spoken to Customer (CSM)": leadObj.l1Spoken || "",
+                "LI 1 Insurer CSM/ TM Lead Remaks": leadObj.l1Remarks || "",
+                "RM Name": leadObj.rmName || "",
+                "VRBH": leadObj.vrbh || "",
+                "UH Name": leadObj.uhName || "Amit Chodankar",
+                "LG LC": leadObj.lgLc || ""
+            };
+        }
+
         async function fetchLeadsFromSheet() {
             try {
                 let response = await fetch(WEB_APP_URL);
-                let data = await response.json();
-                
-                leads = data.map((item, index) => ({
-                    id: item.id || (index + 1),
-                    sNo: item["Sr No"] || item.sNo || (index + 1),
-                    ctDate: item["CT Date"] || item.ctDate || "",
-                    unit: item["Unit"] || item.unit || "Mumbai-2",
-                    customerType: item["Customer Type"] || item.customerType || "Prime",
-                    custId: item["Cust ID (If UH Allows)"] || item.custId || "",
-                    customerName: item["Customer Name"] || item.customerName || "",
-                    callMeetingType: item["Call/Meeting Type"] || item.callMeetingType || "Dialer/Call",
-                    profiledRm: item["Profiled & CT Trasnfer by RM Y/N"] || item.profiledRm || "Y",
-                    illustration: item["Illustration sent"] || item.illustration || "Y",
-                    f2f: item["F2F Done"] || item.f2f || "Y",
-                    crmYn: item["CRM Y/N"] || item.crmYn || "Y",
-                    crmReason: item["CRM If N - Reason"] || item.crmReason || "",
-                    incomeSlab: item["Income Slab"] || item.incomeSlab || "",
-                    acBal: item["Customer A/C Bal / CC LIM / FD"] || item.acBal || "",
-                    premPitched: item["Premium Pitched"] || item.premPitched || "",
-                    expectedPremium: item["Expected Premium"] || item.expectedPremium || "",
-                    planPitched: item["Plan Pitched"] || item.planPitched || "",
-                    status: item["CT/Lead Status"] || item.status || "New Lead",
-                    vrbhInformed: item["IF NI/NC Lead Is VRBH/UH Informed"] || item.vrbhInformed || "Y",
-                    followupDate: item["Followup Date"] || item.followupDate || "",
-                    fls: item["FLS - Insurer"] || item.fls || "Mahfuz",
-                    csmInsurer: item["CSM- Insurer"] || item.csmInsurer || "ABSLI",
-                    remark: item["FLS Detailed Lead Remark & Date"] || item.remark || "",
-                    l1Spoken: item["L1 Insurer CSM/TM Spoken to Customer (CSM)"] || item.l1Spoken || "",
-                    l1Remarks: item["LI 1 Insurer CSM/ TM Lead Remaks"] || item["LI 1 Insurer CSM/ TM Lead Remarks"] || item.l1Remarks || "",
-                    rmName: item["RM Name"] || item.rmName || "",
-                    vrbh: item["VRBH"] || item.vrbh || "Rahul",
-                    uhName: item["UH Name"] || item.uhName || "Amit Chodankar"
+                let json = await response.json();
+                let rawRows = Array.isArray(json) ? json : (json.rows || []);
+
+                leads = rawRows.map((item, index) => ({
+                    rowIndex: item._rowIndex || item.rowIndex || (index + 2),
+                    sNo: item["Sr No"] || (index + 1),
+                    ctDate: item["CT Date"] || "",
+                    unit: item["Unit"] || "Mumbai-2",
+                    customerType: item["Customer Type"] || "Prime",
+                    custId: item["Cust ID (If UH Allows)"] !== undefined ? String(item["Cust ID (If UH Allows)"]) : "",
+                    customerName: item["Customer Name"] || "",
+                    callMeetingType: item["Call/Meeting Type"] || "",
+                    profiledRm: item["Profiled & CT Trasnfer by RM Y/N"] || "",
+                    illustration: item["Illustration sent"] || "",
+                    f2f: item["F2F Done"] || "",
+                    crmYn: item["CRM Y/N"] || "",
+                    crmReason: item["CRM If N - Reason"] || "",
+                    incomeSlab: item["Income Slab"] || "",
+                    acBal: item["Customer A/C Bal / CC LIM / FD"] || "",
+                    premPitched: item["Premium Pitched"] || "",
+                    expectedPremium: item["Expected Premium"] || "",
+                    planPitched: item["Plan Pitched"] || "",
+                    rawStatus: item["CT/Lead Status"] || "",
+                    status: normalizeStatus(item["CT/Lead Status"]),
+                    vrbhInformed: item["IF NI/NC Lead Is VRBH/UH Informed"] || "",
+                    followupDate: item["Followup Date"] || "",
+                    fls: item["FLS - Insurer"] || "",
+                    csmInsurer: item["CSM-Insurer"] || item["CSM- Insurer"] || "ABSLI",
+                    remark: item["FLS Detailed Lead Remark & Date"] || "",
+                    l1Spoken: item["L1 Insurer CSM/TM Spoken to Customer (CSM)"] || "",
+                    l1Remarks: item["LI 1 Insurer CSM/ TM Lead Remaks"] || item["LI 1 Insurer CSM/ TM Lead Remarks"] || "",
+                    rmName: item["RM Name"] || "",
+                    vrbh: item["VRBH"] || "",
+                    uhName: item["UH Name"] || "Amit Chodankar",
+                    lgLc: item["LG LC"] || ""
                 }));
+
+                computedLeads = applyDuplicateNameClosedRule(leads);
 
                 renderOverallSummary();
                 renderFlsSummary();
@@ -350,32 +585,234 @@
                 console.error("Error fetching sheet data:", error);
                 document.getElementById('overallSummaryContainer').innerHTML = `<p class="text-xs text-ros text-center py-2">Failed to load overall summary.</p>`;
                 document.getElementById('flsSummaryContainer').innerHTML = `<p class="text-xs text-ros text-center py-4">Failed to load FLS data.</p>`;
-                document.getElementById('sheetTableBody').innerHTML = `<tr><td colspan="28" class="text-center py-4 text-ros">Failed to load table rows.</td></tr>`;
+                document.getElementById('sheetTableBody').innerHTML = `<tr><td colspan="29" class="text-center py-4 text-ros">Failed to load table rows.</td></tr>`;
             }
+        }
+
+        function groupLeadsByFls(items) {
+            const groups = {};
+            items.forEach(lead => {
+                const flsName = String(lead.fls || '').trim() || 'Unassigned FLS';
+                const key = flsName.toLowerCase();
+                if (!groups[key]) groups[key] = { flsName, items: [] };
+                groups[key].items.push(lead);
+            });
+            return Object.values(groups).sort((a, b) => a.flsName.localeCompare(b.flsName));
+        }
+
+        function buildTodayFlsShareMessage(flsName, todayStr, items) {
+            const formattedDate = formatSlashDate(todayStr);
+            const entries = items.map((l, i) => [
+                `${i + 1}. 👤 Customer Name: ${l.customerName || '-'}`,
+                `   📞 Customer Number / ID: ${l.custId || '-'}`,
+                `   👥 RM Name: ${l.rmName || '-'}`,
+                `   📝 Remark: ${l.remark || '-'}`
+            ].join('\n')).join('\n\n');
+
+            return [
+                `📅 Today's Follow-up (${formattedDate})`,
+                `🧑‍💼 FLS: ${flsName}`,
+                `🔢 Total Follow-ups: ${items.length}`,
+                ``,
+                entries
+            ].join('\n');
+        }
+
+        function buildPendingFlsShareMessage(flsName, items) {
+            const entries = items.map((l, i) => [
+                `${i + 1}. 👤 Customer Name: ${l.customerName || '-'}`,
+                `   📞 Customer Number / ID: ${l.custId || '-'}`,
+                `   👥 RM Name: ${l.rmName || '-'}`,
+                `   📅 Follow-up Date: ${formatSlashDate(l.followupDate)}`
+            ].join('\n')).join('\n\n');
+
+            return [
+                `⚠️ Pending Follow-ups`,
+                `🧑‍💼 FLS: ${flsName}`,
+                `🔢 Total Pending: ${items.length}`,
+                ``,
+                entries,
+                ``,
+                ``,
+                `Note: Your follow-up date is already overdue. Update your CT immediately without any further delay.`
+            ].join('\n');
+        }
+
+        function openTodayFollowupModal() {
+            const todayStr = getLocalDateString(new Date());
+            const todayItems = computedLeads.filter(l => getLocalDateString(l.followupDate) === todayStr);
+            const groups = groupLeadsByFls(todayItems);
+
+            document.getElementById('followupModalTitle').innerText = `Today Follow-up (${formatSlashDate(todayStr)})`;
+            document.getElementById('followupModalSubtitle').innerText = `${todayItems.length} follow-up${todayItems.length === 1 ? '' : 's'} across ${groups.length} FLS`;
+
+            modalShareTexts = {};
+            const body = document.getElementById('followupModalBody');
+
+            if (groups.length === 0) {
+                body.innerHTML = `<p class="text-xs text-sub2 text-center py-6">No follow-ups scheduled for today.</p>`;
+                document.getElementById('followupModal').classList.remove('hidden');
+                return;
+            }
+
+            body.innerHTML = groups.map((group, idx) => {
+                const key = `today_${idx}`;
+                modalShareTexts[key] = buildTodayFlsShareMessage(group.flsName, todayStr, group.items);
+
+                const rowsHtml = group.items.map(l => `
+                    <div class="glass-inset p-2.5 rounded-xl text-[11px] space-y-0.5">
+                        <div class="font-bold text-ink">${escapeHtml(l.customerName || '-')}</div>
+                        <div class="text-sub"><b>Number/ID:</b> ${escapeHtml(l.custId || '-')} | <b>RM:</b> ${escapeHtml(l.rmName || '-')}</div>
+                        <div class="italic text-sub2"><b>Remark:</b> ${escapeHtml(l.remark || '-')}</div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="glass-card p-3.5 rounded-2xl space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="font-extrabold text-sm text-acc"><i class="fa-solid fa-user-tie mr-1.5"></i>${escapeHtml(group.flsName)} <span class="text-xs font-bold text-sub2">(${group.items.length})</span></div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="shareModalText('${key}')" class="btn-glass btn-green px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> <span>Share</span>
+                                </button>
+                                <button type="button" onclick="copyModalText('${key}')" class="btn-glass btn-indigo px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">${rowsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('followupModal').classList.remove('hidden');
+        }
+
+        function openPendingFollowupModal() {
+            const todayStr = getLocalDateString(new Date());
+            const pendingItems = computedLeads.filter(l => {
+                const fDate = getLocalDateString(l.followupDate);
+                return fDate !== '' && fDate < todayStr;
+            });
+            const groups = groupLeadsByFls(pendingItems);
+
+            document.getElementById('followupModalTitle').innerText = `Follow-up Pending (Overdue before ${formatSlashDate(todayStr)})`;
+            document.getElementById('followupModalSubtitle').innerText = `${pendingItems.length} pending follow-up${pendingItems.length === 1 ? '' : 's'} across ${groups.length} FLS`;
+
+            modalShareTexts = {};
+            const body = document.getElementById('followupModalBody');
+
+            if (groups.length === 0) {
+                body.innerHTML = `<p class="text-xs text-sub2 text-center py-6">No overdue follow-ups found.</p>`;
+                document.getElementById('followupModal').classList.remove('hidden');
+                return;
+            }
+
+            body.innerHTML = groups.map((group, idx) => {
+                const key = `pending_${idx}`;
+                modalShareTexts[key] = buildPendingFlsShareMessage(group.flsName, group.items);
+
+                const rowsHtml = group.items.map(l => `
+                    <div class="glass-inset p-2.5 rounded-xl text-[11px] space-y-0.5">
+                        <div class="font-bold text-ink">${escapeHtml(l.customerName || '-')}</div>
+                        <div class="text-sub"><b>Number/ID:</b> ${escapeHtml(l.custId || '-')} | <b>RM:</b> ${escapeHtml(l.rmName || '-')}</div>
+                        <div class="text-ros font-semibold"><b>Follow-up Date:</b> ${formatSlashDate(l.followupDate)}</div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="glass-card p-3.5 rounded-2xl space-y-2.5">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="font-extrabold text-sm text-ros"><i class="fa-solid fa-user-tie mr-1.5"></i>${escapeHtml(group.flsName)} <span class="text-xs font-bold text-sub2">(${group.items.length})</span></div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="shareModalText('${key}')" class="btn-glass btn-green px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> <span>Share</span>
+                                </button>
+                                <button type="button" onclick="copyModalText('${key}')" class="btn-glass btn-indigo px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">${rowsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('followupModal').classList.remove('hidden');
+        }
+
+        function closeFollowupModal() {
+            document.getElementById('followupModal').classList.add('hidden');
+        }
+
+        function handleFollowupBackdropClick(event) {
+            if (event.target.id === 'followupModal') closeFollowupModal();
+        }
+
+        function shareModalText(key) {
+            const text = modalShareTexts[key];
+            if (!text) return;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        async function copyModalText(key) {
+            const text = modalShareTexts[key];
+            if (!text) return;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showSuccessPopup("Copied Successfully!");
+            } catch (err) {
+                console.error("Copy failed:", err);
+                alert("Unable to copy automatically.");
+            }
+        }
+
+        function buildStatusTiles(statusCounts) {
+            const entries = Object.values(statusCounts).sort((a, b) => a.label.localeCompare(b.label));
+            return entries.map(item => `
+                <div class="glass-inset p-2.5 rounded-xl">
+                    <span class="block text-[9px] text-sub2 uppercase font-bold truncate" title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</span>
+                    <span class="text-lg font-black ${getStatusColorClass(item.label)}">${item.count}</span>
+                </div>
+            `).join('');
         }
 
         function renderOverallSummary() {
             const container = document.getElementById('overallSummaryContainer');
-            
-            let total = leads.length;
-            let newLead = 0;
-            let followup = 0;
-            let noContact = 0;
-            let closed = 0;
-            let notInterested = 0;
+            const statusCounts = {};
+            const todayStr = getLocalDateString(new Date());
             let totalClosedPrem = 0;
+            let lgCount = 0;
+            let lcCount = 0;
+            let todayFollowupCount = 0;
+            let pendingFollowupCount = 0;
 
-            leads.forEach(l => {
-                let st = (l.status || '').toLowerCase();
-                if (st.includes('new')) newLead++;
-                else if (st.includes('follow')) followup++;
-                else if (st.includes('no contact')) noContact++;
-                else if (st.includes('close')) {
-                    closed++;
-                    let premNum = parseFloat((l.expectedPremium || '').toString().replace(/[^0-9.]/g, '')) || 0;
-                    totalClosedPrem += premNum;
+            computedLeads.forEach(l => {
+                const st = normalizeStatus(l.status);
+                const key = st.toLowerCase();
+                if (!statusCounts[key]) statusCounts[key] = { label: st, count: 0 };
+                statusCounts[key].count++;
+
+                if (l.isClosedEffective) {
+                    totalClosedPrem += parseAmount(l.expectedPremium);
                 }
-                else if (st.includes('not') || st.includes('reject')) notInterested++;
+
+                const lglc = String(l.lgLc || '').trim().toUpperCase();
+                if (lglc === 'LG') lgCount++;
+                else if (lglc === 'LC') lcCount++;
+
+                const fDate = getLocalDateString(l.followupDate);
+                if (fDate === todayStr) todayFollowupCount++;
+                else if (fDate !== '' && fDate < todayStr) pendingFollowupCount++;
             });
 
             container.innerHTML = `
@@ -390,39 +827,31 @@
                             </div>
                             <div>
                                 <h4 class="text-sm font-extrabold text-ink tracking-wide">Total Unit Overview</h4>
-                                <p class="text-[10px] text-acc font-semibold">Aggregated metrics across all FLS</p>
+                                <p class="text-[10px] text-acc font-semibold">Aggregated across all FLS (duplicate names count as Closed only if LG/LC = LC)</p>
                             </div>
                         </div>
-                        <div class="flex items-center space-x-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="openTodayFollowupModal()" class="btn-glass btn-amber px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-day text-[10px]"></i>
+                                <span>Today Follow-up: ${todayFollowupCount}</span>
+                            </button>
+                            <button type="button" onclick="openPendingFollowupModal()" class="btn-glass btn-rose px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock-rotate-left text-[10px]"></i>
+                                <span>Follow-up Pending: ${pendingFollowupCount}</span>
+                            </button>
+                            <span class="pill-lglc px-3 py-1.5 rounded-xl text-xs font-bold">
+                                LG: ${lgCount} | LC: ${lcCount}
+                            </span>
                             <span class="pill-money px-3.5 py-1.5 rounded-xl text-xs font-bold">
                                 <i class="fa-solid fa-indian-rupee-sign text-[10px]"></i> Closed: ₹${totalClosedPrem.toLocaleString('en-IN')}
                             </span>
                             <span class="pill-total text-xs font-extrabold px-3 py-1.5 rounded-xl">
-                                Total CT: ${total}
+                                Total CT: ${computedLeads.length}
                             </span>
                         </div>
                     </div>
-                    <div class="grid grid-cols-5 gap-2 text-center">
-                        <div class="glass-inset p-2.5 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">New Lead</span>
-                            <span class="text-lg font-black c-new">${newLead}</span>
-                        </div>
-                        <div class="glass-inset p-2.5 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">Follow up</span>
-                            <span class="text-lg font-black c-follow">${followup}</span>
-                        </div>
-                        <div class="glass-inset p-2.5 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">No Contact</span>
-                            <span class="text-lg font-black c-nc">${noContact}</span>
-                        </div>
-                        <div class="glass-inset p-2.5 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">Closed</span>
-                            <span class="text-lg font-black c-closed">${closed}</span>
-                        </div>
-                        <div class="glass-inset p-2.5 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">Not Int.</span>
-                            <span class="text-lg font-black c-ni">${notInterested}</span>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-center">
+                        ${buildStatusTiles(statusCounts)}
                     </div>
                 </div>
             `;
@@ -432,47 +861,47 @@
             const container = document.getElementById('flsSummaryContainer');
             container.innerHTML = '';
 
-            let flsGroups = {};
-            leads.forEach(l => {
-                let flsName = l.fls && l.fls.trim() !== "" ? l.fls.trim() : "Unassigned FLS";
-                if (!flsGroups[flsName]) {
-                    flsGroups[flsName] = {
+            const flsGroups = {};
+            computedLeads.forEach(l => {
+                const flsName = String(l.fls || '').trim() || 'Unassigned FLS';
+                const key = flsName.toLowerCase();
+                if (!flsGroups[key]) {
+                    flsGroups[key] = {
+                        flsName,
                         total: 0,
-                        newLead: 0,
-                        followup: 0,
-                        noContact: 0,
-                        closed: 0,
-                        notInterested: 0,
-                        totalClosedPrem: 0
+                        totalClosedPrem: 0,
+                        lgCount: 0,
+                        lcCount: 0,
+                        statusCounts: {}
                     };
                 }
-                flsGroups[flsName].total++;
-                
-                let st = (l.status || '').toLowerCase();
-                if (st.includes('new')) flsGroups[flsName].newLead++;
-                else if (st.includes('follow')) flsGroups[flsName].followup++;
-                else if (st.includes('no contact')) flsGroups[flsName].noContact++;
-                else if (st.includes('close')) {
-                    flsGroups[flsName].closed++;
-                    let premNum = parseFloat((l.expectedPremium || '').toString().replace(/[^0-9.]/g, '')) || 0;
-                    flsGroups[flsName].totalClosedPrem += premNum;
+
+                const g = flsGroups[key];
+                g.total++;
+
+                const st = normalizeStatus(l.status);
+                const stKey = st.toLowerCase();
+                if (!g.statusCounts[stKey]) g.statusCounts[stKey] = { label: st, count: 0 };
+                g.statusCounts[stKey].count++;
+
+                if (l.isClosedEffective) {
+                    g.totalClosedPrem += parseAmount(l.expectedPremium);
                 }
-                else if (st.includes('not') || st.includes('reject')) flsGroups[flsName].notInterested++;
+
+                const lglc = String(l.lgLc || '').trim().toUpperCase();
+                if (lglc === 'LG') g.lgCount++;
+                else if (lglc === 'LC') g.lcCount++;
             });
 
-            // Convert to array and sort descending by total CT count (jiski CT jyada hogi wo top par aayega)
-            let sortedFlsKeys = Object.keys(flsGroups).sort((a, b) => {
-                return flsGroups[b].total - flsGroups[a].total;
-            });
+            const sortedFls = Object.values(flsGroups).sort((a, b) => b.total - a.total);
 
-            if (sortedFlsKeys.length === 0) {
+            if (sortedFls.length === 0) {
                 container.innerHTML = `<p class="text-xs text-sub2 text-center py-4">No FLS data available.</p>`;
                 return;
             }
 
-            sortedFlsKeys.forEach(fls => {
-                let data = flsGroups[fls];
-                let card = document.createElement('div');
+            sortedFls.forEach(data => {
+                const card = document.createElement('div');
                 card.className = "glass-card p-4 rounded-3xl flex flex-col space-y-3";
                 card.innerHTML = `
                     <div class="flex flex-wrap gap-2 justify-between items-center pb-2 border-b border-slate-900/10">
@@ -480,38 +909,22 @@
                             <div class="icon-round w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">
                                 <i class="fa-solid fa-user-tie"></i>
                             </div>
-                            <h4 class="text-base font-extrabold text-ink">${fls}</h4>
+                            <h4 class="text-base font-extrabold text-ink">${escapeHtml(data.flsName)}</h4>
                         </div>
-                        <div class="flex items-center space-x-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="pill-lglc px-2.5 py-1 rounded-xl text-[11px] font-bold">
+                                LG: ${data.lgCount} | LC: ${data.lcCount}
+                            </span>
                             <span class="pill-money px-3 py-1 rounded-xl text-xs font-bold">
-                                <i class="fa-solid fa-indian-rupee-sign text-[10px]"></i> Closed: ₹${data.totalClosedPrem.toLocaleString('en-IN')}
+                                <i class="fa-solid fa-indian-rupee-sign text-[10px]"></i> ₹${data.totalClosedPrem.toLocaleString('en-IN')}
                             </span>
                             <span class="pill-total-soft text-xs font-bold px-2.5 py-1 rounded-xl">
-                                Total CT: ${data.total}
+                                CT: ${data.total}
                             </span>
                         </div>
                     </div>
-                    <div class="grid grid-cols-5 gap-2 text-center">
-                        <div class="glass-inset p-2 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">New Lead</span>
-                            <span class="text-base font-black c-new">${data.newLead}</span>
-                        </div>
-                        <div class="glass-inset p-2 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">Follow up</span>
-                            <span class="text-base font-black c-follow">${data.followup}</span>
-                        </div>
-                        <div class="glass-inset p-2 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">No Contact</span>
-                            <span class="text-base font-black c-nc">${data.noContact}</span>
-                        </div>
-                        <div class="glass-inset p-2 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">Closed</span>
-                            <span class="text-base font-black c-closed">${data.closed}</span>
-                        </div>
-                        <div class="glass-inset p-2 rounded-xl">
-                            <span class="block text-[9px] text-sub2 uppercase font-bold">Not Int.</span>
-                            <span class="text-base font-black c-ni">${data.notInterested}</span>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-center">
+                        ${buildStatusTiles(data.statusCounts)}
                     </div>
                 `;
                 container.appendChild(card);
@@ -521,68 +934,83 @@
         function renderExcelTable() {
             const tbody = document.getElementById('sheetTableBody');
             tbody.innerHTML = '';
-            document.getElementById('totalSheetEntries').innerText = `${leads.length} Entries`;
+            document.getElementById('totalSheetEntries').innerText = `${computedLeads.length} Entries`;
 
-            if (leads.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="28" class="text-center py-4 text-sub2">No entries found in sheet.</td></tr>`;
+            if (computedLeads.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="29" class="text-center py-4 text-sub2">No entries found in sheet.</td></tr>`;
                 return;
             }
 
-            leads.forEach((l, index) => {
-                let tr = document.createElement('tr');
-                tr.className = "row-hover";
+            computedLeads.forEach((l, index) => {
+                const tr = document.createElement('tr');
+                tr.className = `row-hover ${l.isClosedEffective ? 'row-closed' : ''}`;
                 tr.innerHTML = `
-                    <td class="p-2 font-bold">${l.sNo || index + 1}</td>
+                    <td class="p-2 font-bold">${escapeHtml(l.sNo || index + 1)}</td>
                     <td class="p-2">${formatDate(l.ctDate)}</td>
-                    <td class="p-2">${l.unit || 'Mumbai-2'}</td>
-                    <td class="p-2">${l.customerType || 'Prime'}</td>
-                    <td class="p-2">${l.custId || '-'}</td>
-                    <td class="p-2 font-extrabold text-ink">${l.customerName || '-'}</td>
-                    <td class="p-2">${l.callMeetingType || 'Dialer/Call'}</td>
-                    <td class="p-2">${l.profiledRm || '-'}</td>
-                    <td class="p-2">${l.illustration || '-'}</td>
-                    <td class="p-2">${l.f2f || '-'}</td>
-                    <td class="p-2">${l.crmYn || '-'}</td>
-                    <td class="p-2">${l.crmReason || '-'}</td>
-                    <td class="p-2">${l.incomeSlab || '-'}</td>
-                    <td class="p-2">${l.acBal || '-'}</td>
-                    <td class="p-2">₹${l.premPitched || '0'}</td>
-                    <td class="p-2 text-emr font-bold">₹${l.expectedPremium || '0'}</td>
-                    <td class="p-2 text-acc">${l.planPitched || '-'}</td>
-                    <td class="p-2 font-bold text-ink">${l.status || '-'}</td>
-                    <td class="p-2">${l.vrbhInformed || '-'}</td>
+                    <td class="p-2">${escapeHtml(l.unit || 'Mumbai-2')}</td>
+                    <td class="p-2">${escapeHtml(l.customerType || 'Prime')}</td>
+                    <td class="p-2">${escapeHtml(l.custId || '-')}</td>
+                    <td class="p-2 font-extrabold text-ink">${escapeHtml(l.customerName || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.callMeetingType || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.profiledRm || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.illustration || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.f2f || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.crmYn || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.crmReason || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.incomeSlab || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.acBal || '-')}</td>
+                    <td class="p-2">₹${escapeHtml(l.premPitched || '0')}</td>
+                    <td class="p-2 text-emr font-bold">₹${escapeHtml(l.expectedPremium || '0')}</td>
+                    <td class="p-2 text-acc">${escapeHtml(l.planPitched || '-')}</td>
+                    <td class="p-2 font-bold ${l.isClosedEffective ? 'text-emr' : 'text-ink'}">${escapeHtml(l.status)}</td>
+                    <td class="p-2">${escapeHtml(l.vrbhInformed || '-')}</td>
                     <td class="p-2">${formatDate(l.followupDate)}</td>
-                    <td class="p-2 text-acc font-semibold">${l.fls || '-'}</td>
-                    <td class="p-2">${l.csmInsurer || 'ABSLI'}</td>
-                    <td class="p-2 italic text-sub2">${l.remark || '-'}</td>
-                    <td class="p-2">${l.l1Spoken || '-'}</td>
-                    <td class="p-2">${l.l1Remarks || '-'}</td>
-                    <td class="p-2">${l.rmName || '-'}</td>
-                    <td class="p-2 text-amb font-semibold">${l.vrbh || '-'}</td>
-                    <td class="p-2">${l.uhName || 'Amit Chodankar'}</td>
+                    <td class="p-2 text-acc font-semibold">${escapeHtml(l.fls || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.csmInsurer || 'ABSLI')}</td>
+                    <td class="p-2 italic text-sub2">${escapeHtml(l.remark || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.l1Spoken || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.l1Remarks || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.rmName || '-')}</td>
+                    <td class="p-2 text-amb font-semibold">${escapeHtml(l.vrbh || '-')}</td>
+                    <td class="p-2">${escapeHtml(l.uhName || 'Amit Chodankar')}</td>
+                    <td class="p-2 font-bold text-acc2">${escapeHtml(l.lgLc || '-')}</td>
                 `;
                 tbody.appendChild(tr);
             });
         }
 
         function updateBadge() {
-            const followupCount = leads.filter(l => (l.status || '').toLowerCase().includes('follow')).length;
-            document.getElementById('badgeCount').innerText = followupCount;
+            const todayStr = getLocalDateString(new Date());
+            const todayFollowupCount = computedLeads.filter(l => getLocalDateString(l.followupDate) === todayStr).length;
+            document.getElementById('badgeCount').innerText = todayFollowupCount;
+        }
+
+        function getExportFileName() {
+            const now = new Date();
+            const day = now.getDate();
+            const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+            const month = months[now.getMonth()];
+            const year = String(now.getFullYear()).slice(-2);
+            return `ABSLI CT File ${day}_${month}_${year}.csv`;
         }
 
         function exportToCSV() {
             if (leads.length === 0) { alert('No data to export.'); return; }
-            let csv = "Sr No,CT Date,Unit,Customer Type,Cust ID (If UH Allows),Customer Name,Call/Meeting Type,Profiled & CT Trasnfer by RM Y/N,Illustration sent,F2F Done,CRM Y/N,CRM If N - Reason,Income Slab,Customer A/C Bal / CC LIM / FD,Premium Pitched,Expected Premium,Plan Pitched,CT/Lead Status,IF NI/NC Lead Is VRBH/UH Informed,Followup Date,FLS - Insurer,CSM- Insurer,FLS Detailed Lead Remark & Date,L1 Insurer CSM/TM Spoken to Customer (CSM),LI 1 Insurer CSM/ TM Lead Remaks,RM Name,VRBH,UH Name\n";
+            const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            let csv = SHEET_HEADERS.map(esc).join(',') + "\n";
             leads.forEach(l => {
-                csv += `"${l.sNo || ''}","${l.ctDate || ''}","${l.unit || 'Mumbai-2'}","${l.customerType || 'Prime'}","${l.custId || ''}","${l.customerName || ''}","${l.callMeetingType || 'Dialer/Call'}","${l.profiledRm || ''}","${l.illustration || ''}","${l.f2f || ''}","${l.crmYn || ''}","${l.crmReason || ''}","${l.incomeSlab || ''}","${l.acBal || ''}","${l.premPitched || ''}","${l.expectedPremium || ''}","${l.planPitched || ''}","${l.status || ''}","${l.vrbhInformed || ''}","${l.followupDate || ''}","${l.fls || ''}","${l.csmInsurer || 'ABSLI'}","${l.remark || ''}","${l.l1Spoken || ''}","${l.l1Remarks || ''}","${l.rmName || ''}","${l.vrbh || ''}","${l.uhName || 'Amit Chodankar'}"\n`;
+                const rowObj = toSheetPayload(l);
+                csv += SHEET_HEADERS.map(h => esc(rowObj[h])).join(',') + "\n";
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.setAttribute("download", "complete_sheet_summary_28cols.csv");
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            link.setAttribute("download", getExportFileName());
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
     </script>
 </body>
